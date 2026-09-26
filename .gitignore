@@ -1,0 +1,25 @@
+# Experiment artifacts and caches — not part of the saved notes
+cache/
+outputs/
+logs/
+**/__pycache__/
+*.pyc
+*.safetensors
+*.safetensors.corrupt
+*.npy
+*.pt
+*.pth
+*.ckpt
+
+# Runtime job leftovers
+jobs/*.log
+jobs/evaljobs_*
+jobs/.s9d_*
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*credentials*
+*credential*
