@@ -97,6 +97,47 @@ def select_latents(n_lat: int, budget: int, mode: str) -> List[int]:
     return [0] + sorted(set(picks))
 
 
+def assemble_xep_memory(
+    cur_mem: torch.Tensor, cur_times: Sequence[int], c: int, ctx: Sequence[Tuple[torch.Tensor, Sequence[int]]], gap: int
+) -> dict:
+    """Slot layout shared by training (:meth:`LiberoXepDataset._memory`) and deployment.
+
+    ``cur_mem`` ``(z, T, h, w)``: the current episode's latents (index = latent time), ``cur_times`` its kept
+    slots (anchor first), ``c`` the window's latent index; ``ctx`` = ``[(latents (z, T_j, h, w), kept
+    indices)]`` for the context episodes, oldest first. Returns the ``memory_*`` sample keys.
+    """
+    cur_times = list(cur_times)
+    if not ctx:
+        return {
+            "memory_slot_latents": cur_mem[:, cur_times].clone(),
+            "memory_times": cur_times,
+            "memory_context_index": int(c),
+        }
+    ctx_lat, ctx_times, ctx_eps = [], [], []
+    t = 0
+    for rank, (mem_o, sel) in enumerate(ctx):  # oldest first
+        sel = list(sel)
+        ctx_lat.append(mem_o[:, sel])
+        ctx_times += [t + s for s in sel]
+        ctx_eps += [len(ctx) - rank] * len(sel)
+        t += sel[-1] + 1 + int(gap)
+    off = t
+    slot_lat = torch.cat([cur_mem[:, cur_times[:1]], *ctx_lat, cur_mem[:, cur_times[1:]]], dim=1)
+    return {
+        "memory_slot_latents": slot_lat.contiguous(),
+        "memory_times": [off + cur_times[0]] + ctx_times + [off + x for x in cur_times[1:]],
+        "memory_episodes": [0] + ctx_eps + [0] * (len(cur_times) - 1),
+        "memory_context_index": int(off + c),
+    }
+
+
+def paired_prefix_latents(rollout_length: int, step: int, budget: int) -> List[int]:
+    """Kept latents of a failed rollout's prefix up to a takeover at snapshot ``step`` (raw frame
+    ``step + 1``): whole latents only, anchor + tail."""
+    n_prefix = min((int(step) + 1) // LATENT_STEPS + 1, episode_latents(rollout_length))
+    return select_latents(n_prefix, budget, "tail")
+
+
 class LiberoXepDataset(BaseDataset):
     DATASET_NAME = "LIBERO-xep"
     DEPLOY_ACTION_MODE = "eef"
@@ -269,8 +310,7 @@ class LiberoXepDataset(BaseDataset):
                     and (self._cached is None or ep["rollout"] in self._cached)
                 ):
                     r = self._by_key[ep["rollout"]]
-                    n_prefix = min((int(ep["step"]) + 1) // LATENT_STEPS + 1, episode_latents(self._eps[r]["length"]))
-                    paired = (r, select_latents(n_prefix, self._xep_budget, "tail"))
+                    paired = (r, paired_prefix_latents(self._eps[r]["length"], int(ep["step"]), self._xep_budget))
                 pool = [i for i in self._pool.get((ep["suite"], ep["task"]), []) if paired is None or i != paired[0]]
                 lo = 0 if paired is not None else 1
                 hi = self._xep_max_episodes - (1 if paired is not None else 0)
@@ -361,34 +401,11 @@ class LiberoXepDataset(BaseDataset):
         return sample
 
     def _memory(self, p: dict, cur_mem: torch.Tensor) -> dict:
-        c, cur, ctx = p["c"], p["cur"], p["ctx"]
+        c = p["c"]
         if cur_mem.shape[1] <= c:
             raise ValueError(f"{self._eps[p['episode']]['key']}: memory latents {tuple(cur_mem.shape)} do not reach c={c}")
-        if not ctx:
-            return {
-                "memory_slot_latents": cur_mem[:, cur].clone(),
-                "memory_times": list(cur),
-                "memory_context_index": int(c),
-            }
-        ctx_lat, ctx_times, ctx_eps = [], [], []
-        t = 0
-        n_ctx = len(ctx)
-        for rank, (o, sel) in enumerate(ctx):  # oldest first
-            mem_o = self._lat(o)["mem"]
-            ctx_lat.append(mem_o[:, sel])
-            ctx_times += [t + s for s in sel]
-            ctx_eps += [n_ctx - rank] * len(sel)
-            t += sel[-1] + 1 + self._xep_gap
-        off = t
-        slot_lat = torch.cat([cur_mem[:, cur[:1]], *ctx_lat, cur_mem[:, cur[1:]]], dim=1)
-        times = [off + cur[0]] + ctx_times + [off + x for x in cur[1:]]
-        eps = [0] + ctx_eps + [0] * (len(cur) - 1)
-        return {
-            "memory_slot_latents": slot_lat.contiguous(),
-            "memory_times": times,
-            "memory_episodes": eps,
-            "memory_context_index": int(off + c),
-        }
+        ctx = [(self._lat(o)["mem"], sel) for o, sel in p["ctx"]]
+        return assemble_xep_memory(cur_mem, p["cur"], c, ctx, self._xep_gap)
 
     # ------------------------------------------------------------------ metadata
     @property
@@ -485,4 +502,12 @@ class XepBucketBatchSampler(torch.utils.data.Sampler):
         return math.ceil(n / self.batch_size)
 
 
-__all__ = ["LiberoXepDataset", "XepBucketBatchSampler", "episode_latents", "memory_times", "select_latents"]
+__all__ = [
+    "LiberoXepDataset",
+    "XepBucketBatchSampler",
+    "assemble_xep_memory",
+    "episode_latents",
+    "memory_times",
+    "paired_prefix_latents",
+    "select_latents",
+]

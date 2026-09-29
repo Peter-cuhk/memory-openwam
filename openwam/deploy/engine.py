@@ -357,6 +357,22 @@ class JointInferenceEngine(BaseInferenceEngine):
                 "memory_context_index": conditions["memory_context_index"],
                 "memory_actions": conditions.get("memory_actions"),
             }
+            if conditions.get("memory_xep_context"):
+                # Cross-episode memory: encode this episode's history, then lay out
+                # [current anchor | earlier episodes | current history] exactly as the training reader.
+                from openwam.dataloader.libero_xep import assemble_xep_memory
+
+                cur = conditions.get("memory_latents")
+                if cur is None:
+                    cur = self.architecture.video_backbone.encode_memory_clips([conditions["memory_video"]])[0]
+                cur = cur[0] if cur.ndim == 5 else cur
+                sample = assemble_xep_memory(
+                    cur,
+                    [int(t) for t in conditions["memory_times"]],
+                    int(conditions["memory_context_index"]),
+                    conditions["memory_xep_context"],
+                    int(conditions.get("memory_xep_gap", 2)),
+                )
             memory_kwargs = self.architecture.prepare_memory_inputs([sample])
         elif getattr(self.architecture, "memory_enabled", False):
             raise RuntimeError("Memory-OpenWAM architecture needs memory_video/memory_times in conditions.")

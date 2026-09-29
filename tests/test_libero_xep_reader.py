@@ -92,3 +92,31 @@ def test_bucket_sampler_balances_ranks():
     assert np.median(spreads) <= 4
     ds.set_epoch(1)
     assert list(iter(bs)) != batches  # reshuffled per epoch
+
+
+def test_deploy_context_matches_training_layout():
+    """WAMPolicy's memory_context loading + assemble_xep_memory == the reader's sample (paired prefix)."""
+    from openwam.dataloader.libero_xep import assemble_xep_memory
+    from openwam.deploy.policy import WAMPolicy
+
+    ds = LiberoXepDataset(str(CACHE), xep_p_empty=0.0, xep_max_episodes=1)
+    checked = 0
+    for idx in range(0, len(ds), 97):
+        e, c = ds._index[idx]
+        ep = ds._eps[e]
+        p = ds.plan(idx)
+        if ep["kind"] != "expert" or not p["ctx"]:
+            continue
+        s = ds[idx]
+        ctx = WAMPolicy._load_xep_context(
+            {"cache_dir": str(CACHE), "gap": 2, "episodes": [{"key": ep["rollout"], "step": ep["step"], "budget": 8}]}
+        )
+        cur_mem = ds._lat(e)["mem"]
+        d = assemble_xep_memory(cur_mem, p["cur"], c, ctx, 2)
+        assert d["memory_times"] == s["memory_times"] and d["memory_episodes"] == s["memory_episodes"]
+        assert d["memory_context_index"] == s["memory_context_index"]
+        assert torch.equal(d["memory_slot_latents"], s["memory_slot_latents"])
+        checked += 1
+        if checked >= 10:
+            break
+    assert checked > 0
