@@ -52,6 +52,10 @@ class MemoryConfig:
     # token of a slot, so readers can tell a past attempt from the current one beyond RoPE time.
     # Zero-init -> no-op at step 0. 0 disables it.
     episode_embed: int = 0
+    # Exact block-structured joint attention (utils/memory_attention.py) instead of dense SDPA over
+    # the whole [memory | window | action] sequence: same outputs, far less compute / mask memory
+    # for long memories. Training forward only; deploy paths keep their own KV-cache attention.
+    structured_attention: bool = False
 
     def __post_init__(self) -> None:
         if self.gist_tokens <= 0:
@@ -72,7 +76,11 @@ class MemoryConfig:
             raise ValueError("memory.episode_embed cannot be negative.")
 
     def mask_cfg(self) -> dict:
-        return {"recent_kv": bool(self.recent_kv), "f_cur_reads_memory": bool(self.f_cur_reads_memory)}
+        return {
+            "recent_kv": bool(self.recent_kv),
+            "f_cur_reads_memory": bool(self.f_cur_reads_memory),
+            "structured_attention": bool(self.structured_attention),
+        }
 
 
 _FIELDS = tuple(MemoryConfig.__dataclass_fields__)

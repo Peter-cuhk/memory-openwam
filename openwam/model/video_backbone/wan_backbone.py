@@ -1164,24 +1164,38 @@ class WanBase(VideoBackbone):
     # ABC: Unified preprocessing (1)
     # ================================================================
 
+    def _vae_spatial_factor(self) -> int:
+        """Pixels per latent cell of the native VAE (16 for Wan2.2)."""
+        if self.video_encoder is not None:
+            return int(self.video_encoder.properties.spatial_compression)
+        return int(getattr(self.vae, "upsampling_factor", 16))
+
     def preprocess_input_for_train(self, *, frames=None, text=None, **kw) -> dict:
         """Unified train preprocessing: raw data (``frames``/``text``, optional
         ``vace_videos``/``ref_images`` in kw) → the denoising-loop input dict.
         """
         device = self.device
         dtype = self.dtype
-
-        height, width, num_frames = check_resize_height_width(
-            frames[0][0].size[1],
-            frames[0][0].size[0],
-            len(frames[0]),
-            height_division_factor=self._height_division_factor,
-            width_division_factor=self._width_division_factor,
-            time_division_factor=self._time_division_factor,
-            time_division_remainder=self._time_division_remainder,
-        )
-
-        batch_size = len(frames)
+        # Precomputed window latents (e.g. the LIBERO xep cache): the reader already VAE-encoded the
+        # exact clip this path would encode, so skip decoding / preprocessing / the VAE.
+        video_latents = kw.get("video_latents")
+        if video_latents is not None:
+            input_latents = torch.stack([torch.as_tensor(v) for v in video_latents], dim=0).to(dtype=dtype, device=device)
+            _, _, t_lat, h_lat, w_lat = input_latents.shape
+            height, width = h_lat * self._vae_spatial_factor(), w_lat * self._vae_spatial_factor()
+            num_frames = (t_lat - 1) * int(self._temporal_compression) + 1
+            batch_size = input_latents.shape[0]
+        else:
+            height, width, num_frames = check_resize_height_width(
+                frames[0][0].size[1],
+                frames[0][0].size[0],
+                len(frames[0]),
+                height_division_factor=self._height_division_factor,
+                width_division_factor=self._width_division_factor,
+                time_division_factor=self._time_division_factor,
+                time_division_remainder=self._time_division_remainder,
+            )
+            batch_size = len(frames)
         if self._text_embedding_cache is not None:
             context, seq_lens = wan_encode.lookup_text_cache(
                 text, self._text_embedding_cache, device=device, dtype=dtype
@@ -1191,16 +1205,19 @@ class WanBase(VideoBackbone):
                 text, tokenizer=self._tokenizer, text_encoder=self.text_encoder, device=device
             )
 
-        all_input_videos = []
-        for clip_frames in frames:
-            all_input_videos.append(
-                wan_encode.preprocess_video(
-                    clip_frames, encoder=self.video_encoder, dtype=self.dtype, device=self.device
+        if video_latents is None:
+            all_input_videos = []
+            for clip_frames in frames:
+                all_input_videos.append(
+                    wan_encode.preprocess_video(
+                        clip_frames, encoder=self.video_encoder, dtype=self.dtype, device=self.device
+                    )
                 )
-            )
-        stacked_inputs = torch.cat(all_input_videos, dim=0)
-        input_latents = wan_encode.encode_video(stacked_inputs, vae=self.vae, encoder=self.video_encoder)
-        input_latents = input_latents.to(dtype=dtype, device=device)
+            stacked_inputs = torch.cat(all_input_videos, dim=0)
+            input_latents = wan_encode.encode_video(stacked_inputs, vae=self.vae, encoder=self.video_encoder)
+            input_latents = input_latents.to(dtype=dtype, device=device)
+        else:
+            stacked_inputs = None
 
         # Variant-specific first-frame / control conditioning lives in
         # ``self._variant``, so this method carries no per-variant ``if``.

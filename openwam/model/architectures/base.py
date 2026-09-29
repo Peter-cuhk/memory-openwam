@@ -1102,8 +1102,10 @@ class BaseWAMArchitecture(ABC, nn.Module):
         all_action_masks: list = []
         all_video_masks: list = []
 
+        all_video_latents: list = []
         for sample in samples:
-            all_frames.append(sample["video"])
+            all_frames.append(sample.get("video"))
+            all_video_latents.append(sample.get("video_latents"))
             all_prompts.append(sample["prompt"])
             all_vace_videos.append(sample.get("vace_video"))
             all_ref_images.append(sample.get("first_frame_image"))
@@ -1163,11 +1165,15 @@ class BaseWAMArchitecture(ABC, nn.Module):
         if any(ref_flags) and not all(ref_flags):
             raise ValueError("Mixed reference images in batch: all samples must be consistent.")
 
+        lat_flags = [v is not None for v in all_video_latents]
+        if any(lat_flags) and not all(lat_flags):
+            raise ValueError("Mixed video_latents in batch: all samples must carry precomputed window latents or none.")
         preprocessed = self.preprocess(
             frames=all_frames,
             text=all_prompts,
             vace_videos=all_vace_videos,
             ref_images=all_ref_images if ref_flags[0] else None,
+            video_latents=all_video_latents if lat_flags[0] else None,
         )
 
         action_data = torch.cat(all_actions, dim=0) if all_actions[0] is not None else None

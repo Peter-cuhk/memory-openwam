@@ -83,6 +83,10 @@ def _build_accelerator(cfg: DictConfig):
         offload_optimizer_device=str(t.offload_optimizer_device),
     )
 
+    if str(cfg.dataloader.get("type", "")) == "libero_xep" and bool(t.get("bucket_batches", True)):
+        # A DataLoader built with batch_sampler= has batch_size=None, so DeepSpeed cannot infer it.
+        plugin.deepspeed_config["train_micro_batch_size_per_gpu"] = int(t.batch_size)
+
     return accelerate.Accelerator(
         gradient_accumulation_steps=grad_accum,
         deepspeed_plugin=plugin,
