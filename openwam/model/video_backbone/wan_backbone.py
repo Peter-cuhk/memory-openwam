@@ -502,6 +502,7 @@ class WanBase(VideoBackbone):
                 memory_tokens=kw["memory_tokens"],
                 memory_ctx_hide_last_n=int(kw.get("memory_ctx_hide_last_n", 0) or 0),
                 memory_actions=kw.get("memory_actions"),
+                memory_episodes=kw.get("memory_episodes"),
             )
         elif memory_stream is not None:
             state = self._attach_memory_stream(
@@ -540,6 +541,7 @@ class WanBase(VideoBackbone):
         memory_tokens: nn.Module,
         memory_ctx_hide_last_n: int = 0,
         memory_actions: Optional[Tensor] = None,
+        memory_episodes: Optional[list] = None,
     ) -> BlockLoopState:
         """Prepend ``[A | F_1..F_T | G_0..G_T]`` to the window tokens.
 
@@ -576,6 +578,7 @@ class WanBase(VideoBackbone):
             grid_width=mw,
             gist_per_latent=int(memory_tokens.gist_tokens.shape[1]),
             window_frames=int(state.grid_frames),
+            memory_episodes=memory_episodes,
             device=hidden.device,
         )
         if layout.n_slots != n_slots:
@@ -584,6 +587,11 @@ class WanBase(VideoBackbone):
         frame_tokens = rearrange(mem, "b d t h w -> b (t h w) d")
         gist = memory_tokens.gist_tokens.to(dtype=hidden.dtype, device=hidden.device)
         gist_tokens = gist[:, None].expand(B, n_slots, -1, -1)
+        ep_off = memory_tokens.episode_offsets(layout.slot_episode) if hasattr(memory_tokens, "episode_offsets") else None
+        if ep_off is not None:
+            ep_off = ep_off.to(dtype=hidden.dtype, device=hidden.device)  # (B, n_slots, D)
+            frame_tokens = frame_tokens + ep_off.repeat_interleave(tokens_per_frame, dim=1)
+            gist_tokens = gist_tokens + ep_off[:, :, None, :]
         if getattr(memory_tokens, "action_history_mlp", None) is not None and memory_actions is None:
             raise ValueError("memory.action_history=true but no memory_actions reached the backbone.")
         if memory_actions is not None:

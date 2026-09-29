@@ -47,6 +47,11 @@ class MemoryConfig:
     # first frame. Applied in the backbone right before the memory rows are built (train, recompute, prefix_once,
     # streaming alike); see ``blind_history_latents``.
     history_video_blind: bool = False
+    # Cross-episode memory (2026-09-29): a learned per-age embedding (0 = current episode,
+    # k = k episodes ago, ages >= episode_embed - 1 share the last row) added to every memory
+    # token of a slot, so readers can tell a past attempt from the current one beyond RoPE time.
+    # Zero-init -> no-op at step 0. 0 disables it.
+    episode_embed: int = 0
 
     def __post_init__(self) -> None:
         if self.gist_tokens <= 0:
@@ -63,6 +68,8 @@ class MemoryConfig:
             raise ValueError("memory.action_history_noise_* cannot be negative.")
         if not 0.0 <= self.action_history_dropout <= 1.0:
             raise ValueError("memory.action_history_dropout must be in [0, 1].")
+        if self.episode_embed < 0:
+            raise ValueError("memory.episode_embed cannot be negative.")
 
     def mask_cfg(self) -> dict:
         return {"recent_kv": bool(self.recent_kv), "f_cur_reads_memory": bool(self.f_cur_reads_memory)}
@@ -132,6 +139,17 @@ class MemoryTokens(nn.Module):
             nn.init.zeros_(self.action_history_mlp[-1].bias)
         else:
             self.action_history_mlp = None
+        if cfg.episode_embed > 0:
+            self.episode_embedding = nn.Parameter(torch.zeros(cfg.episode_embed, dim))
+        else:
+            self.episode_embedding = None
+
+    def episode_offsets(self, slot_episode: torch.Tensor) -> Optional[torch.Tensor]:
+        """``(B, n_slots)`` episode ages -> ``(B, n_slots, dim)`` token offsets (None when disabled)."""
+        if self.episode_embedding is None:
+            return None
+        idx = slot_episode.clamp(min=0, max=self.episode_embedding.shape[0] - 1)
+        return self.episode_embedding[idx.to(self.episode_embedding.device)]
 
     def action_embedding(self, actions: torch.Tensor) -> torch.Tensor:
         """``(B, S, steps, D)`` normalized actions per memory slot -> ``(B, S, dim)`` gist offsets.

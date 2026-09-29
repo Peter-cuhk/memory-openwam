@@ -77,6 +77,19 @@ class MemoryTokenLayout:
     gist_per_latent: int
     window_frames: int
     context_index: Tensor  # (B,)
+    # Cross-episode memory: per-token episode age (0 = current episode / window, k = k episodes ago,
+    # -1 = padding) and the per-slot view of time / episode / validity, all per sample.
+    episode: Optional[Tensor] = None  # (B, S)
+    # Frame tokens of each episode's first slot (its anchor while that episode was live); for the
+    # current episode this is slot 0 (role ANCHOR), for older episodes a HIST_FRAME-role slot.
+    episode_start: Optional[Tensor] = None  # (B, S) bool
+    slot_time: Optional[Tensor] = None  # (B, n_slots)
+    slot_episode: Optional[Tensor] = None  # (B, n_slots)
+    slot_valid: Optional[Tensor] = None  # (B, n_slots)
+
+    @property
+    def multi_episode(self) -> bool:
+        return self.slot_episode is not None and bool((self.slot_episode > 0).any())
 
     @property
     def sequence_length(self) -> int:
@@ -98,6 +111,46 @@ class MemoryTokenLayout:
         return self.role == int(role)
 
 
+def validate_memory_slots(times: Sequence[int], episodes: Optional[Sequence[int]], context_index: int, *, b: int = 0) -> None:
+    """Check one sample's slot list (see :func:`build_memory_token_layout`)."""
+    times = [int(t) for t in times]
+    c = int(context_index)
+    if episodes is None:
+        # Single episode: [A=0, F_...] strictly increasing, <= c.
+        if not times or times[0] != 0:
+            raise ValueError(f"memory_times[{b}] must start with the anchor at time 0, got {times}.")
+        if any(t1 <= t0 for t0, t1 in zip(times, times[1:])):
+            raise ValueError(f"memory_times[{b}] must be strictly increasing, got {times}.")
+        if times[-1] > c:
+            raise ValueError(f"memory_times[{b}] reaches time {times[-1]} beyond context_index {c}.")
+        return
+    eps = [int(e) for e in episodes]
+    if len(eps) != len(times) or not times:
+        raise ValueError(f"memory_episodes[{b}] must match memory_times[{b}] ({len(eps)} vs {len(times)}).")
+    if eps[0] != 0:
+        raise ValueError(f"memory slot 0 must be the current episode's anchor (episode 0), got episodes {eps}.")
+    if min(eps) < 0:
+        raise ValueError(f"memory_episodes[{b}] must be >= 0 (0 = current, k = k episodes ago), got {eps}.")
+    anchor = times[0]
+    cur = [t for t, e in zip(times, eps) if e == 0]
+    if any(t1 <= t0 for t0, t1 in zip(cur, cur[1:])) or cur[-1] > c:
+        raise ValueError(f"memory_times[{b}]: current-episode slots {cur} must increase from the anchor and stay <= {c}.")
+    by_ep: dict = {}
+    for t, e in zip(times, eps):
+        if e > 0:
+            by_ep.setdefault(e, []).append(t)
+    prev_end = None
+    for e in sorted(by_ep, reverse=True):  # oldest episode first
+        ts = by_ep[e]
+        if any(t1 <= t0 for t0, t1 in zip(ts, ts[1:])):
+            raise ValueError(f"memory_times[{b}]: episode {e} slots {ts} must be strictly increasing.")
+        if prev_end is not None and ts[0] <= prev_end:
+            raise ValueError(f"memory_times[{b}]: episode {e} starts at {ts[0]} before the older episode ends ({prev_end}).")
+        prev_end = ts[-1]
+    if prev_end is not None and prev_end >= anchor:
+        raise ValueError(f"memory_times[{b}]: context episodes must end before the current anchor (time {anchor}).")
+
+
 def build_memory_token_layout(
     *,
     memory_times: Sequence[Sequence[int]],
@@ -107,6 +160,7 @@ def build_memory_token_layout(
     grid_width: int,
     gist_per_latent: int,
     window_frames: int,
+    memory_episodes: Optional[Sequence[Optional[Sequence[int]]]] = None,
     device: torch.device | str = "cpu",
 ) -> MemoryTokenLayout:
     """Build the padded batch layout.
@@ -119,6 +173,16 @@ def build_memory_token_layout(
         context_index: per-sample absolute latent time ``c`` of ``F_cur``.
         tokens_per_frame: ``grid_height * grid_width`` patch tokens per latent.
         window_frames: latent frames of the OpenWAM window (``F_cur`` + noisy).
+        memory_episodes: cross-episode memory (optional). Per slot, how many
+            episodes ago it was recorded (0 = the current episode, ``k`` = the
+            ``k``-th previous episode). All slots then live on one stream time
+            axis: older episodes first, a reset gap, the current episode's
+            anchor (slot 0, not necessarily time 0), its history, the window at
+            ``c``. The only rule that looks at episodes: memory-write rows see
+            the anchor and ``F_{t-1}`` of their own episode only; gists stay
+            causal in stream time across episodes, and readers see the current
+            anchor plus every gist (see :func:`build_memory_video_mask`).
+            ``None`` (or all zeros) is exactly the single-episode layout.
     """
     if grid_height * grid_width != tokens_per_frame:
         raise ValueError("tokens_per_frame must equal grid_height * grid_width.")
@@ -127,19 +191,14 @@ def build_memory_token_layout(
     batch = len(memory_times)
     if batch == 0 or len(context_index) != batch:
         raise ValueError("memory_times and context_index must have the same non-zero batch size.")
+    if memory_episodes is not None and len(memory_episodes) != batch:
+        raise ValueError("memory_episodes must have one entry per sample.")
     n_slots = max(len(times) for times in memory_times)
     if n_slots == 0:
         raise ValueError("Every sample needs at least the anchor memory slot.")
     for b, times in enumerate(memory_times):
-        times = [int(t) for t in times]
-        if not times or times[0] != 0:
-            raise ValueError(f"memory_times[{b}] must start with the anchor at time 0, got {times}.")
-        if any(t1 <= t0 for t0, t1 in zip(times, times[1:])):
-            raise ValueError(f"memory_times[{b}] must be strictly increasing, got {times}.")
-        if times[-1] > int(context_index[b]):
-            raise ValueError(
-                f"memory_times[{b}] reaches time {times[-1]} beyond context_index {int(context_index[b])}."
-            )
+        eps = None if memory_episodes is None else memory_episodes[b]
+        validate_memory_slots(times, eps, int(context_index[b]), b=b)
 
     tpf = tokens_per_frame
     n_frame_mem = n_slots * tpf
@@ -172,18 +231,34 @@ def build_memory_token_layout(
 
     time = torch.zeros(batch, seq, dtype=torch.long)
     valid = torch.ones(batch, seq, dtype=torch.bool)
+    episode = torch.zeros(batch, seq, dtype=torch.long)
+    episode_start = torch.zeros(batch, seq, dtype=torch.bool)
+    slot_times = torch.zeros(batch, n_slots, dtype=torch.long)
+    slot_eps = torch.full((batch, n_slots), -1, dtype=torch.long)
+    slot_valids = torch.zeros(batch, n_slots, dtype=torch.bool)
     ctx = torch.tensor([int(c) for c in context_index], dtype=torch.long)
     for b, times in enumerate(memory_times):
         times = [int(t) for t in times]
         n_valid = len(times)
+        eps = [0] * n_valid if memory_episodes is None or memory_episodes[b] is None else [int(e) for e in memory_episodes[b]]
         # Padded slots get times after the window so they never alias a real
         # slot; they are masked out of every attention anyway.
         slot_time = torch.tensor(times + [ctx[b].item() + window_frames + i for i in range(n_slots - n_valid)])
         slot_valid = torch.tensor([True] * n_valid + [False] * (n_slots - n_valid))
+        slot_ep = torch.tensor(eps + [-1] * (n_slots - n_valid))
+        seen: set = set()
+        slot_start = torch.zeros(n_slots, dtype=torch.bool)
+        for i in sorted(range(n_valid), key=lambda i: times[i]):
+            if eps[i] not in seen:
+                seen.add(eps[i])
+                slot_start[i] = True
         mem = slot[:n_memory]
         time[b, :n_memory] = slot_time[mem]
         valid[b, :n_memory] = slot_valid[mem]
+        episode[b, :n_memory] = slot_ep[mem]
+        episode_start[b, :n_frame_mem] = slot_start[slot[:n_frame_mem]]
         time[b, n_memory:] = ctx[b] + frame_of_token[n_memory:]
+        slot_times[b], slot_eps[b], slot_valids[b] = slot_time, slot_ep, slot_valid
 
     dev = torch.device(device)
     return MemoryTokenLayout(
@@ -199,6 +274,11 @@ def build_memory_token_layout(
         gist_per_latent=gist_per_latent,
         window_frames=window_frames,
         context_index=ctx.to(dev),
+        episode=episode.to(dev),
+        episode_start=episode_start.to(dev),
+        slot_time=slot_times.to(dev),
+        slot_episode=slot_eps.to(dev),
+        slot_valid=slot_valids.to(dev),
     )
 
 
@@ -235,8 +315,15 @@ def build_memory_video_mask(
     qC = is_cur[None, :, None]
     qN = is_noisy[None, :, None]
 
-    # Memory-write rows (CoCo rule): anchor | F_{t}, F_{t-1} | G_{<=t}.
-    mem_rows = qM & (kA | (kH & ((tk == tq) | (tk == tq - 1))) | (kG & (tk <= tq)))
+    # Memory-write rows (CoCo rule): anchor | F_{t}, F_{t-1} | G_{<=t}. Across episodes each row sees
+    # the anchor (first slot) and F_{t-1} of its own episode only, exactly what it saw while that
+    # episode was live; gists stay causal in stream time, so they carry information across resets.
+    if layout.episode is not None:
+        same_ep = layout.episode[:, :, None] == layout.episode[:, None, :]  # (B, S, S)
+        k_start = kA if layout.episode_start is None else (kA | layout.episode_start[:, None, :])
+        mem_rows = qM & (((k_start | (kH & ((tk == tq) | (tk == tq - 1)))) & same_ep) | (kG & (tk <= tq)))
+    else:
+        mem_rows = qM & (kA | (kH & ((tk == tq) | (tk == tq - 1))) | (kG & (tk <= tq)))
 
     # What readers may see of the memory: anchor + causal gists (+ F_c).
     reader_memory = kA | (kG & (tk <= c))
@@ -429,6 +516,7 @@ def build_memory_rope_freqs(
 
 
 __all__ = [
+    "validate_memory_slots",
     "MemoryRole",
     "MemoryTokenLayout",
     "build_memory_token_layout",

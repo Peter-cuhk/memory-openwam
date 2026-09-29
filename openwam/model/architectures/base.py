@@ -256,6 +256,8 @@ class BaseWAMArchitecture(ABC, nn.Module):
         latents_list: list[torch.Tensor] = []
         times_list: list[list[int]] = []
         ctx_list: list[int] = []
+        episodes_list: list[Optional[list[int]]] = []
+        preselected: list[bool] = []
         to_encode: list[tuple[int, list]] = []
         for i, sample in enumerate(samples):
             times = sample.get("memory_times")
@@ -267,6 +269,17 @@ class BaseWAMArchitecture(ABC, nn.Module):
                 )
             times_list.append([int(t) for t in times])
             ctx_list.append(int(ctx))
+            eps = sample.get("memory_episodes")
+            episodes_list.append(None if eps is None else [int(e) for e in eps])
+            # Cross-episode readers hand over the kept slots already in slot order (their times live
+            # on a stream axis that does not index any single episode's latent sequence).
+            slot_lat = sample.get("memory_slot_latents")
+            preselected.append(slot_lat is not None)
+            if slot_lat is not None:
+                if isinstance(slot_lat, np.ndarray):
+                    slot_lat = torch.from_numpy(slot_lat)
+                latents_list.append(slot_lat.unsqueeze(0) if slot_lat.ndim == 4 else slot_lat)
+                continue
             lat = sample.get("memory_latents")
             if lat is not None:
                 if isinstance(lat, np.ndarray):
@@ -284,10 +297,15 @@ class BaseWAMArchitecture(ABC, nn.Module):
                 latents_list[i] = lat
         # Keep only the requested slots (absolute latent index == chunk index).
         kept: list[torch.Tensor] = []
-        for lat, times in zip(latents_list, times_list):
-            lat = lat.to(dtype=self.dtype, device=self.device)
+        for lat, times, pre in zip(latents_list, times_list, preselected):
+            lat = lat.to(dtype=self.dtype, device=self.device, non_blocking=True)
             if lat.ndim != 5:
                 raise ValueError(f"memory latents must be (1, z, T, H, W), got {tuple(lat.shape)}")
+            if pre:
+                if lat.shape[2] != len(times):
+                    raise ValueError(f"memory_slot_latents has {lat.shape[2]} slots but memory_times lists {len(times)}.")
+                kept.append(lat)
+                continue
             if max(times) >= lat.shape[2]:
                 raise ValueError(f"memory_times {times} exceed the encoded history length {lat.shape[2]}.")
             kept.append(lat[:, :, times])
@@ -324,6 +342,8 @@ class BaseWAMArchitecture(ABC, nn.Module):
             "memory_times": times_list,
             "memory_context_index": ctx_list,
         }
+        if any(e is not None for e in episodes_list):
+            out["memory_episodes"] = [e if e is not None else [0] * len(t) for e, t in zip(episodes_list, times_list)]
         if memory_actions is not None:
             out["memory_actions"] = memory_actions
         return out
