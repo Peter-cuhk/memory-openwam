@@ -366,11 +366,12 @@ class JointInferenceEngine(BaseInferenceEngine):
                 if cur is None:
                     cur = self.architecture.video_backbone.encode_memory_clips([conditions["memory_video"]])[0]
                 cur = cur[0] if cur.ndim == 5 else cur
+                ctx = [(m.to(device=cur.device, dtype=cur.dtype), sel) for m, sel in conditions["memory_xep_context"]]
                 sample = assemble_xep_memory(
                     cur,
                     [int(t) for t in conditions["memory_times"]],
                     int(conditions["memory_context_index"]),
-                    conditions["memory_xep_context"],
+                    ctx,
                     int(conditions.get("memory_xep_gap", 2)),
                 )
             memory_kwargs = self.architecture.prepare_memory_inputs([sample])

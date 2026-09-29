@@ -899,6 +899,15 @@ class BaseWAMArchitecture(ABC, nn.Module):
             if fresh:
                 logger.info("Memory parameters not in checkpoint, freshly initialized: %s", fresh)
                 missing = [k for k in missing if not k.startswith("memory.")]
+        vb = getattr(self, "video_backbone", None)
+        if unexpected and vb is not None and getattr(vb, "text_encoder", None) is None:
+            # A checkpoint finetuned with a T5 prompt cache from a T5-carrying checkpoint still stores the
+            # frozen T5; when this build loads T5 separately (precomputed_text_encoder_path) those keys are
+            # redundant copies of the same pretrained weights.
+            t5 = [k for k in unexpected if k.startswith("video_backbone.text_encoder.")]
+            if t5:
+                logger.info("Ignoring %d frozen T5 keys in the checkpoint (T5 is loaded separately).", len(t5))
+                unexpected = [k for k in unexpected if not k.startswith("video_backbone.text_encoder.")]
         if strict and not has_vlm:
             if missing or unexpected:
                 raise RuntimeError(f"Strict load failed: missing={missing}, unexpected={unexpected}")
