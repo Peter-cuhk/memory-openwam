@@ -386,13 +386,16 @@ class DualSystemMoTDriver:
                 recent_kv=bool(mem_cfg.get("recent_kv", False)),
                 reader_sees_memory=vstate.extras.get("memory_reader_sees_memory"),
                 with_gate=gist_gate is not None,
+                prefix_valid=None if vstate.extras.get("memory_prefix") is None else vstate.extras["memory_prefix"]["valid"],
             )
+            prefix = vstate.extras.get("memory_prefix")
             for layer_id in range(self.num_layers):
+                pkv = None if prefix is None or plan.mem_prefix_mask is None else (prefix["k"][layer_id], prefix["v"][layer_id])
                 vstate, astate = self.step(
                     layer_id,
                     vstate,
                     astate,
-                    attn_mask=plan.for_layer(gist_gate[layer_id] if gist_gate is not None else None),
+                    attn_mask=plan.for_layer(gist_gate[layer_id] if gist_gate is not None else None, pkv),
                     use_gradient_checkpointing=use_gradient_checkpointing,
                     use_gradient_checkpointing_offload=use_gradient_checkpointing_offload,
                 )

@@ -56,6 +56,11 @@ class MemoryConfig:
     # the whole [memory | window | action] sequence: same outputs, far less compute / mask memory
     # for long memories. Training forward only; deploy paths keep their own KV-cache attention.
     structured_attention: bool = False
+    # Cross-episode memory speed-up: False = older episodes' memory rows run once without grad and
+    # reach the main pass only as per-layer gist K/V (forward identical; the current loss then does
+    # not train how *past* episodes are written, and the episode embedding of ages > 0 stays unused).
+    # Requires structured_attention.
+    context_grad: bool = True
 
     def __post_init__(self) -> None:
         if self.gist_tokens <= 0:
@@ -74,6 +79,8 @@ class MemoryConfig:
             raise ValueError("memory.action_history_dropout must be in [0, 1].")
         if self.episode_embed < 0:
             raise ValueError("memory.episode_embed cannot be negative.")
+        if not self.context_grad and not self.structured_attention:
+            raise ValueError("memory.context_grad=false needs memory.structured_attention=true.")
 
     def mask_cfg(self) -> dict:
         return {

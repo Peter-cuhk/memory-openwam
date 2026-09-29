@@ -146,9 +146,13 @@ class OpenWAMTrainer:
             self.architecture = build_architecture(resolved_arch.registry_name, resolved_arch.params)
         if text_cache is not None:
             if getattr(self.architecture.video_backbone, "text_encoder", None) is not None:
-                raise ValueError("Cached text training requires a checkpoint saved without T5 weights")
+                if finetune_path is None:
+                    raise ValueError("Cached text training requires a checkpoint saved without T5 weights")
+                # Finetuning from a checkpoint that ships T5 (e.g. OpenWAM-Alpha-Sim-LIBERO): keep the frozen
+                # weights so saved checkpoints stay deployable, but encode prompts by cache lookup.
+                logger.info("Finetune checkpoint carries T5: kept (frozen, saved) but prompts come from the cache")
             self.architecture.video_backbone._text_embedding_cache = text_cache
-            logger.info("Using %d precomputed T5 embeddings; text encoder is not loaded", len(text_cache))
+            logger.info("Using %d precomputed T5 embeddings", len(text_cache))
         logger.info(
             "Architecture: %s (framework=%s variant=%s)",
             resolved_arch.registry_name,

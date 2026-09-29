@@ -1,0 +1,31 @@
+# LIBERO with cross-episode memory (xep): current window + its own history + failed attempts of the task.
+# Everything comes from the packed cache of scripts/build_libero_xep_cache.py (no video decode, no VAE).
+type: libero_xep
+cache_dir: /mnt/cpfs/workspace/memory-openwam/cache/libero_xep
+kinds: [expert, demo]            # current episodes: LIBERO-Recovery expert takeovers + no-noops demos
+suites: [spatial, object]        # the suites with failure-rollout video (LIBERO_10_LL)
+eval_split: strict               # never use experts/rollouts of this split's held-out eval scenes
+# OpenWAM-Alpha-Sim-LIBERO contract (native_delta_eef10); deploy normalizer keys eef / eef_state
+action_mode: eef
+normalization_stats_path: /mnt/cpfs/workspace/models/openwam/OpenWAM-Alpha-Sim-LIBERO/normalization_stats.npy
+normalize_mode: min-max
+unify_action: true
+unify_action_map: ["0-9"]
+num_frames: 33
+video_stride: 4
+height: 384
+width: 320
+multiview: true
+camera_layout: [observation.images.image, observation.images.image2, null]   # deploy canvas (LIBERO eval client)
+text_embedding_cache_path: /mnt/cpfs/workspace/memory-openwam/cache/libero_xep/t5_prompts.pt
+# memory
+memory_enabled: true
+memory_max_latents: 40           # current episode: anchor + newest
+xep_enabled: true
+xep_max_episodes: 2              # context episodes per sample (paired takeover prefix counts as one)
+xep_p_empty: 0.2                 # p(no context at all)
+xep_latents_per_episode: 8       # anchor + 7 per context episode
+xep_select: uniform              # uniform | tail (the paired prefix always keeps its tail)
+xep_paired_prefix: true
+xep_gap: 2                       # empty latent steps between episodes on the stream time axis
+lat_cache_items: 64

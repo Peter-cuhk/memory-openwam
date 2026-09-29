@@ -121,6 +121,7 @@ class LiberoXepDataset(BaseDataset):
         "xep_gap",
         "seed",
         "lat_cache_items",
+        "only_cached",
     )
 
     def __init__(
@@ -147,6 +148,7 @@ class LiberoXepDataset(BaseDataset):
         xep_gap: int = 2,
         seed: int = 0,
         lat_cache_items: int = 64,
+        only_cached: bool = False,
     ):
         super().__init__()
         self._cache_dir = Path(cache_dir)
@@ -182,11 +184,17 @@ class LiberoXepDataset(BaseDataset):
         self._eps: List[dict] = index["episodes"]
         self._by_key = {ep["key"]: i for i, ep in enumerate(self._eps)}
         kinds, suites = set(kinds), set(suites)
+        if only_cached:  # debug / smoke tests on a partially built cache
+            have = {p.stem for p in (self._cache_dir / "lat").glob("*.pt")}
+            self._cached = {ep["key"] for ep in self._eps if ep["key"].replace("/", "_") in have}
+        else:
+            self._cached = None
+        ok = lambda ep: self._cached is None or ep["key"] in self._cached  # noqa: E731
         test_flag = f"test_{eval_split}"
         # context pool: failed rollouts per (suite, task), never a held-out eval rollout
         self._pool: Dict[Tuple[str, str], List[int]] = {}
         for i, ep in enumerate(self._eps):
-            if ep["kind"] == "fail" and ep["suite"] in suites and not ep.get(test_flag, False):
+            if ep["kind"] == "fail" and ep["suite"] in suites and not ep.get(test_flag, False) and ok(ep):
                 self._pool.setdefault((ep["suite"], ep["task"]), []).append(i)
         # current-episode windows
         train_flag = f"train_{eval_split}"
@@ -195,6 +203,8 @@ class LiberoXepDataset(BaseDataset):
             if ep["kind"] not in kinds or ep["kind"] == "fail" or ep["suite"] not in suites:
                 continue
             if ep["kind"] == "expert" and split == "train" and not ep.get(train_flag, False):
+                continue
+            if not ok(ep):
                 continue
             for start in ep["windows"]:
                 self._index.append((i, int(start) // LATENT_STEPS))
@@ -252,7 +262,12 @@ class LiberoXepDataset(BaseDataset):
             rng = self._rng(idx)
             if rng.random() >= self._xep_p_empty:
                 paired = None
-                if ep["kind"] == "expert" and self._xep_paired_prefix and ep.get("rollout") in self._by_key:
+                if (
+                    ep["kind"] == "expert"
+                    and self._xep_paired_prefix
+                    and ep.get("rollout") in self._by_key
+                    and (self._cached is None or ep["rollout"] in self._cached)
+                ):
                     r = self._by_key[ep["rollout"]]
                     n_prefix = min((int(ep["step"]) + 1) // LATENT_STEPS + 1, episode_latents(self._eps[r]["length"]))
                     paired = (r, select_latents(n_prefix, self._xep_budget, "tail"))

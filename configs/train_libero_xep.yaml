@@ -1,0 +1,64 @@
+# Memory-OpenWAM with cross-episode memory on LIBERO (spatial + object), warm-started from
+# OpenWAM-Alpha-Sim-LIBERO (native_delta_eef10). Branch memory-openwam-xep, docs/10-cross-episode-memory.md.
+#   NPROC_PER_NODE=8 bash scripts/train.sh --config-name train_libero_xep
+defaults:
+  - train
+  - override model: dual_system
+  - override dataloader: libero_xep
+  - _self_
+
+model:
+  video_backbone:
+    model_path: /mnt/cpfs/shared/models/base/Wan2.2-TI2V-5B
+    from_scratch: false
+  architecture:
+    variant: joint_self_attn
+    action_dim: 80
+    state_dim: 80
+    use_proprioception: true
+    attention_mask_mode: mutual
+    video_attention_mask_mode: first_frame_causal
+    memory:
+      enabled: true
+      gist_tokens: 8
+      max_latents: 40
+      recent_kv: false
+      f_cur_reads_memory: false
+      use_gist_gate: true
+      gate_init: -4.0
+      memory_dropout: 0.1
+      clean_noise_prob: 0.5
+      clean_noise_scale: 0.3
+      episode_embed: 4             # ages 0 (current), 1, 2, 3+
+      structured_attention: true   # exact block-structured attention (utils/memory_attention.py)
+
+training:
+  debug: false
+  finetune_ckpt_path: /mnt/cpfs/workspace/models/openwam/OpenWAM-Alpha-Sim-LIBERO
+  resume_ckpt_path: null
+  batch_size: 2
+  gradient_accumulation_steps: 1
+  bucket_batches: true
+  dataset_num_workers: 6
+  prefetch_factor: 4
+  learning_rate: 5e-5
+  video_lr: 2.5e-5
+  action_lr: 5e-5
+  memory_lr: 1e-3
+  num_epochs: 4
+  max_steps: null
+  mixed_precision: bf16
+  zero_stage: 2
+  use_gradient_checkpointing: true
+  offload_optimizer_device: none
+  save_steps: 1000
+  keep_last_k_ckpts: 4
+  save_full_states_for_resume: false
+
+project:
+  name: memory-openwam
+  seed: 42
+  output_dir: /mnt/cpfs/workspace/memory-openwam/outputs/libero_xep
+  wandb:
+    project: memory-openwam
+    run_name: libero_xep

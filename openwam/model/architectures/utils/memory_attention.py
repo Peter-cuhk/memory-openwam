@@ -53,6 +53,11 @@ class MemoryAttentionPlan:
     rd_keys: Tensor  # (B, Kr) long
     rd_mask: Tensor  # (B, 1, S_r, Kr) bool
     rd_gate_sel: Optional[Tensor]  # (B, 1, S_r, Kr) bool
+    # Older-episode gists supplied as per-layer K/V without query rows (memory.context_grad=false):
+    # appended after each row group's own keys.
+    mem_prefix_mask: Optional[Tensor] = None  # (B*n, 1, tpf+g, P) bool
+    rd_prefix_mask: Optional[Tensor] = None  # (B, 1, S_r, P) bool
+    rd_prefix_gate: Optional[Tensor] = None  # (B, 1, S_r, P) bool
 
     @classmethod
     @torch.no_grad()
@@ -66,6 +71,7 @@ class MemoryAttentionPlan:
         recent_kv: bool = False,
         reader_sees_memory: Optional[Tensor] = None,
         with_gate: bool = False,
+        prefix_valid: Optional[Tensor] = None,
     ) -> "MemoryAttentionPlan":
         dense = build_memory_joint_mask(
             layout,
@@ -132,9 +138,22 @@ class MemoryAttentionPlan:
         b2 = torch.arange(B, device=dev)[:, None, None]
         rd_mask = dense[b2, rd_rows[None, :, None], rd_keys[:, None, :]] & keep_r[:, None, :]
         rd_gate_sel = None
+        sel = None
         if with_gate:
             sel = build_gist_gate_selector(layout, s_action, f_cur_reads_memory=f_cur_reads_memory)[:, 0]
             rd_gate_sel = sel[b2, rd_rows[None, :, None], rd_keys[:, None, :]][:, None]
+        mem_prefix_mask = rd_prefix_mask = rd_prefix_gate = None
+        if prefix_valid is not None and prefix_valid.shape[1] > 0:
+            pv = prefix_valid.to(device=dev, dtype=torch.bool)  # (B, P)
+            # every valid current memory row is later in stream time than any older-episode gist
+            mem_prefix_mask = (valid[:, :, None, None] & pv[:, None, None, :]).expand(B, n, tpf + g, pv.shape[1])
+            mem_prefix_mask = mem_prefix_mask.reshape(B * n, 1, tpf + g, -1)
+            gist_c = torch.arange(n_frame_mem, n_mem, device=dev)
+            reads = dense[:, n_mem:, :][:, :, gist_c].any(-1)  # (B, S_r): the row reads gists at all
+            rd_prefix_mask = (reads[:, :, None] & pv[:, None, :])[:, None]
+            if sel is not None:
+                gated = sel[:, n_mem:, :][:, :, gist_c].any(-1)
+                rd_prefix_gate = (gated[:, :, None] & pv[:, None, :])[:, None]
         return cls(
             n_slots=n,
             tpf=tpf,
@@ -146,18 +165,24 @@ class MemoryAttentionPlan:
             rd_keys=rd_keys,
             rd_mask=rd_mask[:, None],
             rd_gate_sel=rd_gate_sel,
+            mem_prefix_mask=mem_prefix_mask,
+            rd_prefix_mask=rd_prefix_mask,
+            rd_prefix_gate=rd_prefix_gate,
         )
 
-    def for_layer(self, gate: Optional[Tensor]) -> "MemoryAttentionLayer":
-        return MemoryAttentionLayer(self, gate)
+    def for_layer(self, gate: Optional[Tensor], prefix_kv: Optional[tuple] = None) -> "MemoryAttentionLayer":
+        return MemoryAttentionLayer(self, gate, prefix_kv)
 
 
 class MemoryAttentionLayer:
-    """One layer's view of a plan (carries that layer's gist-gate scalar)."""
+    """One layer's view of a plan (carries that layer's gist-gate scalar and prefix gist K/V)."""
 
-    def __init__(self, plan: MemoryAttentionPlan, gate: Optional[Tensor]):
+    def __init__(self, plan: MemoryAttentionPlan, gate: Optional[Tensor], prefix_kv: Optional[tuple] = None):
         self.plan = plan
         self.gate = gate
+        if (prefix_kv is None) != (plan.mem_prefix_mask is None):
+            raise ValueError("prefix K/V must be given exactly when the plan was built with prefix_valid.")
+        self.prefix_kv = prefix_kv
         # duck-typing guards used by callers that inspect masks
         self.dtype = torch.float32
 
@@ -177,8 +202,15 @@ class MemoryAttentionLayer:
         q_m = torch.cat([q_frames, q_gists], dim=2).reshape(B * n, tpf + g, HD)
         k_m = k_cat[bidx, p.mem_keys].reshape(B * n, -1, HD)
         v_m = v_cat[bidx, p.mem_keys].reshape(B * n, -1, HD)
+        mem_mask = p.mem_mask
+        if self.prefix_kv is not None:
+            k_p, v_p = (t.to(dtype=k_cat.dtype) for t in self.prefix_kv)  # (B, P, HD)
+            P = k_p.shape[1]
+            k_m = torch.cat([k_m, k_p[:, None].expand(B, n, P, HD).reshape(B * n, P, HD)], dim=1)
+            v_m = torch.cat([v_m, v_p[:, None].expand(B, n, P, HD).reshape(B * n, P, HD)], dim=1)
+            mem_mask = torch.cat([mem_mask, p.mem_prefix_mask], dim=-1)
         heads = lambda x: rearrange(x, "b s (h d) -> b h s d", h=n_heads)  # noqa: E731
-        o_m = F.scaled_dot_product_attention(heads(q_m), heads(k_m), heads(v_m), attn_mask=p.mem_mask)
+        o_m = F.scaled_dot_product_attention(heads(q_m), heads(k_m), heads(v_m), attn_mask=mem_mask)
         o_m = rearrange(o_m, "b h s d -> b s (h d)").reshape(B, n, tpf + g, HD)
         o_frames = o_m[:, :, :tpf].reshape(B, n_frame_mem, HD)
         o_gists = o_m[:, :, tpf:].reshape(B, n * g, HD)
@@ -187,12 +219,19 @@ class MemoryAttentionLayer:
         q_r = q_cat[:, n_mem:]
         k_r = k_cat[torch.arange(B, device=q_cat.device)[:, None], p.rd_keys]
         v_r = v_cat[torch.arange(B, device=q_cat.device)[:, None], p.rd_keys]
-        if p.rd_gate_sel is not None and self.gate is not None:
-            bias = torch.zeros(p.rd_mask.shape, dtype=torch.float32, device=q_cat.device).masked_fill(~p.rd_mask, float("-inf"))
-            bias = bias + self.gate.to(torch.float32) * p.rd_gate_sel.to(torch.float32)
+        rd_mask, rd_sel = p.rd_mask, p.rd_gate_sel
+        if self.prefix_kv is not None:
+            k_r = torch.cat([k_r, k_p], dim=1)
+            v_r = torch.cat([v_r, v_p], dim=1)
+            rd_mask = torch.cat([rd_mask, p.rd_prefix_mask], dim=-1)
+            if rd_sel is not None:
+                rd_sel = torch.cat([rd_sel, p.rd_prefix_gate], dim=-1)
+        if rd_sel is not None and self.gate is not None:
+            bias = torch.zeros(rd_mask.shape, dtype=torch.float32, device=q_cat.device).masked_fill(~rd_mask, float("-inf"))
+            bias = bias + self.gate.to(torch.float32) * rd_sel.to(torch.float32)
             mask_r = bias.to(q_cat.dtype)
         else:
-            mask_r = p.rd_mask
+            mask_r = rd_mask
         o_r = F.scaled_dot_product_attention(heads(q_r), heads(k_r), heads(v_r), attn_mask=mask_r)
         o_r = rearrange(o_r, "b h s d -> b s (h d)")
         return torch.cat([o_frames, o_gists, o_r], dim=1)
