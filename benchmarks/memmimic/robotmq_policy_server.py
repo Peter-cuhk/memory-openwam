@@ -162,6 +162,10 @@ class MemMimicPolicyServer:
         # "streaming" keeps per-episode K/V and writes one latent per request. stream_vae encodes only
         # the newly completed chunk (always on for the two KV modes).
         self.memory_inference = "recompute"
+        # Cross-episode injection (--prior-map): env episode_idx -> latent cache file of the prior episode.
+        self.prior_map: dict = {}
+        self._prior_cache: dict = {}
+        self.xep_budget, self.xep_select, self.xep_gap = 16, "tail", 2
         self.stream_vae = False
         self.timing_path = None
 
@@ -259,6 +263,18 @@ class MemMimicPolicyServer:
             out.append(img)
         return out
 
+    def _prior_context(self, episode_idx: int):
+        """(latents (z, T, h, w), kept indices) of the prior episode injected for this env episode, or None."""
+        path = self.prior_map.get(int(episode_idx))
+        if not path:
+            return None
+        if path not in self._prior_cache:
+            from openwam.dataloader.libero_xep import select_latents
+
+            lat = self._torch.load(path, map_location="cpu", weights_only=True)
+            self._prior_cache[path] = (lat, select_latents(int(lat.shape[1]), self.xep_budget, self.xep_select))
+        return self._prior_cache[path]
+
     def _episode_state(self, episode_idx: int) -> dict:
         st = self.episodes.get(episode_idx)
         if st is None:
@@ -331,6 +347,11 @@ class MemMimicPolicyServer:
                     executed = [executed[k] for k in perm]
             if self.memory_inference == "recompute" and not self.stream_vae:
                 conditions.update(memory_video=mem_frames, memory_times=times, memory_context_index=c)
+                prior = self._prior_context(int(episode_idx))
+                if prior is not None:
+                    # Cross-episode push_cube (docs/11): an earlier episode of the session as context, laid out by
+                    # the engine exactly like the memmimic_xep reader ([anchor | prior | current history]).
+                    conditions.update(memory_xep_context=[prior], memory_xep_gap=self.xep_gap)
             else:
                 kv = self._encode_history(st, c)
                 if self.memory_inference == "recompute":
@@ -534,6 +555,15 @@ def main() -> None:
         choices=["none", "anchor_only", "shuffle", "zero_actions"],
         help="eval-time memory ablation: drop the history (anchor only), shuffle its chunk order, or zero the action history",
     )
+    ap.add_argument(
+        "--prior-map",
+        default=None,
+        help="cross-episode push_cube (docs/11): JSON {env episode_idx: latent cache .pt of the prior episode to inject "
+        "(null = none)}; needs --memory-inference recompute",
+    )
+    ap.add_argument("--xep-latents", type=int, default=16, help="prior episode slots kept (anchor + tail), as in training")
+    ap.add_argument("--xep-select", default="tail", choices=["tail", "uniform"])
+    ap.add_argument("--xep-gap", type=int, default=2)
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     server = MemMimicPolicyServer(
@@ -547,6 +577,15 @@ def main() -> None:
         seed=args.seed,
     )
     server.memory_ablation = args.memory_ablation
+    if args.prior_map:
+        import json
+
+        server.prior_map = {int(k): v for k, v in json.loads(Path(args.prior_map).read_text()).items() if v}
+        server.xep_budget, server.xep_select, server.xep_gap = int(args.xep_latents), args.xep_select, int(args.xep_gap)
+        if args.memory_inference != "recompute" or args.stream_vae:
+            raise SystemExit("--prior-map needs --memory-inference recompute (the engine assembles the xep layout there)")
+        logger.info("cross-episode priors for %d episodes (%s %d, gap %d)", len(server.prior_map),
+                    server.xep_select, server.xep_budget, server.xep_gap)
     server.action_samples = max(1, int(args.action_samples))
     server.dump_dir = args.dump_dir
     for item in filter(None, (x.strip() for x in args.history_fixed_dims.split(","))):

@@ -80,6 +80,7 @@ def _register_builtins():
     from openwam.dataloader.libero import LiberoDataset
     from openwam.dataloader.libero_xep import LiberoXepDataset
     from openwam.dataloader.memmimic import MemMimicDataset
+    from openwam.dataloader.memmimic_xep import MemMimicXepDataset
     from openwam.dataloader.mixture import MixtureDataset
     from openwam.dataloader.muka_franka import MukaFrankaDataset
     from openwam.dataloader.oxe_droid import OxeDroidDataset
@@ -100,6 +101,7 @@ def _register_builtins():
     register_dataset("libero")(LiberoDataset)
     register_dataset("libero_xep")(LiberoXepDataset)
     register_dataset("memmimic")(MemMimicDataset)
+    register_dataset("memmimic_xep")(MemMimicXepDataset)
     register_dataset("muka_franka")(MukaFrankaDataset)
     register_dataset("oxe_droid")(OxeDroidDataset)
     register_dataset("robocasa365")(MultiTaskRoboCasa365Dataset)
