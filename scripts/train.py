@@ -82,6 +82,19 @@ def _build_accelerator(cfg: DictConfig):
         gradient_clipping=float(max_grad_norm) if max_grad_norm else 0.0,
         offload_optimizer_device=str(t.offload_optimizer_device),
     )
+    # Optional ZeRO communication knobs (2026-09-27, multi-node PPU runs go over TCP sockets at
+    # ~3 GB/s, so overlapping the gradient reduce with backward matters). All default to DeepSpeed's
+    # own defaults (overlap_comm=false, buckets 5e8) when the keys are absent.
+    zo = plugin.deepspeed_config["zero_optimization"]
+    overlap = getattr(t, "deepspeed_overlap_comm", None)
+    if overlap is not None:
+        zo["overlap_comm"] = bool(overlap)
+    for key in ("reduce_bucket_size", "allgather_bucket_size"):
+        value = getattr(t, f"deepspeed_{key}", None)
+        if value:
+            zo[key] = int(float(value))
+    if os.environ.get("LOCAL_RANK", "0") == "0":
+        logger.info("deepspeed zero_optimization = %s", zo)
 
     return accelerate.Accelerator(
         gradient_accumulation_steps=grad_accum,

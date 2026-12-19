@@ -837,6 +837,7 @@ class BaseWAMArchitecture(ABC, nn.Module):
         state_dict = load_file(path)
         has_vlm = getattr(self, "vlm_backbone", None) is not None
         has_meta = any(p.device.type == "meta" for p in self.parameters())
+        self._widen_gist_tokens(state_dict, has_meta)
         missing, unexpected = self.load_state_dict(state_dict, strict=False, assign=has_meta)
         if self.memory is not None:
             # Memory-OpenWAM: the gist parameters are new relative to a
@@ -855,6 +856,25 @@ class BaseWAMArchitecture(ABC, nn.Module):
                 raise RuntimeError(
                     f"Strict load failed (VLM keys excluded): missing={non_vlm_missing}, unexpected={unexpected}"
                 )
+
+    def _widen_gist_tokens(self, state_dict: dict, has_meta: bool) -> None:
+        """Warm-start a model with more gists per latent from one with fewer (RMBench gist-count run, 2026-10-02).
+
+        The checkpoint's gists fill the first slots; the extra slots keep their fresh ``randn / sqrt(dim)`` init, the
+        same as a new model, so they start distinct from the trained ones. Fewer gists than the checkpoint, or any
+        other shape change, still fails in ``load_state_dict``.
+        """
+        key = "memory.gist_tokens"
+        if self.memory is None or key not in state_dict or has_meta:
+            return
+        cur, old = self.memory.gist_tokens, state_dict[key]
+        if old.shape == cur.shape or old.dim() != 3 or old.shape[::2] != cur.shape[::2] or old.shape[1] > cur.shape[1]:
+            return
+        new = cur.detach().clone().to(old.dtype)
+        new[:, : old.shape[1]] = old
+        state_dict[key] = new
+        logger.info("memory.gist_tokens widened %d -> %d: checkpoint gists in the first slots, the rest freshly "
+                    "initialized", old.shape[1], cur.shape[1])
 
     # --- Training: module management ---
 

@@ -40,6 +40,10 @@ class SyncInferenceExecutor:
 
         self._action_buffer: deque = deque()
 
+    def will_generate(self) -> bool:
+        """True when the next ``predict_action`` call runs the engine (the executable buffer is empty)."""
+        return len(self._action_buffer) == 0
+
     def predict_action(self, conditions: dict) -> np.ndarray:
         """Pop the next action, regenerating after the configured horizon."""
         if len(self._action_buffer) == 0:

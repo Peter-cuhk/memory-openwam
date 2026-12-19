@@ -40,3 +40,35 @@ def test_buffer_off_boundary_uses_last_complete_chunk_and_reset():
     buf.observe(0)
     snap = buf.snapshot()
     assert snap["memory_context_index"] == 0 and snap["memory_video"] == [0] and snap["memory_times"] == [0]
+
+
+def test_policy_snapshots_memory_only_at_replans(caplog):
+    """WAMPolicy + sync executor (horizon 16, stride 4): the engine sees memory only at steps 0/16/32,
+    with c = 0/1/2 (1 latent = 16 steps) and s_{4c} = the current frame; no chunk-boundary warning on the steps in between."""
+    import logging
+    from types import SimpleNamespace
+
+    import numpy as np
+
+    from openwam.deploy.policy import WAMPolicy
+
+    class FakeEngine:
+        def __init__(self):
+            self.architecture = SimpleNamespace(memory_enabled=True, memory_cfg=SimpleNamespace(max_latents=64))
+            self.calls = []
+
+        def generate(self, conditions):
+            self.calls.append(conditions)
+            return {"actions": np.zeros((32, 3), np.float32)}
+
+    engine = FakeEngine()
+    cfg = SimpleNamespace(dataloader=SimpleNamespace(video_stride=4))
+    policy = WAMPolicy(engine, cfg, {"mode": "sync", "inference_horizon": 16})
+    with caplog.at_level(logging.WARNING):
+        for t in range(40):
+            policy.predict_action({"image": f"frame{t}", "prompt": "p"})
+    assert [c["memory_context_index"] for c in engine.calls] == [0, 1, 2]
+    for c, t in zip(engine.calls, (0, 16, 32)):
+        assert c["memory_video"][-1] == f"frame{t}" == c["first_frame_image"][0]
+        assert len(c["memory_video"]) == t // 4 + 1
+    assert not [r for r in caplog.records if "chunk boundary" in r.getMessage()]

@@ -70,17 +70,31 @@ def build_cosine_scheduler(optimizer, *, total_opt_steps: int, cfg, num_processe
     warmup_ratio = float(getattr(t, "warmup_ratio", 0.05))
     lr_min_ratio = float(getattr(t, "lr_min_ratio", 0.01))
     n = max(int(num_processes), 1)
-    warmup_steps = int(total_opt_steps * warmup_ratio)
-    cosine_steps = max(total_opt_steps - warmup_steps, 1)
+    # Continue an earlier run's schedule from weights only (no full optimizer state, e.g. after
+    # changing the card count): lr_total_opt_steps = the ORIGINAL run's horizon, lr_skip_opt_steps =
+    # the original optimizer step the warm-start checkpoint was saved at. The schedule is built for the
+    # original horizon and fast-forwarded, so the LR curve of this run is the tail of the original one.
+    horizon = int(getattr(t, "lr_total_opt_steps", None) or total_opt_steps)
+    skip_opt_steps = int(getattr(t, "lr_skip_opt_steps", 0) or 0)
+    if skip_opt_steps < 0 or skip_opt_steps >= horizon:
+        raise ValueError(f"training.lr_skip_opt_steps={skip_opt_steps} must be in [0, lr_total_opt_steps={horizon})")
+    warmup_steps = int(horizon * warmup_ratio)
+    cosine_steps = max(horizon - warmup_steps, 1)
     warmup_iters = warmup_steps * n
     warmup_sched = LinearLR(optimizer, start_factor=1.0 / max(warmup_iters, 1), total_iters=warmup_iters)
     cosine_sched = CosineAnnealingLR(optimizer, T_max=cosine_steps * n, eta_min=lr * lr_min_ratio)
     scheduler = SequentialLR(optimizer, schedulers=[warmup_sched, cosine_sched], milestones=[warmup_iters])
+    if skip_opt_steps:
+        for _ in range(skip_opt_steps * n):
+            scheduler.step()
     logger.info(
-        "LR scheduler: cosine | total_opt_steps=%d warmup=%d eta_min=%.2e",
+        "LR scheduler: cosine | total_opt_steps=%d (horizon %d, skipped %d) warmup=%d eta_min=%.2e start_lr=%s",
         total_opt_steps,
+        horizon,
+        skip_opt_steps,
         warmup_steps,
         lr * lr_min_ratio,
+        [f"{g['lr']:.3e}" for g in optimizer.param_groups],
     )
     return scheduler
 

@@ -893,10 +893,17 @@ class MultiTaskRoboTwinDataset(BaseDataset):
     """
 
     _BOTH_VARIANTS = ["clean_50", "randomized_500"]
+    # Per-task reader; subclasses swap in a variant (e.g. the RMBench memory reader).
+    _sub_dataset_cls = RoboTwinDataset
 
     @classmethod
     def from_config(cls, config, split: str = "train"):
         """Build from Hydra DictConfig or dict and discover all tasks on disk."""
+        return cls(**cls._kwargs_from_config(config, split))
+
+    @classmethod
+    def _kwargs_from_config(cls, config, split: str = "train") -> dict:
+        """Constructor kwargs read from a Hydra DictConfig or dict."""
 
         def _get(key, default=None):
             if hasattr(config, key):
@@ -917,7 +924,7 @@ class MultiTaskRoboTwinDataset(BaseDataset):
         if isinstance(_norm_mode, str) and _norm_mode.lower() in ("none", "null", ""):
             _norm_mode = None
 
-        return cls(
+        return dict(
             dataset_dir=_get("dataset_dir"),
             embodiment=_get("embodiment", "aloha-agilex"),
             variant=_get("variant", "both"),
@@ -1126,7 +1133,7 @@ class MultiTaskRoboTwinDataset(BaseDataset):
                     task_iter.set_postfix_str(display_name)
                     _devnull = _stack.enter_context(open(_os.devnull, "w"))
                     _stack.enter_context(contextlib.redirect_stdout(_devnull))
-                ds = RoboTwinDataset(
+                ds = self._sub_dataset_cls(
                     data_root=data_root,
                     task_name=display_name.split("/")[0].replace("_", " "),
                     normalization_stats_path=normalization_stats_path,

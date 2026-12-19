@@ -1,0 +1,52 @@
+type: rmbench
+
+# RMBench demos (TianxingChen/RMBench demo_clean, RoboTwin 2.0 HDF5) exposed in the
+# RoboTwin layout by scripts/make_rmbench_view.py:
+#   <dataset_dir>/<task>/aloha-agilex_clean_50 -> /mnt/cpfs/shared/datasets/rmbench/v1/data/<task>/demo_clean
+dataset_dir: /mnt/cpfs/workspace/memory-openwam/cache/rmbench_view
+embodiment: aloha-agilex
+variant: clean_50
+# The 8 MemoryWAM tasks (null = the same default list).
+tasks: [battery_try, blocks_ranking_try, cover_blocks, press_button, put_back_block, rearrange_blocks, swap_T, swap_blocks]
+
+# ── Action space: OpenWAM's RoboTwin recipe ─────────────────────────────────
+# eef 20-D = [xyz, rot6d, gripper] x 2 arms (endpose), unified to the 80-D layout:
+# left arm -> 0:10, right arm -> 34:44.
+action_mode: eef
+unify_action: true
+unify_action_map: ["0-9", "34-43"]
+unify_state_map: null
+# Shared stats over the 8 tasks, auto-built on first use:
+#   <dataset_dir>/meta/robotwin_clean_50_normalization_stats.npy
+normalize_mode: min-max
+normalization_stats_path: null
+
+# ── Frames: α contract at the raw HDF5 rate ─────────────────────────────────
+# 33 raw steps -> 9 video frames + 32 actions; 1 latent = 4 frames = 16 raw steps.
+num_frames: 33
+video_stride: 4
+# Windows start on latent boundaries so the clean frame is the last frame of
+# history chunk c: one sample per (episode, c).
+window_stride: 16
+split: train
+
+# ── Rendering: 3-camera L-shape canvas, head on top ─────────────────────────
+height: 384
+width: 320
+multiview: true
+camera_layout: [head_camera, left_camera, right_camera]
+target_camera: head_camera
+# Must stay off with memory (history frames are not jittered).
+color_jitter:
+  enabled: false
+
+# ── Episode memory (Memory-OpenWAM) ─────────────────────────────────────────
+# Anchor + the most recent 63 latents (~1000 raw steps). Covers every episode of
+# 7 tasks entirely (battery_try <= 56 latents, cover_blocks <= 66); the long
+# blocks_ranking_try episodes (up to 153 latents) keep the anchor + a sliding tail.
+memory_enabled: true
+memory_max_latents: 64
+# Per-episode VAE latents written by scripts/precompute_rmbench_latents.py (<dir>/<task>/episode<N>.pt).
+memory_latent_cache_dir: /mnt/cpfs/workspace/memory-openwam/cache/rmbench_latents
+# >0 keeps only windows starting at/after this raw step (longest memory); batch-size probe only.
+min_window_offset: 0

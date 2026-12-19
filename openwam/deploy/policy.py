@@ -121,8 +121,9 @@ class WAMPolicy:
             conditions["prompt"] = obs["prompt"]
         if "state" in obs and obs["state"] is not None:
             conditions["proprio"] = obs["state"]
-        if self._memory_buffer is not None:
-            # Snapshot at replan time; the executor only calls generate when
-            # its action buffer is empty, and the engine encodes the frames.
+        if self._memory_buffer is not None and self._executor.will_generate():
+            # Snapshot only when the (sync) executor is about to call generate, i.e. at a
+            # real replan; the engine encodes the frames. Snapshotting every step would also
+            # run the chunk-boundary check on steps that never replan (spurious warning).
             conditions.update(self._memory_buffer.snapshot())
         return conditions

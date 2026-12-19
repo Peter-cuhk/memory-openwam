@@ -19,6 +19,7 @@ chunk (logged once).
 from __future__ import annotations
 
 import logging
+import os
 from typing import List, Optional
 
 logger = logging.getLogger(__name__)
@@ -84,9 +85,18 @@ class EpisodeMemoryBuffer:
                 n_frames,
                 self.video_stride * self.frames_per_latent,
             )
+        frames, times = list(self._frames[:n_frames]), memory_times_for(c, self.max_latents)
+        # Eval-time ablation (2026-10-06, RMBench "memory off" control): OPENWAM_MEMORY_ABLATION=anchor_only keeps only
+        # the episode's first frame as memory, exactly like benchmarks/memmimic's --memory-ablation anchor_only (E12
+        # push_cube 85-93% -> 0 with it). The current frame and the context index are unchanged.
+        if os.environ.get("OPENWAM_MEMORY_ABLATION", "none") == "anchor_only":
+            if not getattr(self, "_warned_ablation", False):
+                self._warned_ablation = True
+                logger.warning("EpisodeMemoryBuffer: memory ablation anchor_only (history dropped, anchor kept)")
+            frames, times = frames[:1], [0]
         return {
-            "memory_video": list(self._frames[:n_frames]),
-            "memory_times": memory_times_for(c, self.max_latents),
+            "memory_video": frames,
+            "memory_times": times,
             "memory_context_index": c,
         }
 
