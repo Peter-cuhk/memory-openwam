@@ -78,6 +78,7 @@ def _register_builtins():
     from openwam.dataloader.ebench import EBenchDataset
     from openwam.dataloader.interndata_a1 import InternDataA1Dataset
     from openwam.dataloader.libero import LiberoDataset
+    from openwam.dataloader.libero_recovery_memory import LiberoRecoveryMemoryDataset
     from openwam.dataloader.memmimic import MemMimicDataset
     from openwam.dataloader.mixture import MixtureDataset
     from openwam.dataloader.muka_franka import MukaFrankaDataset
@@ -97,6 +98,7 @@ def _register_builtins():
     register_dataset("robocoin")(MultiRobotCOINDataset)
     register_dataset("ebench")(EBenchDataset)
     register_dataset("libero")(LiberoDataset)
+    register_dataset("librecov")(LiberoRecoveryMemoryDataset)
     register_dataset("memmimic")(MemMimicDataset)
     register_dataset("muka_franka")(MukaFrankaDataset)
     register_dataset("oxe_droid")(OxeDroidDataset)

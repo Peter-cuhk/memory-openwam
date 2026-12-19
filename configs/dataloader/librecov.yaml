@@ -1,0 +1,37 @@
+type: librecov
+
+# LIBERO-Recover memory training set (scripts/build_librecov_data.py): manifest.jsonl + HDF5 segments.
+# Kinds: normal (LIBERO no_noops demos), recovery_only (human recovery from a failure state; memory starts
+# there), spliced (failed rollout 0..t*-1 as context with action-loss weight 0 + the same recovery).
+dataset_dir: /mnt/cpfs/workspace/memory-openwam/data/librecov
+kinds: [normal, recovery_only, spliced]
+suites: [spatial, object]
+
+# Official OpenWAM-Alpha-Sim-LIBERO contract: native_delta_eef10 in α slots 0:10, the checkpoint's own
+# min-max stats (copied next to the manifest), rot6d kept raw.
+action_mode: eef
+unify_action: true
+unify_action_map: ["0-9"]
+unify_state_map: null
+normalize_mode: min-max
+normalization_stats_path: /mnt/cpfs/workspace/memory-openwam/data/librecov/normalization_stats.npy
+
+# α contract at LIBERO's 20 Hz: 33 steps -> 9 frames, 32 actions; windows on latent boundaries (16 steps).
+num_frames: 33
+video_stride: 4
+window_stride: 16
+split: train
+
+# 384x320 L-shape: agentview top 256x320, wrist bottom-left 128x160, bottom-right black.
+height: 384
+width: 320
+
+# Episode memory. Spliced episodes run up to ~40 latents (failure ~220-280 steps + recovery); 64 keeps
+# almost all of them untruncated (anchor + most recent 63 otherwise).
+memory_enabled: true
+memory_max_latents: 64
+memory_latent_cache_dir: /mnt/cpfs/workspace/memory-openwam/cache/librecov
+# Windows whose 32 action weights are all zero (pure failure history) carry no action loss: skip them.
+skip_zero_weight_windows: true
+# >0 keeps only windows starting at/after this step (longest memory); batch-size probe only.
+min_window_offset: 0
