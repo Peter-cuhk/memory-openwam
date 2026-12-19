@@ -1,0 +1,19 @@
+kind: DLC
+cluster: ppu
+name: mo-rmb-ppu-simprobe6
+command: |
+  bash -lc 'bash /mnt/cpfs/workspace/memory-openwam/jobs/rmbench_ppu_vkprobe.sh > /mnt/cpfs/workspace/memory-openwam/outputs/rmbench_diag/ppu_simprobe6.log 2>&1'
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 0
+  cpu: 8
+  memory: 64Gi
+  shared_memory: 16Gi
+  pods: 1
+priority: 3
+max_running_minutes: 60
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-rmbench

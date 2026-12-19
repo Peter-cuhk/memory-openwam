@@ -1,0 +1,5 @@
+/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_8ep/2026-09-24_05-59-43/training/checkpoint_step_8560.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_cont8ep_fp32/2026-09-26_03-59-45/training/checkpoint_step_2144.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_delta_fp32_ft4ep/2026-09-26_00-57-54/training/checkpoint_step_1072.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_delta_noaug_fp32_ft4ep/2026-09-26_09-42-26/training/checkpoint_step_1072.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_nomem_8ep/2026-09-24_05-55-21/training/checkpoint_step_8560.safetensors

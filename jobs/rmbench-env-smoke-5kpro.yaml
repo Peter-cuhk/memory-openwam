@@ -1,0 +1,22 @@
+# RMBench sim env smoke on Pro5000 (RTX PRO 5000 Blackwell / "l20n"), 1 GPU pod.
+# Workspace/quota/mounts are the combination proven by RSS/jobs/recovery-eval-5kpro.yaml (2026-09-22).
+# (Workspace 302297 is also named main_5kpro but has no jobs/datasets visible; 293248 + quotam3rsay5sm3t is what works.)
+# Submit (dry-run by default; add --dry_run false to really submit):
+#   SK=/mnt/cpfs/shared/skills/coco-skills/skills/cloud/aliyun/coco-submit-aliyun-dlc-job
+#   /mnt/cpfs/workspace/tools/uv run $SK/scripts/dlc.py submit --config_path jobs/rmbench-env-smoke-5kpro.yaml \
+#       --env_path /mnt/cpfs/workspace/env/aliyun.env --region_id cn-wulanchabu
+region_id: cn-wulanchabu
+workspace_id: "293248"
+resource_id: quotam3rsay5sm3t        # ai_pai_quota_5kpro (Pro5000)
+display_name: rmbench-env-smoke
+image: registry.cn-wulanchabu.aliyuncs.com/pai-dlc/pytorch-training:2.4.0-gpu-py3.10-cu12.5-ngc24.06-ubuntu22.04
+user_command: bash /mnt/cpfs/workspace/memory-openwam/jobs/rmbench_env_smoke.sh
+cpu: 16
+memory: 128Gi
+gpu: 1
+pod_count: 1
+data_sources:
+  - data_source_id: d-26zxhhdt3s59obma16   # d2-user-yxxie -> /users/yxxie/
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gcmhi8q85whwmo7enk   # d2-shared     -> /shared/
+    mount_path: /mnt/cpfs/shared

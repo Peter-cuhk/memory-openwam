@@ -1,0 +1,274 @@
+{"ev": "submit", "key": "jointA_s4750|blocks_ranking_try|0", "job": "dlce9zklm1pkbis2", "ts": 1790746292.064805, "t": "2026-09-30T05:31:32Z"}
+{"ev": "submit", "key": "jointB_s4750|blocks_ranking_try|0", "job": "dlcw19l3ervzr2wu", "ts": 1790746356.4607043, "t": "2026-09-30T05:32:36Z"}
+{"ev": "submit", "key": "jointA_s4750|cover_blocks|0", "job": "dlc1e2j6yytszhap", "ts": 1790746420.719505, "t": "2026-09-30T05:33:40Z"}
+{"ev": "final", "key": "jointA_s4750|cover_blocks|0", "job": "dlc1e2j6yytszhap", "status": "Stopped", "reason": "StoppedByUser Job is stopped by 200245584547022500", "evicted": false, "t": "2026-09-30T05:44:58Z"}
+{"ev": "submit", "key": "jointA_s4750|cover_blocks|0", "job": "dlcp3ny8aewvxvw1", "ts": 1790747099.4816432, "t": "2026-09-30T05:44:59Z"}
+{"ev": "final", "key": "jointA_s4750|cover_blocks|0", "job": "dlcp3ny8aewvxvw1", "status": "Stopped", "reason": "StoppedByUser Job is stopped by 200245584547022500", "evicted": false, "t": "2026-09-30T05:47:10Z"}
+{"ev": "final", "key": "jointA_s4750|blocks_ranking_try|0", "job": "dlce9zklm1pkbis2", "status": "Stopped", "reason": "StoppedByUser Job is stopped by 200245584547022500", "evicted": false, "t": "2026-09-30T06:20:14Z"}
+{"ev": "final", "key": "jointB_s4750|blocks_ranking_try|0", "job": "dlcw19l3ervzr2wu", "status": "Stopped", "reason": "StoppedByUser Job is stopped by 200245584547022500", "evicted": false, "t": "2026-09-30T06:20:14Z"}
+{"ev": "submit", "key": "jointA_s4750|blocks_ranking_try|0", "job": "dlc18j6rkabvcjic", "ts": 1790749217.0829163, "t": "2026-09-30T06:20:17Z"}
+{"ev": "submit", "key": "jointB_s4750|blocks_ranking_try|0", "job": "dlc1q0h6oay80gv2", "ts": 1790749279.7789195, "t": "2026-09-30T06:21:19Z"}
+{"ev": "final", "key": "jointB_s4750|blocks_ranking_try|0", "job": "dlc1q0h6oay80gv2", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1q0h6oay80gv2 is successfully completed.", "evicted": false, "t": "2026-09-30T09:31:38Z"}
+{"ev": "submit", "key": "jointA_final|blocks_ranking_try|0", "job": "dlcylclcavmeisub", "ts": 1790760700.8615856, "t": "2026-09-30T09:31:40Z"}
+{"ev": "final", "key": "jointA_s4750|blocks_ranking_try|0", "job": "dlc18j6rkabvcjic", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc18j6rkabvcjic is successfully completed.", "evicted": false, "t": "2026-09-30T10:26:27Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|0", "job": "dlcnsaosqccu39ri", "ts": 1790763990.3830414, "t": "2026-09-30T10:26:30Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|0", "job": "dlcnsaosqccu39ri", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcnsaosqccu39ri is successfully completed.", "evicted": false, "t": "2026-09-30T13:28:21Z"}
+{"ev": "submit", "key": "jointA_final|cover_blocks|0", "job": "dlc1wi4b9m106vu9", "ts": 1790774903.5317662, "t": "2026-09-30T13:28:23Z"}
+{"ev": "submit", "key": "jointB_final|cover_blocks|0", "job": "dlcf8bocqe8vqgcj", "ts": 1790774966.8488286, "t": "2026-09-30T13:29:26Z"}
+{"ev": "final", "key": "jointA_final|blocks_ranking_try|0", "job": "dlcylclcavmeisub", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcylclcavmeisub is successfully completed.", "evicted": false, "t": "2026-09-30T13:35:39Z"}
+{"ev": "submit", "key": "jointA_final|press_button|0", "job": "dlc1tqb6kq6qy4cs", "ts": 1790775404.6191382, "t": "2026-09-30T13:36:44Z"}
+{"ev": "final", "key": "jointB_final|cover_blocks|0", "job": "dlcf8bocqe8vqgcj", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcf8bocqe8vqgcj is successfully completed.", "evicted": false, "t": "2026-09-30T16:24:24Z"}
+{"ev": "submit", "key": "jointB_final|press_button|0", "job": "dlcg3w1zenug8kdy", "ts": 1790785466.6461616, "t": "2026-09-30T16:24:26Z"}
+{"ev": "final", "key": "jointA_final|cover_blocks|0", "job": "dlc1wi4b9m106vu9", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1wi4b9m106vu9 is successfully completed.", "evicted": false, "t": "2026-09-30T17:01:54Z"}
+{"ev": "final", "key": "jointA_final|press_button|0", "job": "dlc1tqb6kq6qy4cs", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1tqb6kq6qy4cs is successfully completed.", "evicted": false, "t": "2026-09-30T17:07:05Z"}
+{"ev": "submit", "key": "jointA_final|battery_try|0", "job": "dlcge9p1m6xchrjk", "ts": 1790788028.0296934, "t": "2026-09-30T17:07:08Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|0", "job": "dlcxvk45mcktpsvb", "ts": 1790788091.3852692, "t": "2026-09-30T17:08:11Z"}
+{"ev": "final", "key": "jointB_final|battery_try|0", "job": "dlcxvk45mcktpsvb", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcxvk45mcktpsvb is successfully completed.", "evicted": false, "t": "2026-09-30T18:49:13Z"}
+{"ev": "submit", "key": "jointA_final|swap_blocks|0", "job": "dlcbzdwju2b7ggjw", "ts": 1790794155.8474736, "t": "2026-09-30T18:49:15Z"}
+{"ev": "final", "key": "jointA_final|battery_try|0", "job": "dlcge9p1m6xchrjk", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcge9p1m6xchrjk is successfully completed.", "evicted": false, "t": "2026-09-30T18:55:29Z"}
+{"ev": "final", "key": "jointB_final|press_button|0", "job": "dlcg3w1zenug8kdy", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcg3w1zenug8kdy is successfully completed.", "evicted": false, "t": "2026-09-30T19:43:01Z"}
+{"ev": "submit", "key": "jointB_final|swap_blocks|0", "job": "dlc1gble2q93yukr", "ts": 1790797446.03538, "t": "2026-09-30T19:44:06Z"}
+{"ev": "submit", "key": "jointA_final|rearrange_blocks|0", "job": "dlcixm0i2vlv7215", "ts": 1790797509.076954, "t": "2026-09-30T19:45:09Z"}
+{"ev": "final", "key": "jointA_final|swap_blocks|0", "job": "dlcbzdwju2b7ggjw", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcbzdwju2b7ggjw is successfully completed.", "evicted": false, "t": "2026-09-30T20:40:19Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|0", "job": "dlcw9ks96xv7bomo", "ts": 1790800884.9333417, "t": "2026-09-30T20:41:24Z"}
+{"ev": "final", "key": "jointA_final|rearrange_blocks|0", "job": "dlcixm0i2vlv7215", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcixm0i2vlv7215 is successfully completed.", "evicted": false, "t": "2026-09-30T20:54:56Z"}
+{"ev": "submit", "key": "jointA_final|swap_T|0", "job": "dlc1916bkarb0ka0", "ts": 1790801699.1938095, "t": "2026-09-30T20:54:59Z"}
+{"ev": "final", "key": "jointA_final|swap_T|0", "job": "dlc1916bkarb0ka0", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1916bkarb0ka0 is successfully completed.", "evicted": false, "t": "2026-09-30T21:36:37Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|0", "job": "dlcse8qa27zwo9hc", "ts": 1790804199.4186878, "t": "2026-09-30T21:36:39Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|0", "job": "dlcw9ks96xv7bomo", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcw9ks96xv7bomo is successfully completed.", "evicted": false, "t": "2026-09-30T21:41:50Z"}
+{"ev": "submit", "key": "jointA_final|put_back_block|0", "job": "dlc1pexte21skfc4", "ts": 1790804574.616145, "t": "2026-09-30T21:42:54Z"}
+{"ev": "final", "key": "jointB_final|swap_blocks|0", "job": "dlc1gble2q93yukr", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1gble2q93yukr is successfully completed.", "evicted": false, "t": "2026-09-30T22:07:52Z"}
+{"ev": "final", "key": "jointB_final|swap_T|0", "job": "dlcse8qa27zwo9hc", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcse8qa27zwo9hc is successfully completed.", "evicted": false, "t": "2026-09-30T22:17:11Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|0", "job": "dlcancrgq28sra1g", "ts": 1790806695.570305, "t": "2026-09-30T22:18:15Z"}
+{"ev": "submit", "key": "jointA_final|blocks_ranking_try|1", "job": "dlcsemryimwpwpy2", "ts": 1790806758.7973552, "t": "2026-09-30T22:19:18Z"}
+{"ev": "final", "key": "jointA_final|put_back_block|0", "job": "dlc1pexte21skfc4", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1pexte21skfc4 is successfully completed.", "evicted": false, "t": "2026-09-30T22:33:53Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|1", "job": "dlc1mxibrede2fcm", "ts": 1790807637.1364162, "t": "2026-09-30T22:33:57Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|0", "job": "dlcancrgq28sra1g", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcancrgq28sra1g is successfully completed.", "evicted": false, "t": "2026-09-30T23:06:13Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|1", "job": "dlc1mxibrede2fcm", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1mxibrede2fcm is successfully completed.", "evicted": false, "t": "2026-10-01T01:27:48Z"}
+{"ev": "submit", "key": "jointA_final|cover_blocks|1", "job": "dlc1mp4bnu99prtf", "ts": 1790818132.44053, "t": "2026-10-01T01:28:52Z"}
+{"ev": "final", "key": "jointA_final|blocks_ranking_try|1", "job": "dlcsemryimwpwpy2", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcsemryimwpwpy2 is successfully completed.", "evicted": false, "t": "2026-10-01T02:18:27Z"}
+{"ev": "submit", "key": "jointB_final|cover_blocks|1", "job": "dlcwmnci25nchfmr", "ts": 1790821110.1907547, "t": "2026-10-01T02:18:30Z"}
+{"ev": "submit", "key": "jointA_final|press_button|1", "job": "dlc1e3xrm2vkszv7", "ts": 1790821173.3425434, "t": "2026-10-01T02:19:33Z"}
+{"ev": "final", "key": "jointA_final|cover_blocks|1", "job": "dlc1mp4bnu99prtf", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1mp4bnu99prtf is successfully completed.", "evicted": false, "t": "2026-10-01T04:49:32Z"}
+{"ev": "submit", "key": "jointB_final|press_button|1", "job": "dlc1q2tgy2vbdkmh", "ts": 1790830176.252896, "t": "2026-10-01T04:49:36Z"}
+{"ev": "final", "key": "jointB_final|cover_blocks|1", "job": "dlcwmnci25nchfmr", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcwmnci25nchfmr is successfully completed.", "evicted": false, "t": "2026-10-01T05:06:14Z"}
+{"ev": "final", "key": "jointA_final|press_button|1", "job": "dlc1e3xrm2vkszv7", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1e3xrm2vkszv7 is successfully completed.", "evicted": false, "t": "2026-10-01T05:49:41Z"}
+{"ev": "submit", "key": "jointA_final|battery_try|1", "job": "dlc1wh3sp6itgv08", "ts": 1790833783.6089766, "t": "2026-10-01T05:49:43Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|1", "job": "dlcf7b5saohg9x02", "ts": 1790833846.7798162, "t": "2026-10-01T05:50:46Z"}
+{"ev": "final", "key": "jointB_final|battery_try|1", "job": "dlcf7b5saohg9x02", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcf7b5saohg9x02 is successfully completed.", "evicted": false, "t": "2026-10-01T07:17:11Z"}
+{"ev": "submit", "key": "jointA_final|swap_blocks|1", "job": "dlcxtc1sahhiux5r", "ts": 1790839033.9657552, "t": "2026-10-01T07:17:13Z"}
+{"ev": "final", "key": "jointA_final|battery_try|1", "job": "dlc1wh3sp6itgv08", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1wh3sp6itgv08 is successfully completed.", "evicted": false, "t": "2026-10-01T07:27:37Z"}
+{"ev": "final", "key": "jointB_final|press_button|1", "job": "dlc1q2tgy2vbdkmh", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1q2tgy2vbdkmh is successfully completed.", "evicted": false, "t": "2026-10-01T08:13:05Z"}
+{"ev": "submit", "key": "jointB_final|swap_blocks|1", "job": "dlc151jr4afu0k6z", "ts": 1790842388.0021884, "t": "2026-10-01T08:13:08Z"}
+{"ev": "submit", "key": "jointA_final|rearrange_blocks|1", "job": "dlc1miu68apt3o0j", "ts": 1790842451.19031, "t": "2026-10-01T08:14:11Z"}
+{"ev": "final", "key": "jointA_final|swap_blocks|1", "job": "dlcxtc1sahhiux5r", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcxtc1sahhiux5r is successfully completed.", "evicted": false, "t": "2026-10-01T09:25:58Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|1", "job": "dlc1avz3t6h07w17", "ts": 1790846761.5805533, "t": "2026-10-01T09:26:01Z"}
+{"ev": "final", "key": "jointA_final|rearrange_blocks|1", "job": "dlc1miu68apt3o0j", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1miu68apt3o0j is successfully completed.", "evicted": false, "t": "2026-10-01T09:39:32Z"}
+{"ev": "submit", "key": "jointA_final|swap_T|1", "job": "dlc59tmveraodvab", "ts": 1790847636.417513, "t": "2026-10-01T09:40:36Z"}
+{"ev": "final", "key": "jointA_final|swap_T|1", "job": "dlc59tmveraodvab", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc59tmveraodvab is successfully completed.", "evicted": false, "t": "2026-10-01T10:22:16Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|1", "job": "dlc1o7xvren0g4a4", "ts": 1790850138.528748, "t": "2026-10-01T10:22:18Z"}
+{"ev": "final", "key": "jointB_final|swap_blocks|1", "job": "dlc151jr4afu0k6z", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc151jr4afu0k6z is successfully completed.", "evicted": false, "t": "2026-10-01T10:26:26Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|1", "job": "dlc1avz3t6h07w17", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1avz3t6h07w17 is successfully completed.", "evicted": false, "t": "2026-10-01T10:28:30Z"}
+{"ev": "submit", "key": "jointA_final|put_back_block|1", "job": "dlcm7kbgqz1bbbcy", "ts": 1790850513.1087255, "t": "2026-10-01T10:28:33Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|1", "job": "dlc13ouqkq9qu78m", "ts": 1790850576.36863, "t": "2026-10-01T10:29:36Z"}
+{"ev": "final", "key": "jointB_final|swap_T|1", "job": "dlc1o7xvren0g4a4", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1o7xvren0g4a4 is successfully completed.", "evicted": false, "t": "2026-10-01T11:13:20Z"}
+{"ev": "submit", "key": "jointA_final|blocks_ranking_try|2", "job": "dlc4gpr7uuftdnf6", "ts": 1790853265.2470918, "t": "2026-10-01T11:14:25Z"}
+{"ev": "final", "key": "jointA_final|put_back_block|1", "job": "dlcm7kbgqz1bbbcy", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcm7kbgqz1bbbcy is successfully completed.", "evicted": false, "t": "2026-10-01T11:16:28Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|1", "job": "dlc13ouqkq9qu78m", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc13ouqkq9qu78m is successfully completed.", "evicted": false, "t": "2026-10-01T11:25:45Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|2", "job": "dlc1fwv4sqd0to8d", "ts": 1790853948.548285, "t": "2026-10-01T11:25:48Z"}
+{"ev": "submit", "key": "jointA_final|cover_blocks|2", "job": "dlc1xo55ai2ev74f", "ts": 1790854011.7791073, "t": "2026-10-01T11:26:51Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|2", "job": "dlc1fwv4sqd0to8d", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1fwv4sqd0to8d is successfully completed.", "evicted": false, "t": "2026-10-01T14:35:11Z"}
+{"ev": "final", "key": "jointA_final|cover_blocks|2", "job": "dlc1xo55ai2ev74f", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1xo55ai2ev74f is successfully completed.", "evicted": false, "t": "2026-10-01T15:33:03Z"}
+{"ev": "submit", "key": "jointB_final|cover_blocks|2", "job": "dlc1cx92iyuuob0f", "ts": 1790868785.2779486, "t": "2026-10-01T15:33:05Z"}
+{"ev": "submit", "key": "jointA_final|press_button|2", "job": "dlc1uejhmyisvx5c", "ts": 1790868848.4467425, "t": "2026-10-01T15:34:08Z"}
+{"ev": "final", "key": "jointA_final|blocks_ranking_try|2", "job": "dlc4gpr7uuftdnf6", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc4gpr7uuftdnf6 is successfully completed.", "evicted": false, "t": "2026-10-01T15:52:49Z"}
+{"ev": "submit", "key": "jointB_final|press_button|2", "job": "dlcn4huruyxd5gb6", "ts": 1790869971.8283794, "t": "2026-10-01T15:52:51Z"}
+{"ev": "final", "key": "jointB_final|cover_blocks|2", "job": "dlc1cx92iyuuob0f", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1cx92iyuuob0f is successfully completed.", "evicted": false, "t": "2026-10-01T17:59:48Z"}
+{"ev": "final", "key": "jointA_final|press_button|2", "job": "dlc1uejhmyisvx5c", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1uejhmyisvx5c is successfully completed.", "evicted": false, "t": "2026-10-01T19:50:24Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|2", "job": "dlc19klcaf3p6ho8", "ts": 1790884229.6803925, "t": "2026-10-01T19:50:29Z"}
+{"ev": "submit", "key": "jointB_final|swap_blocks|2", "job": "dlcjutdze18gd4vf", "ts": 1790884295.796365, "t": "2026-10-01T19:51:35Z"}
+{"ev": "final", "key": "jointB_final|press_button|2", "job": "dlcn4huruyxd5gb6", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcn4huruyxd5gb6 is successfully completed.", "evicted": false, "t": "2026-10-01T20:02:14Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|2", "job": "dlc1jnfthm3ydpjr", "ts": 1790884937.152156, "t": "2026-10-01T20:02:17Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|2", "job": "dlc1jnfthm3ydpjr", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1jnfthm3ydpjr is successfully completed.", "evicted": false, "t": "2026-10-01T21:20:43Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|2", "job": "dlccnxfyihgsdiwk", "ts": 1790889646.425122, "t": "2026-10-01T21:20:46Z"}
+{"ev": "final", "key": "jointB_final|battery_try|2", "job": "dlc19klcaf3p6ho8", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc19klcaf3p6ho8 is successfully completed.", "evicted": false, "t": "2026-10-01T21:29:12Z"}
+{"ev": "final", "key": "jointB_final|swap_T|2", "job": "dlccnxfyihgsdiwk", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlccnxfyihgsdiwk is successfully completed.", "evicted": false, "t": "2026-10-01T22:09:59Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|2", "job": "dlc1f8sgeijk1tpz", "ts": 1790892601.6771498, "t": "2026-10-01T22:10:01Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|3", "job": "dlc1x02gwaugp2vi", "ts": 1790892664.9002888, "t": "2026-10-01T22:11:04Z"}
+{"ev": "final", "key": "jointB_final|swap_blocks|2", "job": "dlcjutdze18gd4vf", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcjutdze18gd4vf is successfully completed.", "evicted": false, "t": "2026-10-01T22:27:52Z"}
+{"ev": "submit", "key": "jointB_final|cover_blocks|3", "job": "dlcbkljii87lvfrp", "ts": 1790893738.1659977, "t": "2026-10-01T22:28:58Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|2", "job": "dlc1f8sgeijk1tpz", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1f8sgeijk1tpz is successfully completed.", "evicted": false, "t": "2026-10-01T23:00:09Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|3", "job": "dlc1x02gwaugp2vi", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1x02gwaugp2vi is successfully completed.", "evicted": false, "t": "2026-10-02T00:26:56Z"}
+{"ev": "submit", "key": "jointB_final|press_button|3", "job": "dlc1mhquiyz1toej", "ts": 1790900819.515843, "t": "2026-10-02T00:26:59Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|3", "job": "dlc4xym8aj92cgqs", "ts": 1790900884.0560107, "t": "2026-10-02T00:28:04Z"}
+{"ev": "final", "key": "jointB_final|cover_blocks|3", "job": "dlcbkljii87lvfrp", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcbkljii87lvfrp is successfully completed.", "evicted": false, "t": "2026-10-02T00:58:13Z"}
+{"ev": "submit", "key": "jointB_final|swap_blocks|3", "job": "dlcb1ziminjonegd", "ts": 1790902696.661908, "t": "2026-10-02T00:58:16Z"}
+{"ev": "final", "key": "jointB_final|battery_try|3", "job": "dlc4xym8aj92cgqs", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc4xym8aj92cgqs is successfully completed.", "evicted": false, "t": "2026-10-02T02:15:17Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|3", "job": "dlcfiiayyxn8qcab", "ts": 1790907320.227915, "t": "2026-10-02T02:15:20Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|3", "job": "dlc1tqw9hmqgdf65", "ts": 1790910317.6024323, "t": "2026-10-02T03:05:17Z"}
+{"ev": "final", "key": "jointB_final|swap_blocks|3", "job": "dlcb1ziminjonegd", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcb1ziminjonegd is successfully completed.", "evicted": false, "t": "2026-10-02T03:15:37Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|3", "job": "dlcfiiayyxn8qcab", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcfiiayyxn8qcab is successfully completed.", "evicted": false, "t": "2026-10-02T03:15:38Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|3", "job": "dlc16fyl1m5pqpe2", "ts": 1790911001.6659257, "t": "2026-10-02T03:16:41Z"}
+{"ev": "submit", "key": "cachefill|swap_blocks|4-9", "job": "dlc1vp3956aj07lx", "ts": 1790912115.9966764, "t": "2026-10-02T03:35:15Z"}
+{"ev": "final", "key": "cachefill|swap_blocks|4-9", "job": "dlc1vp3956aj07lx", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T03:45:37Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|3", "job": "dlc16fyl1m5pqpe2", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc16fyl1m5pqpe2 is successfully completed.", "evicted": false, "t": "2026-10-02T04:00:00Z"}
+{"ev": "final", "key": "jointB_final|swap_T|3", "job": "dlc1tqw9hmqgdf65", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1tqw9hmqgdf65 is successfully completed.", "evicted": false, "t": "2026-10-02T04:01:02Z"}
+{"ev": "submit", "key": "cachefill|swap_blocks|4-9", "job": "dlc045xm1hcx6ab8", "ts": 1790913664.7362702, "t": "2026-10-02T04:01:04Z"}
+{"ev": "final", "key": "jointB_final|press_button|3", "job": "dlc1mhquiyz1toej", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1mhquiyz1toej is successfully completed.", "evicted": false, "t": "2026-10-02T04:02:05Z"}
+{"ev": "submit", "key": "cachefill|blocks_ranking_try|4-19", "job": "dlchhel1mubswmcn", "ts": 1790913727.9894426, "t": "2026-10-02T04:02:07Z"}
+{"ev": "submit", "key": "cachefill|press_button|4-9", "job": "dlcyyp05mxgyvmbq", "ts": 1790913791.3441331, "t": "2026-10-02T04:03:11Z"}
+{"ev": "submit", "key": "cachefill|cover_blocks|4-9", "job": "dlc1gpz0neya0c59", "ts": 1790913854.8041575, "t": "2026-10-02T04:04:14Z"}
+{"ev": "final", "key": "cachefill|cover_blocks|4-9", "job": "dlc1gpz0neya0c59", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T04:14:36Z"}
+{"ev": "submit", "key": "cachefill|cover_blocks|4-9", "job": "dlc1i440eixhqx8z", "ts": 1790915140.445927, "t": "2026-10-02T04:25:40Z"}
+{"ev": "final", "key": "cachefill|press_button|4-9", "job": "dlcyyp05mxgyvmbq", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcyyp05mxgyvmbq is successfully completed.", "evicted": false, "t": "2026-10-02T04:28:46Z"}
+{"ev": "submit", "key": "cachefill|rearrange_blocks|4-9", "job": "dlc1gg7uoa6atg88", "ts": 1790915390.4098196, "t": "2026-10-02T04:29:50Z"}
+{"ev": "final", "key": "cachefill|rearrange_blocks|4-9", "job": "dlc1gg7uoa6atg88", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T04:40:28Z"}
+{"ev": "final", "key": "cachefill|blocks_ranking_try|4-19", "job": "dlchhel1mubswmcn", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlchhel1mubswmcn is successfully completed.", "evicted": false, "t": "2026-10-02T04:51:29Z"}
+{"ev": "submit", "key": "cachefill|rearrange_blocks|4-9", "job": "dlc1mu5jbe7cqkmz", "ts": 1790916692.7261508, "t": "2026-10-02T04:51:32Z"}
+{"ev": "final", "key": "cachefill|swap_blocks|4-9", "job": "dlc045xm1hcx6ab8", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc045xm1hcx6ab8 is successfully completed.", "evicted": false, "t": "2026-10-02T04:52:33Z"}
+{"ev": "submit", "key": "cachefill|battery_try|4-9", "job": "dlc5adb0qi4p44ui", "ts": 1790916756.3409355, "t": "2026-10-02T04:52:36Z"}
+{"ev": "submit", "key": "cachefill|swap_T|3-9", "job": "dlcn1nbii3b8cb0v", "ts": 1790916820.3643386, "t": "2026-10-02T04:53:40Z"}
+{"ev": "final", "key": "cachefill|cover_blocks|4-9", "job": "dlc1i440eixhqx8z", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1i440eixhqx8z is successfully completed.", "evicted": false, "t": "2026-10-02T04:54:40Z"}
+{"ev": "submit", "key": "cachefill|put_back_block|3-9", "job": "dlc1m085qiko214k", "ts": 1790916946.031724, "t": "2026-10-02T04:55:46Z"}
+{"ev": "final", "key": "cachefill|rearrange_blocks|4-9", "job": "dlc1mu5jbe7cqkmz", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1mu5jbe7cqkmz is successfully completed.", "evicted": false, "t": "2026-10-02T05:05:03Z"}
+{"ev": "final", "key": "cachefill|battery_try|4-9", "job": "dlc5adb0qi4p44ui", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc5adb0qi4p44ui is successfully completed.", "evicted": false, "t": "2026-10-02T05:05:03Z"}
+{"ev": "final", "key": "cachefill|swap_T|3-9", "job": "dlcn1nbii3b8cb0v", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcn1nbii3b8cb0v is successfully completed.", "evicted": false, "t": "2026-10-02T05:05:04Z"}
+{"ev": "final", "key": "cachefill|put_back_block|3-9", "job": "dlc1m085qiko214k", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1m085qiko214k is successfully completed.", "evicted": false, "t": "2026-10-02T05:06:05Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|4", "job": "dlch8026iqrih7xa", "ts": 1790917567.2623386, "t": "2026-10-02T05:06:07Z"}
+{"ev": "submit", "key": "jointB_final|cover_blocks|4", "job": "dlcypahaibsa7xpx", "ts": 1790917629.9968853, "t": "2026-10-02T05:07:09Z"}
+{"ev": "submit", "key": "jointB_final|press_button|4", "job": "dlc1g6kweil9zc3e", "ts": 1790917693.5331154, "t": "2026-10-02T05:08:13Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|4", "job": "dlch8026iqrih7xa", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlch8026iqrih7xa is successfully completed.", "evicted": false, "t": "2026-10-02T08:10:27Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|4", "job": "dlc8y4utm9irubhy", "ts": 1790929312.8763719, "t": "2026-10-02T08:21:52Z"}
+{"ev": "submit", "key": "jointB_final|swap_blocks|4", "job": "dlcqff9xmmv47eqk", "ts": 1790929376.5022192, "t": "2026-10-02T08:22:56Z"}
+{"ev": "final", "key": "jointB_final|cover_blocks|4", "job": "dlcypahaibsa7xpx", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcypahaibsa7xpx is successfully completed.", "evicted": false, "t": "2026-10-02T08:26:01Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|4", "job": "dlcorj47eabnz1fw", "ts": 1790929626.4903054, "t": "2026-10-02T08:27:06Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|4", "job": "dlcorj47eabnz1fw", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T08:37:27Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|4", "job": "dlcq5o3yipzl49ob", "ts": 1790930911.5322695, "t": "2026-10-02T08:48:31Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|4", "job": "dlcq5o3yipzl49ob", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T08:58:52Z"}
+{"ev": "final", "key": "jointB_final|press_button|4", "job": "dlc1g6kweil9zc3e", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1g6kweil9zc3e is successfully completed.", "evicted": false, "t": "2026-10-02T09:09:53Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|4", "job": "dlcrtsp3ekonnbcu", "ts": 1790932196.8830252, "t": "2026-10-02T09:09:56Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|4", "job": "dlc19b347ewwfu25", "ts": 1790932260.6608095, "t": "2026-10-02T09:11:00Z"}
+{"ev": "final", "key": "jointB_final|swap_T|4", "job": "dlc19b347ewwfu25", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T09:21:21Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|4", "job": "dlc1ap83yir15mpq", "ts": 1790933545.687871, "t": "2026-10-02T09:32:25Z"}
+{"ev": "final", "key": "jointB_final|battery_try|4", "job": "dlc8y4utm9irubhy", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc8y4utm9irubhy is successfully completed.", "evicted": false, "t": "2026-10-02T09:36:32Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|4", "job": "dlc1qimdcah6167i", "ts": 1790933858.0674155, "t": "2026-10-02T09:37:38Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|4", "job": "dlc1qimdcah6167i", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T09:47:59Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|4", "job": "dlc1rwrd3ei8678m", "ts": 1790935143.0997617, "t": "2026-10-02T09:59:03Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|4", "job": "dlcrtsp3ekonnbcu", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcrtsp3ekonnbcu is successfully completed.", "evicted": false, "t": "2026-10-02T10:04:12Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|5", "job": "dlc8f3doq33657hs", "ts": 1790935455.424663, "t": "2026-10-02T10:04:15Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|5", "job": "dlc8f3doq33657hs", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T10:14:36Z"}
+{"ev": "final", "key": "jointB_final|swap_T|4", "job": "dlc1ap83yir15mpq", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1ap83yir15mpq is successfully completed.", "evicted": false, "t": "2026-10-02T10:25:37Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|5", "job": "dlc9t8dfunupej4s", "ts": 1790936740.4235365, "t": "2026-10-02T10:25:40Z"}
+{"ev": "submit", "key": "jointB_final|cover_blocks|5", "job": "dlcrkidxmy163rnm", "ts": 1790936804.3940163, "t": "2026-10-02T10:26:44Z"}
+{"ev": "final", "key": "jointB_final|swap_blocks|4", "job": "dlcqff9xmmv47eqk", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcqff9xmmv47eqk is successfully completed.", "evicted": false, "t": "2026-10-02T10:36:01Z"}
+{"ev": "submit", "key": "jointB_final|press_button|5", "job": "dlc1mdc4juysv9me", "ts": 1790937426.8351803, "t": "2026-10-02T10:37:06Z"}
+{"ev": "final", "key": "jointB_final|press_button|5", "job": "dlc1mdc4juysv9me", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T10:47:28Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|4", "job": "dlc1rwrd3ei8678m", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1rwrd3ei8678m is successfully completed.", "evicted": false, "t": "2026-10-02T10:58:28Z"}
+{"ev": "submit", "key": "jointB_final|press_button|5", "job": "dlc1nrh4ay5vyvj5", "ts": 1790938711.9738507, "t": "2026-10-02T10:58:31Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|5", "job": "dlc6hohe2p4ph87r", "ts": 1790938775.8399308, "t": "2026-10-02T10:59:35Z"}
+{"ev": "final", "key": "jointB_final|battery_try|5", "job": "dlc6hohe2p4ph87r", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T11:09:56Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|5", "job": "dlc7vth56a2maf78", "ts": 1790940060.9514396, "t": "2026-10-02T11:21:00Z"}
+{"ev": "final", "key": "jointB_final|battery_try|5", "job": "dlc7vth56a2maf78", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T11:31:21Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|5", "job": "dlc99ygwasn1xmnu", "ts": 1790941345.747199, "t": "2026-10-02T11:42:25Z"}
+{"ev": "final", "key": "jointB_final|battery_try|5", "job": "dlc99ygwasn1xmnu", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T11:52:47Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|5", "job": "dlcao3gneq5laikp", "ts": 1790942631.0465617, "t": "2026-10-02T12:03:51Z"}
+{"ev": "final", "key": "jointB_final|battery_try|5", "job": "dlcao3gneq5laikp", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T12:14:12Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|5", "job": "dlcc28geima7d0s1", "ts": 1790943916.0815883, "t": "2026-10-02T12:25:16Z"}
+{"ev": "final", "key": "jointB_final|battery_try|5", "job": "dlcc28geima7d0s1", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T12:35:37Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|5", "job": "dlcdqd1jegf059j7", "ts": 1790945201.805431, "t": "2026-10-02T12:46:41Z"}
+{"ev": "final", "key": "jointB_final|cover_blocks|5", "job": "dlcrkidxmy163rnm", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcrkidxmy163rnm is successfully completed.", "evicted": false, "t": "2026-10-02T12:50:49Z"}
+{"ev": "submit", "key": "jointB_final|swap_blocks|5", "job": "dlct9rpje5cmncjv", "ts": 1790945514.3277755, "t": "2026-10-02T12:51:54Z"}
+{"ev": "final", "key": "jointB_final|swap_blocks|5", "job": "dlct9rpje5cmncjv", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T13:02:26Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|5", "job": "dlc9t8dfunupej4s", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc9t8dfunupej4s is successfully completed.", "evicted": false, "t": "2026-10-02T13:47:18Z"}
+{"ev": "submit", "key": "cachefill2|battery_try|7-9", "job": "dlcta9yx614afxn6", "ts": 1790948841.9514892, "t": "2026-10-02T13:47:21Z"}
+{"ev": "submit", "key": "cachefill2|rearrange_blocks|8-9", "job": "dlc1arke16w28dnu", "ts": 1790948905.6820805, "t": "2026-10-02T13:48:25Z"}
+{"ev": "final", "key": "cachefill2|rearrange_blocks|8-9", "job": "dlc1arke16w28dnu", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T13:58:46Z"}
+{"ev": "final", "key": "jointB_final|battery_try|5", "job": "dlcdqd1jegf059j7", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcdqd1jegf059j7 is successfully completed.", "evicted": false, "t": "2026-10-02T14:09:48Z"}
+{"ev": "final", "key": "cachefill2|battery_try|7-9", "job": "dlcta9yx614afxn6", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcta9yx614afxn6 is successfully completed.", "evicted": false, "t": "2026-10-02T14:09:48Z"}
+{"ev": "submit", "key": "cachefill2|rearrange_blocks|8-9", "job": "dlc1cfoz62ubrk8g", "ts": 1790950190.7355266, "t": "2026-10-02T14:09:50Z"}
+{"ev": "submit", "key": "cachefill2|swap_T|7-9", "job": "dlc1twzea2rjxhya", "ts": 1790950254.1471438, "t": "2026-10-02T14:10:54Z"}
+{"ev": "submit", "key": "cachefill2|put_back_block|5-9", "job": "dlccn6rd6jccqixd", "ts": 1790950317.9945364, "t": "2026-10-02T14:11:57Z"}
+{"ev": "final", "key": "cachefill2|rearrange_blocks|8-9", "job": "dlc1cfoz62ubrk8g", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1cfoz62ubrk8g is successfully completed.", "evicted": false, "t": "2026-10-02T14:18:09Z"}
+{"ev": "submit", "key": "jointB_final|swap_blocks|5", "job": "dlc1ql72tma3v0nv", "ts": 1790950753.9051282, "t": "2026-10-02T14:19:13Z"}
+{"ev": "final", "key": "cachefill2|swap_T|7-9", "job": "dlc1twzea2rjxhya", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1twzea2rjxhya is successfully completed.", "evicted": false, "t": "2026-10-02T14:23:21Z"}
+{"ev": "final", "key": "jointB_final|press_button|5", "job": "dlc1nrh4ay5vyvj5", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1nrh4ay5vyvj5 is successfully completed.", "evicted": false, "t": "2026-10-02T14:24:22Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|5", "job": "dlc73j3eyls1l6tj", "ts": 1790951065.7459776, "t": "2026-10-02T14:24:25Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|6", "job": "dlcoktiiybeftcbp", "ts": 1790951129.6336577, "t": "2026-10-02T14:25:29Z"}
+{"ev": "final", "key": "cachefill2|put_back_block|5-9", "job": "dlccn6rd6jccqixd", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlccn6rd6jccqixd is successfully completed.", "evicted": false, "t": "2026-10-02T14:35:49Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|6", "job": "dlcoktiiybeftcbp", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T14:35:50Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|5", "job": "dlc73j3eyls1l6tj", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc73j3eyls1l6tj is successfully completed.", "evicted": false, "t": "2026-10-02T15:09:16Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|6", "job": "dlc17qfjm2ivscmb", "ts": 1790953758.2163792, "t": "2026-10-02T15:09:18Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|7", "job": "dlc1p7pyq2892pw1", "ts": 1790953821.3228993, "t": "2026-10-02T15:10:21Z"}
+{"ev": "final", "key": "jointB_final|battery_try|7", "job": "dlc1p7pyq2892pw1", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T15:20:37Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|6", "job": "dlc17qfjm2ivscmb", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc17qfjm2ivscmb is successfully completed.", "evicted": false, "t": "2026-10-02T15:50:59Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|7", "job": "dlcrxgqh6xhegu2x", "ts": 1790956261.565027, "t": "2026-10-02T15:51:01Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|7", "job": "dlc19oqqyy31606p", "ts": 1790956325.0512128, "t": "2026-10-02T15:52:05Z"}
+{"ev": "final", "key": "jointB_final|swap_T|7", "job": "dlc19oqqyy31606p", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T16:02:21Z"}
+{"ev": "final", "key": "jointB_final|swap_blocks|5", "job": "dlc1ql72tma3v0nv", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1ql72tma3v0nv is successfully completed.", "evicted": false, "t": "2026-10-02T16:30:40Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|7", "job": "dlc1dkxpfub35j83", "ts": 1790958643.4770658, "t": "2026-10-02T16:30:43Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|7", "job": "dlc1vc7pxmefzh42", "ts": 1790958706.860581, "t": "2026-10-02T16:31:46Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|8", "job": "dlcpq0u8a2af1mj7", "ts": 1790959324.878168, "t": "2026-10-02T16:42:04Z"}
+{"ev": "final", "key": "jointB_final|battery_try|8", "job": "dlcpq0u8a2af1mj7", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T16:52:26Z"}
+{"ev": "final", "key": "jointB_final|swap_T|7", "job": "dlc1dkxpfub35j83", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1dkxpfub35j83 is successfully completed.", "evicted": false, "t": "2026-10-02T17:13:43Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|8", "job": "dlc1jz2ex634jd2j", "ts": 1790961226.1682658, "t": "2026-10-02T17:13:46Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|8", "job": "dlc2fa6mix5h8mxg", "ts": 1790961289.7234423, "t": "2026-10-02T17:14:49Z"}
+{"ev": "final", "key": "jointB_final|battery_try|7", "job": "dlcrxgqh6xhegu2x", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcrxgqh6xhegu2x is successfully completed.", "evicted": false, "t": "2026-10-02T17:18:56Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|8", "job": "dlci8og0auhc1d5i", "ts": 1790961601.7860622, "t": "2026-10-02T17:20:01Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|7", "job": "dlc1vc7pxmefzh42", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1vc7pxmefzh42 is successfully completed.", "evicted": false, "t": "2026-10-02T17:28:16Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|8", "job": "dlcvk7rii9193iqr", "ts": 1790962161.9828947, "t": "2026-10-02T17:29:21Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|8", "job": "dlcvk7rii9193iqr", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T17:39:43Z"}
+{"ev": "final", "key": "jointB_final|swap_T|8", "job": "dlci8og0auhc1d5i", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlci8og0auhc1d5i is successfully completed.", "evicted": false, "t": "2026-10-02T18:12:18Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|8", "job": "dlc10kei2yh60sqn", "ts": 1790964740.3856328, "t": "2026-10-02T18:12:20Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|9", "job": "dlc1iboikqsyqpsh", "ts": 1790964804.0543842, "t": "2026-10-02T18:13:24Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|8", "job": "dlc2fa6mix5h8mxg", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc2fa6mix5h8mxg is successfully completed.", "evicted": false, "t": "2026-10-02T18:18:33Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|9", "job": "dlcg1bcwas4paeop", "ts": 1790965178.2076025, "t": "2026-10-02T18:19:38Z"}
+{"ev": "final", "key": "jointB_final|battery_try|8", "job": "dlc1jz2ex634jd2j", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1jz2ex634jd2j is successfully completed.", "evicted": false, "t": "2026-10-02T18:28:55Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|9", "job": "dlctmu9sagln1m0a", "ts": 1790965739.1991072, "t": "2026-10-02T18:28:59Z"}
+{"ev": "final", "key": "jointB_final|swap_T|9", "job": "dlctmu9sagln1m0a", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T18:39:20Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|8", "job": "dlc10kei2yh60sqn", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc10kei2yh60sqn is successfully completed.", "evicted": false, "t": "2026-10-02T18:58:33Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|9", "job": "dlcpr9seibzsnhi2", "ts": 1790967517.1130779, "t": "2026-10-02T18:58:37Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|9", "job": "dlc178k7iip903iu", "ts": 1790967580.6735485, "t": "2026-10-02T18:59:40Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|9", "job": "dlc178k7iip903iu", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-02T19:10:02Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|9", "job": "dlcg1bcwas4paeop", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcg1bcwas4paeop is successfully completed.", "evicted": false, "t": "2026-10-02T19:21:03Z"}
+{"ev": "submit", "key": "jointB_final|put_back_block|9", "job": "dlc18wosneu9k9at", "ts": 1790968865.8751667, "t": "2026-10-02T19:21:05Z"}
+{"ev": "final", "key": "jointB_final|battery_try|9", "job": "dlc1iboikqsyqpsh", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1iboikqsyqpsh is successfully completed.", "evicted": false, "t": "2026-10-02T19:29:17Z"}
+{"ev": "final", "key": "jointB_final|swap_T|9", "job": "dlcpr9seibzsnhi2", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcpr9seibzsnhi2 is successfully completed.", "evicted": false, "t": "2026-10-02T19:42:44Z"}
+{"ev": "final", "key": "jointB_final|put_back_block|9", "job": "dlc18wosneu9k9at", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc18wosneu9k9at is successfully completed.", "evicted": false, "t": "2026-10-02T20:16:35Z"}
+{"ev": "submit", "key": "jointB_final|battery_try|6", "job": "dlc91eux66dapopr", "ts": 1791081889.5808127, "t": "2026-10-04T02:44:49Z"}
+{"ev": "submit", "key": "jointB_final|rearrange_blocks|7", "job": "dlcqipa16e0ghdbh", "ts": 1791081952.4385853, "t": "2026-10-04T02:45:52Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|6", "job": "dlc189zaiyzom44s", "ts": 1791082015.7511199, "t": "2026-10-04T02:46:55Z"}
+{"ev": "final", "key": "jointB_final|swap_T|6", "job": "dlc189zaiyzom44s", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T02:57:12Z"}
+{"ev": "final", "key": "jointB_final|rearrange_blocks|7", "job": "dlcqipa16e0ghdbh", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcqipa16e0ghdbh is successfully completed.", "evicted": false, "t": "2026-10-04T03:33:40Z"}
+{"ev": "submit", "key": "jointB_final|swap_T|6", "job": "dlc15iisy2m1d2pf", "ts": 1791084822.5895967, "t": "2026-10-04T03:33:42Z"}
+{"ev": "submit", "key": "jointC_g16_final|cover_blocks|1", "job": "dlc1n9stfub2tprr", "ts": 1791084885.8954487, "t": "2026-10-04T03:34:45Z"}
+{"ev": "final", "key": "jointC_g16_final|cover_blocks|1", "job": "dlc1n9stfub2tprr", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T03:45:02Z"}
+{"ev": "final", "key": "jointB_final|battery_try|6", "job": "dlc91eux66dapopr", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc91eux66dapopr is successfully completed.", "evicted": false, "t": "2026-10-04T04:12:20Z"}
+{"ev": "submit", "key": "jointC_g16_final|cover_blocks|1", "job": "dlc19yoy6ibn7nka", "ts": 1791087142.6319828, "t": "2026-10-04T04:12:22Z"}
+{"ev": "submit", "key": "jointC_g16_final|cover_blocks|2", "job": "dlc1rpyyoa00exh0", "ts": 1791087206.050443, "t": "2026-10-04T04:13:26Z"}
+{"ev": "final", "key": "jointB_final|swap_T|6", "job": "dlc15iisy2m1d2pf", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc15iisy2m1d2pf is successfully completed.", "evicted": false, "t": "2026-10-04T04:17:31Z"}
+{"ev": "submit", "key": "jointC_g16_final|cover_blocks|3", "job": "dlc7obsi2wee61p6", "ts": 1791087515.8236709, "t": "2026-10-04T04:18:35Z"}
+{"ev": "final", "key": "jointC_g16_final|cover_blocks|3", "job": "dlc7obsi2wee61p6", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T04:28:52Z"}
+{"ev": "submit", "key": "jointC_g16_final|cover_blocks|3", "job": "dlc1ptar62d948de", "ts": 1791095391.039984, "t": "2026-10-04T06:29:51Z"}
+{"ev": "final", "key": "jointC_g16_final|cover_blocks|3", "job": "dlc1ptar62d948de", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T06:40:07Z"}
+{"ev": "final", "key": "jointC_g16_final|cover_blocks|2", "job": "dlc1rpyyoa00exh0", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1rpyyoa00exh0 is successfully completed.", "evicted": false, "t": "2026-10-04T06:51:08Z"}
+{"ev": "submit", "key": "jointC_g16_final|cover_blocks|3", "job": "dlc1pji6mihqkc41", "ts": 1791096670.6010723, "t": "2026-10-04T06:51:10Z"}
+{"ev": "submit", "key": "jointC_g16_final|battery_try|0", "job": "dlc89pjpmvras7q1", "ts": 1791096733.7114198, "t": "2026-10-04T06:52:13Z"}
+{"ev": "final", "key": "jointC_g16_final|battery_try|0", "job": "dlc89pjpmvras7q1", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T07:02:30Z"}
+{"ev": "final", "key": "jointC_g16_final|cover_blocks|1", "job": "dlc19yoy6ibn7nka", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc19yoy6ibn7nka is successfully completed.", "evicted": false, "t": "2026-10-04T07:13:30Z"}
+{"ev": "submit", "key": "jointC_g16_final|battery_try|0", "job": "dlc7zwz62ccji3j2", "ts": 1791098013.499857, "t": "2026-10-04T07:13:33Z"}
+{"ev": "submit", "key": "cachefill3|battery_try|1-1", "job": "dlcpr6znuufrxszd", "ts": 1791098076.8631866, "t": "2026-10-04T07:14:36Z"}
+{"ev": "final", "key": "cachefill3|battery_try|1-1", "job": "dlcpr6znuufrxszd", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T07:24:53Z"}
+{"ev": "final", "key": "jointC_g16_final|battery_try|0", "job": "dlc7zwz62ccji3j2", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc7zwz62ccji3j2 is successfully completed.", "evicted": false, "t": "2026-10-04T08:49:10Z"}
+{"ev": "submit", "key": "cachefill3|battery_try|1-1", "job": "dlc11pkfm2vxxa5c", "ts": 1791103752.184764, "t": "2026-10-04T08:49:12Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|11", "job": "dlc1j6uuq2aav9h5", "ts": 1791103815.2246554, "t": "2026-10-04T08:50:15Z"}
+{"ev": "final", "key": "cachefill3|battery_try|1-1", "job": "dlc11pkfm2vxxa5c", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc11pkfm2vxxa5c is successfully completed.", "evicted": false, "t": "2026-10-04T08:51:16Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|13", "job": "dlciudg5m52018zo", "ts": 1791103940.1413257, "t": "2026-10-04T08:52:20Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|13", "job": "dlciudg5m52018zo", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T09:02:36Z"}
+{"ev": "final", "key": "jointC_g16_final|cover_blocks|3", "job": "dlc1pji6mihqkc41", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1pji6mihqkc41 is successfully completed.", "evicted": false, "t": "2026-10-04T09:24:48Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|13", "job": "dlc1qyupzeo7fxt7", "ts": 1791105891.4099188, "t": "2026-10-04T09:24:51Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|15", "job": "dlc9f2hoqi80jkvv", "ts": 1791105954.7717133, "t": "2026-10-04T09:25:54Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|15", "job": "dlc9f2hoqi80jkvv", "status": "Withdrawn", "reason": "queued too long", "t": "2026-10-04T09:36:11Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|11", "job": "dlc1j6uuq2aav9h5", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1j6uuq2aav9h5 is successfully completed.", "evicted": false, "t": "2026-10-04T11:21:51Z"}
+{"ev": "submit", "key": "jointB_final|blocks_ranking_try|15", "job": "dlcmhlc7eu4ry7jt", "ts": 1791112914.5159667, "t": "2026-10-04T11:21:54Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|13", "job": "dlc1qyupzeo7fxt7", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlc1qyupzeo7fxt7 is successfully completed.", "evicted": false, "t": "2026-10-04T12:18:44Z"}
+{"ev": "final", "key": "jointB_final|blocks_ranking_try|15", "job": "dlcmhlc7eu4ry7jt", "status": "Succeeded", "reason": "JobSucceeded PyTorchJob dlcmhlc7eu4ry7jt is successfully completed.", "evicted": false, "t": "2026-10-04T13:18:14Z"}

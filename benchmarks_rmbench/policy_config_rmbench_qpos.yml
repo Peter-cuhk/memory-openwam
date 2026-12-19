@@ -1,0 +1,20 @@
+# OpenWAM RoboTwin-client config for RMBench, joint-space checkpoints (configs/dataloader/rmbench_joint.yaml:
+# 14-D qpos). Executed by take_action(qpos) -> mplib TOPP (no cuRobo), so it also runs with RMBENCH_NO_CUDA=1 (PPU hosts).
+policy_name: openwam2robotwin_interface
+task_name: null
+task_config: null
+ckpt_setting: null
+seed: null
+instruction_type: unseen
+
+host: "127.0.0.1"
+port: 8848                # patched at runtime by openwam_rmbench_eval.sh
+
+send_state: true
+state_dim: 14
+request_timeout: 300
+
+action_type: qpos
+
+debug: false
+debug_dir: "./debug_images"

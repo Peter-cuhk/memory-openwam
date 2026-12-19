@@ -1,0 +1,19 @@
+kind: DLC
+cluster: ppu
+name: mo-rmb-ppu-simprobe4
+command: |
+  bash -lc 'L=/mnt/cpfs/workspace/memory-openwam/outputs/rmbench_diag/ppu_simprobe4.log; exec > $L 2>&1; source /mnt/cpfs/workspace/memory-openwam/benchmarks_rmbench/rmbench_env.sh; export RMBENCH_NO_CUDA=1 CUDA_VISIBLE_DEVICES= LP_NUM_THREADS=8 PYTHONFAULTHANDLER=1; env | grep -E "^(VK_|LD_LIBRARY_PATH|LD_PRELOAD|__EGL)" ; ls /usr/share/vulkan/icd.d /etc/vulkan/icd.d 2>&1; ldconfig -p | grep -i -E "libcuda|libvulkan" ; echo LDLP=$LD_LIBRARY_PATH; cd /mnt/cpfs/workspace/RMBench; python -c "import sapien, sapien.render; print(\"sapien\", sapien.__version__); r=sapien.render.RenderSystem(); print(\"render device ok\", r.device)"; echo rc_sapien=$?; timeout 1500 python /mnt/cpfs/workspace/memory-openwam/benchmarks_rmbench/rmbench_nocuda_selftest.py put_back_block; echo rc_selftest=$?'
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 0
+  cpu: 8
+  memory: 64Gi
+  shared_memory: 16Gi
+  pods: 1
+priority: 3
+max_running_minutes: 60
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-rmbench

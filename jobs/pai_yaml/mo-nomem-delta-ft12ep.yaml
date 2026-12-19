@@ -1,0 +1,21 @@
+kind: DLC
+cluster: ppu
+name: mo-nomem-delta-ft12ep
+command: |
+  bash -lc 'BATCH_CANDIDATES="8 4 2" EFFECTIVE_BATCH=64 RUN_ID=push_cube_nomem_delta_fp32_ft12ep bash /mnt/cpfs/workspace/memory-openwam/jobs/train_push_cube_16ppu.sh training.num_epochs=12 training.finetune_ckpt_path=/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_nomem_8ep/2026-09-24_05-55-21/training/checkpoint_step_8560.safetensors dataloader.action_repr=delta dataloader.action_mode=memmimic_delta10 training.save_steps=500 training.keep_last_k_ckpts=2 model.architecture.memory.enabled=false dataloader.memory_enabled=false'
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 8
+  cpu: 80
+  memory: 750Gi
+  shared_memory: 128Gi
+  pods: 1
+priority: 3
+max_running_minutes: 2880
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-push-cube
+scheduling:
+  node_names: lingj1wxvpcanisk-mg1x7vaq2gx5vuw3-0

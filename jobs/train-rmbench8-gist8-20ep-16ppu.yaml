@@ -1,0 +1,25 @@
+# Memory-OpenWAM on RMBench, 8 MemoryWAM tasks multi-task, 20 epochs, 1 pod x 16 PPU (user's extra 16-card grant, 2026-09-26).
+# Code: worktree /mnt/cpfs/workspace/OpenWAM-rmbench (branch memory-openwam-rmbench); config configs/train_rmbench.yaml
+# (eef 20-D absolute, 384x320 3-camera canvas, gist 8, memory anchor + 63 newest latents, gate 0, foundation warm start).
+# Submit via the coco DLC skill (dry-run first):
+#   uv run $SKILL submit --config_path train-rmbench8-gist8-20ep-16ppu.yaml $ENV [--dry_run false]
+
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0   # main_ppu (Lingjun/PPU)
+display_name: mo-rmbench8-gist8-20ep-16ppu
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 160
+memory: 1500Gi
+gpu: 16
+pod_count: 1
+user_command: >-
+  BATCH_CANDIDATES="4 2 1" EFFECTIVE_BATCH=64 RUN_ID=rmbench8_gist8_20ep bash /mnt/cpfs/workspace/memory-openwam/jobs/train_rmbench.sh training.num_epochs=20
+envs:
+  EXPERIMENT_NAME: memory-openwam-rmbench
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz   # BMCPFS /users/yxxie/ -> /mnt/cpfs/workspace
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6       # BMCPFS /shared/ -> /mnt/cpfs/shared
+    mount_path: /mnt/cpfs/shared

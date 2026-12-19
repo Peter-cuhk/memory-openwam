@@ -1,0 +1,21 @@
+kind: DLC
+cluster: ppu
+name: mo-rmb-ppueval-jointB-s1000-r2
+command: |
+  bash -lc 'CKPT_DIR=/mnt/cpfs/workspace/memory-openwam/outputs/rmbench/eval_hold/jointB_s1000 CKPT_NAME=checkpoint_step_1000.safetensors RUN_TAG=jointB_s1000 ITEMS="blocks_ranking_try:0:5 cover_blocks:0:10 press_button:0:10 battery_try:0:10 swap_blocks:0:10 rearrange_blocks:0:10 swap_T:0:10 put_back_block:0:10" bash /mnt/cpfs/workspace/memory-openwam/jobs/eval_rmbench_ppu.sh > /mnt/cpfs/workspace/memory-openwam/outputs/eval_rmbench/jointB_s1000.pod.log 2>&1'
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 4
+  cpu: 40
+  memory: 372Gi
+  shared_memory: 128Gi
+  pods: 1
+priority: 3
+max_running_minutes: 2880
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-rmbench
+scheduling:
+  node_names: lingj1wxvpcanisk-mg1x7vaq27h98284-0

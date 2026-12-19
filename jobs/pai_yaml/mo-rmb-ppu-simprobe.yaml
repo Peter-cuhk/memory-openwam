@@ -1,0 +1,19 @@
+kind: DLC
+cluster: ppu
+name: mo-rmb-ppu-simprobe
+command: |
+  bash -lc 'source /mnt/cpfs/workspace/memory-openwam/benchmarks_rmbench/rmbench_env.sh; export RMBENCH_NO_CUDA=1 CUDA_VISIBLE_DEVICES= LP_NUM_THREADS=8; cd /mnt/cpfs/workspace/RMBench; ldd /mnt/cpfs/workspace/tools/miniforge3/envs/rmbench/lib/python3.10/site-packages/open3d/cpu/pybind*.so | grep -E "not found|GL|udev|cap"; which ffmpeg; timeout 1500 python /mnt/cpfs/workspace/memory-openwam/benchmarks_rmbench/rmbench_nocuda_selftest.py put_back_block 2>&1 | grep -vE "libcuda|Found no NVIDIA" | tail -40' > /mnt/cpfs/workspace/memory-openwam/outputs/rmbench_diag/ppu_simprobe.log 2>&1
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 0
+  cpu: 8
+  memory: 64Gi
+  shared_memory: 16Gi
+  pods: 1
+priority: 3
+max_running_minutes: 60
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-rmbench

@@ -1,0 +1,17 @@
+# 1-PPU runtime preflight on a candidate DLC image (bounded, self-terminating).
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0
+display_name: memory-openwam-preflight
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 16
+memory: 128Gi
+gpu: 1
+pod_count: 1
+user_command: bash /mnt/cpfs/workspace/memory-openwam/jobs/preflight_runtime.sh
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6
+    mount_path: /mnt/cpfs/shared

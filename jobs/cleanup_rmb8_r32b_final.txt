@@ -1,0 +1,2 @@
+DELETE /mnt/cpfs/workspace/memory-openwam/outputs/rmbench/rmbench8_gist8_20ep_r32b/2026-09-27_15-23-45/training/checkpoint_step_4000.safetensors
+MOVE /mnt/cpfs/workspace/memory-openwam/outputs/rmbench/rmbench8_gist8_20ep_r32b/2026-09-27_15-23-45/training/checkpoint_step_4320.safetensors

@@ -1,0 +1,5 @@
+2026-09-29T05:12:05Z ceiling1 dlc9qt9fu4zsoiwb TAG=ceiling1 EPISODES=2 (8 tasks x qpos/ee/ee_fb) STOPPED(queued; cache first)
+2026-09-29T05:12:05Z diag_fb1 dlca0sutmentam7a blocks_ranking_try SEED=1 TEST_NUM=5 EE_FALLBACK=screw,ik ckpt r32b 4320 (baseline same seeds 2/5) STOPPED(queued; cache first)
+2026-09-29T05:53:50Z expertcache1 dlc1u2vh8qi3w6am PLAN=blocks_ranking_try:0-1:5 cover_blocks:0-1:10 press_button:0-1:10 battery_try:0-1:10 swap_blocks:0-1:10 rearrange_blocks:0-1:10 swap_T:0-1:10 put_back_block:0-1:10
+2026-09-29T07:14:49Z expertcache2 dlc1sfolqisblmxh PLAN=blocks_ranking_try:2-19:5 cover_blocks:2-9:10 press_button:2-9:10 battery_try:2-9:10 swap_blocks:2-9:10 rearrange_blocks:2-9:10 swap_T:2-9:10 put_back_block:2-9:10
+2026-09-29T08:12:08Z ceiling2 dlcohuqkqefreao6 TAG=ceiling2 EPISODES=2 (8 tasks x qpos/ee/ee_fb)

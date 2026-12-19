@@ -1,0 +1,21 @@
+# !!! 2026-09-29 运维要求：不要再往父配额 293248 / quotam3rsay5sm3t 提交任何 DLC（起不来且压住 main 子配额）；要跑先找运维协调。评测一律用 eval-rmbench-5kpro-main.yaml（302297 子配额）。
+# Memory-OpenWAM RMBench eval: 1 Pro5000 GPU pod per (task, seed shard); server + sim client in the same pod.
+# Submit with a per-shard --user_command, e.g.
+#   uv run $SKILL submit --config_path eval-rmbench-5kpro.yaml --display_name mo-rmb-eval-<tag>-<task>-s<k> \
+#     --user_command 'CKPT_DIR=... CKPT_NAME=... TASK=... TEST_NUM=25 SEED=<k> RUN_TAG=<tag> bash /mnt/cpfs/workspace/memory-openwam/jobs/eval_rmbench_5kpro.sh'
+# Workspace 293248 + these mounts are the combination verified for Pro5000 (docs/rmbench-eval-env.md).
+region_id: cn-wulanchabu
+workspace_id: "293248"
+resource_id: quotam3rsay5sm3t        # ai_pai_quota_5kpro (Pro5000, 16 GPUs shared)
+display_name: mo-rmbench-eval
+image: registry.cn-wulanchabu.aliyuncs.com/pai-dlc/pytorch-training:2.4.0-gpu-py3.10-cu12.5-ngc24.06-ubuntu22.04
+user_command: echo set --user_command
+cpu: 16
+memory: 128Gi
+gpu: 1
+pod_count: 1
+data_sources:
+  - data_source_id: d-26zxhhdt3s59obma16   # d2-user-yxxie -> /users/yxxie/
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gcmhi8q85whwmo7enk   # d2-shared     -> /shared/
+    mount_path: /mnt/cpfs/shared

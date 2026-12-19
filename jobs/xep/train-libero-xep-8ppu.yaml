@@ -1,0 +1,19 @@
+# Memory-OpenWAM xep (cross-episode memory) on LIBERO spatial+object, 8 PPU. user_command set per submission.
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0   # main_ppu
+display_name: mo-xep-libero
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 80
+memory: 750Gi
+gpu: 8
+pod_count: 1
+user_command: echo set-per-submission
+envs:
+  EXPERIMENT_NAME: memory-openwam-xep
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz   # BMCPFS /users/yxxie/ -> /mnt/cpfs/workspace
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6   # BMCPFS /shared/ -> /mnt/cpfs/shared
+    mount_path: /mnt/cpfs/shared

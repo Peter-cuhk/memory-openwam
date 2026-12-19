@@ -1,0 +1,13 @@
+[wait] libero_xep_ctx2_ep4 start 2026-09-29T08:45:22Z
+[wait] libero_xep_ctx2_ep4 done 2026-09-29T11:17:43Z; ckpts: checkpoint_step_3000.safetensors checkpoint_step_4500.safetensors checkpoint_step_6000.safetensors checkpoint_step_6532.safetensors 
+libero_xep_ctx2_ep4_s6532 shard 0/5 arms 'paired none mismatch' dlc1pg14wartyqun
+libero_xep_ctx2_ep4_s6532 shard 1/5 arms 'paired none mismatch' dlc1qjzifecruzfk
+libero_xep_ctx2_ep4_s6532 shard 2/5 arms 'paired none mismatch' dlc1shwo3ue4mcol
+libero_xep_ctx2_ep4_s6532 shard 3/5 arms 'paired none mismatch' dlc1u5u8eillol7c
+libero_xep_ctx2_ep4_s6532 shard 4/5 arms 'paired none mismatch' dlc1vjs7beiqckmy
+base_alpha_strict shard 0/5 arms 'none' dlc1x7prm2yfx1yw
+base_alpha_strict shard 1/5 arms 'none' dlc1ybo5560k3edd
+base_alpha_strict shard 2/5 arms 'none' dlc04k9vuwn6mhq8
+base_alpha_strict shard 3/5 arms 'none' dlcyj216jwiiwbll
+base_alpha_strict shard 4/5 arms 'none' dlc1shu6idrp57n8
+[wait] libero_xep_ctx2_ep4 submitted all evals 2026-09-29T11:18:30Z

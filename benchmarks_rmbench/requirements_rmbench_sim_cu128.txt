@@ -1,0 +1,48 @@
+# RMBench simulator/evaluator env for Pro5000 (RTX PRO 5000 Blackwell, sm_120), Python 3.10.
+# Based on RMBench@87e0498 script/requirements.txt + the colleague's validated pins
+# (coco_pretrain_memory/memory_causal_wan/model_inference/requirements_rmbench_py310.txt).
+# DEVIATION: torch 2.4.1 has no sm_120 kernels -> torch 2.7.1+cu128 (same torch as OpenWAM's cu128 lock).
+# torch/torchvision are installed first from https://download.pytorch.org/whl/cu128 (see setup_rmbench_sim_env.sh).
+# pytorch3d is intentionally omitted (only used for point-cloud FPS; RMBench demo_clean has pointcloud: false).
+setuptools==75.8.2
+wheel
+numpy==1.26.4
+transforms3d==0.4.2
+sapien==3.0.0b1
+scipy==1.10.1
+scikit-image==0.22.0
+mplib==0.2.1
+gymnasium==0.29.1
+trimesh==4.4.3
+open3d==0.18.0
+imageio==2.34.2
+imageio-ffmpeg==0.6.0
+pydantic==2.10.6
+zarr==2.18.3
+h5py==3.12.1
+huggingface_hub==0.25.0
+pyglet==1.5.31
+moviepy==1.0.3
+termcolor==2.5.0
+av==12.3.0
+matplotlib==3.9.4
+opencv-python==4.11.0.86
+toppra==0.6.3
+PyYAML==6.0.2
+warp-lang==1.8.1   # 1.8.0 asks the driver for cuDeviceGetUuid with version 110400 (typo) -> fails on CUDA-13 driver 580; fixed in 1.8.1
+# cuRobo v0.7.8 runtime deps (cuRobo itself: pip install -e envs/curobo --no-build-isolation)
+pybind11
+networkx
+numpy-quaternion
+setuptools_scm>=6.2
+yourdfpy>=0.0.53
+tqdm
+importlib_resources
+ninja
+# OpenWAM websocket client + RMBench socket client
+websockets==15.0.1
+msgpack
+msgpack-numpy
+Pillow
+# CPU Intel Open Image Denoise (replaces SAPIEN's CUDA-only OIDN under lavapipe; see rmbench_render_patch.py)
+pyoidn==2.5.0.1

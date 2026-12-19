@@ -1,0 +1,31 @@
+# Memory-OpenWAM push_cube, experiment B "blind video" (2026-09-27): F-noise recipe
+# (push_cube_gate0_delta_acthist_hnoise_fp32_ft8ep: gate0 step 8560 + DELTA actions + action history + history
+# perturbation offset 0.02 / drift 0.04 / dropout 0.2, float32, 8 epochs = 2144 steps at effective batch 64)
+# + model.architecture.memory.history_video_blind=true: every memory slot, its time and its action history are kept,
+# but each history slot's (t > 0) video latent is replaced by the anchor (first-frame) latent (detached), in training
+# and at deploy (OpenWAM wan_backbone: parallel prefix / prefix_once / streaming). Question: can the action-history
+# path alone carry push_cube?
+# F-noise ran on 8 PPU with per-card batch 8, accum 1 (batch_chosen.txt); on 16 PPU the same effective batch 64 is
+# per-card 4, accum 1 (fallback 2 x accum 2) -> same 2144 optimizer steps. Everything else identical.
+# Submit via the coco DLC skill (dry-run first):
+#   uv run $SKILL_DIR/scripts/dlc.py submit --config_path <this>.yaml --env_path /mnt/cpfs/workspace/env/aliyun.env --region_id cn-wulanchabu [--dry_run false]
+
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0   # main_ppu (Lingjun/PPU)
+display_name: memory-openwam-push-cube-gate0-delta-acthist-hnoise-blindvid-fp32-ft8ep-16ppu
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 160
+memory: 1500Gi
+gpu: 16
+pod_count: 1
+user_command: >-
+  BATCH_CANDIDATES="4 2" EFFECTIVE_BATCH=64 RUN_ID=push_cube_gate0_delta_acthist_hnoise_blindvid_fp32_ft8ep bash /mnt/cpfs/workspace/memory-openwam/jobs/train_push_cube_16ppu.sh training.num_epochs=8 training.finetune_ckpt_path=/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_8ep/2026-09-24_05-59-43/training/checkpoint_step_8560.safetensors dataloader.action_repr=delta dataloader.action_mode=memmimic_delta10 model.architecture.memory.action_history=true dataloader.memory_action_history=true model.architecture.memory.action_history_noise_offset=0.02 model.architecture.memory.action_history_noise_drift=0.04 model.architecture.memory.action_history_dropout=0.2 +model.architecture.memory.history_video_blind=true training.save_steps=500 training.keep_last_k_ckpts=4
+envs:
+  EXPERIMENT_NAME: memory-openwam-push-cube
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz   # BMCPFS /users/yxxie/ -> /mnt/cpfs/workspace
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6       # BMCPFS /shared/ -> /mnt/cpfs/shared
+    mount_path: /mnt/cpfs/shared

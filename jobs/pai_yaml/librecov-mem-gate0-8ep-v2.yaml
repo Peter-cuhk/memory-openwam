@@ -1,0 +1,21 @@
+kind: DLC
+cluster: ppu
+name: librecov-mem-gate0-8ep-v2
+command: |
+  bash -lc 'RUN_ID=librecov_mem_gate0_8ep_v2 MEMORY=1 BATCH_CANDIDATES="4 2" bash /mnt/cpfs/workspace/memory-openwam/jobs/librecov/train_librecov.sh'
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 8
+  cpu: 80
+  memory: 750Gi
+  shared_memory: 128Gi
+  pods: 1
+priority: 3
+max_running_minutes: 2880
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-push-cube
+scheduling:
+  node_names: lingj1wxvpcanisk-mg1x7vaq2gx5vuw3-0

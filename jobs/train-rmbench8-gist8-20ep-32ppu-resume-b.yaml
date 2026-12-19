@@ -1,0 +1,38 @@
+# Variant B of train-rmbench8-gist8-20ep-32ppu-resume.yaml (2026-09-27 07:30 UTC): same recipe, plus inter-node comm tuning —
+# NCCL socket threads 4x4 (probe: 1.6 -> 4.8 GB/s) and DeepSpeed overlap_comm + 1e9 buckets (scripts/train.py knobs, additive).
+# Replaces dlc17zu13ezdlxd8 (r32, 30 s/step over single-socket TCP, stopped at ~step 70 with no ckpt).
+# Continue rmbench8_gist8_20ep (16 PPU, stopped at micro-step ~2100 = optimizer step ~1050) on 2 pods x 16 PPU
+# from its step-2000 weights (optimizer step 1000 of 5320). User request 2026-09-27 ("训练空出来了用 32 张卡 resume").
+# No full optimizer state exists (save_full_states_for_resume was false), so this is a weight warm-start
+# (training.finetune_ckpt_path) with the LR schedule fast-forwarded to the original step (lr_total_opt_steps /
+# lr_skip_opt_steps, added to OpenWAM-rmbench training_utils.py the same day). 32 cards x batch 2 x accum 1 = 64
+# samples/step (unchanged); remaining 4320 optimizer steps; ckpt every 500 steps (= 1.9 epoch, same cadence);
+# full states saved this time so a later resume is exact. Submit:
+#   uv run $SKILL submit --config_path train-rmbench8-gist8-20ep-32ppu-resume.yaml $ENV [--dry_run false]
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0   # main_ppu (Lingjun/PPU)
+display_name: mo-rmbench8-gist8-20ep-32ppu-resume-b
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 160
+memory: 1500Gi
+gpu: 16
+pod_count: 2
+user_command: >-
+  RUN_ID=rmbench8_gist8_20ep_r32b bash /mnt/cpfs/workspace/memory-openwam/jobs/train_rmbench_multipod.sh
+  training.finetune_ckpt_path=/mnt/cpfs/workspace/memory-openwam/outputs/rmbench/rmbench8_gist8_20ep/2026-09-27_04-05-55/training/checkpoint_step_2000.safetensors
+  training.batch_size=2 training.gradient_accumulation_steps=1
+  training.num_epochs=null training.max_steps=4320
+  +training.lr_total_opt_steps=5320 +training.lr_skip_opt_steps=1000
+  training.save_steps=500 training.keep_last_k_ckpts=2 training.save_full_states_for_resume=true
+  +training.deepspeed_overlap_comm=true +training.deepspeed_reduce_bucket_size=1e9 +training.deepspeed_allgather_bucket_size=1e9
+envs:
+  EXPERIMENT_NAME: memory-openwam-rmbench
+  NCCL_SOCKET_NTHREADS: "4"      # probe 2026-09-27b: 2 GB allreduce 1.6 -> 4.8 GB/s over TCP (no RDMA in these pods)
+  NCCL_NSOCKS_PERTHREAD: "4"
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz   # BMCPFS /users/yxxie/ -> /mnt/cpfs/workspace
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6       # BMCPFS /shared/ -> /mnt/cpfs/shared
+    mount_path: /mnt/cpfs/shared

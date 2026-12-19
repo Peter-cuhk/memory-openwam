@@ -1,0 +1,26 @@
+# Memory-OpenWAM push_cube: gate0 recipe + per-slot action history in the gists (GMP include_action_history); batch auto-probed to fill the cards.
+# Memory-OpenWAM push_cube training on Aliyun PPU (main_ppu workspace), 1 pod x 16 PPU.
+# Submit via the coco DLC skill (dry-run first):
+#   uv run $SKILL_DIR/scripts/dlc.py submit --config_path train-push-cube-16ppu.yaml \
+#     --display_name memory-openwam-push-cube-<run_id> --user_command '...'
+# image: team ACR mmld:ppu15-sdk22-0922-wam-keke-v1 (torch 2.11 PPU); 1-PPU preflight dlc13zz096i1s0fv passed (venv import, PPU bf16 matmul, SDPA mask, memory unit tests)
+
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0   # main_ppu (Lingjun/PPU), verified via ListQuotas 2026-09-23
+display_name: memory-openwam-push-cube-acthist-8ep-8ppu
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 80
+memory: 750Gi
+gpu: 8
+pod_count: 1
+user_command: >-
+  BATCH_CANDIDATES="4 2" EFFECTIVE_BATCH=64 RUN_ID=push_cube_acthist_8ep bash /mnt/cpfs/workspace/memory-openwam/jobs/train_push_cube_16ppu.sh training.num_epochs=8 model.architecture.memory.gate_init=0.0 model.architecture.memory.action_history=true dataloader.memory_action_history=true
+envs:
+  EXPERIMENT_NAME: memory-openwam-push-cube
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz   # BMCPFS /users/yxxie/ -> /mnt/cpfs/workspace
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6       # BMCPFS /shared/ -> /mnt/cpfs/shared
+    mount_path: /mnt/cpfs/shared

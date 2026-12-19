@@ -1,0 +1,29 @@
+# RMBench run B, 2026-09-29: run A (qpos, warm start r32b 4320, 10 epochs) + memory.recent_kv=true, i.e. action / future
+# rows also attend to the most recent history latent F_c at full resolution (short-term memory), not only to its 8 gists.
+# Why: the blocks_ranking_try failures of r32b are mostly memory/decision errors, with the button re-pressed at the start
+# of every 16-step chunk (81% of press onsets) and hover loops; MemoryWAM keeps the recent latents at full resolution
+# (its ablation without them: press_button 87 -> 69). recent_kv adds no parameters, so the warm start is exact.
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0   # main_ppu (Lingjun/PPU)
+display_name: mo-rmbench8-joint-rkv-ws4320-16ppu
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 160
+memory: 1500Gi
+gpu: 16
+pod_count: 1
+user_command: >-
+  RUN_ID=rmbench8_joint_rkv_ws4320_p16 bash /mnt/cpfs/workspace/memory-openwam/jobs/train_rmbench.sh
+  dataloader=rmbench_joint model.architecture.memory.recent_kv=true
+  training.finetune_ckpt_path=/mnt/cpfs/workspace/memory-openwam/outputs/rmbench/rmbench8_gist8_20ep_r32b/2026-09-27_15-23-45/training/checkpoint_step_4320.safetensors
+  training.batch_size=2 training.gradient_accumulation_steps=2
+  training.num_epochs=10
+  training.save_steps=250 training.keep_last_k_ckpts=3 training.save_full_states_for_resume=false
+envs:
+  EXPERIMENT_NAME: memory-openwam-rmbench
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz   # BMCPFS /users/yxxie/ -> /mnt/cpfs/workspace
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6       # BMCPFS /shared/ -> /mnt/cpfs/shared
+    mount_path: /mnt/cpfs/shared

@@ -1,0 +1,2 @@
+/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_delta_acthist_noaug_fp32_ft4ep/2026-09-26_06-33-39/training/checkpoint_step_1072.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_noaug_fp32_ft4ep/2026-09-26_06-42-44/training/checkpoint_step_1072.safetensors

@@ -42,11 +42,27 @@ MLP 输出层初始化为 0，所以打开这个开关时，模型和不带动�
   第 `c` 次请求时正好有 `c` 块，拼起来和训练走同一个函数 `memory_action_history`。
 - 打开了开关却没收到 `memory_actions` 时直接报错（`wan_backbone._prepend_memory_prefix`），防止动作输入在中途被悄悄丢掉。
 
+### 部署端：历史里的常数维（`--history-fixed-dims`，2026-09-26）
+
+`benchmarks/memmimic/robotmq_policy_server.py` 把每次请求执行的前 `exec_horizon` 步写进动作历史。默认写模型的原始输出；
+`--history-fixed-dims 0=0.1,2=0.365,9=0.08` 让这些维改写成固定值（push_cube 的 x / z / 夹爪：录制指令里恒定，仿真也只动 y）。
+**增量模型必须带**：它的历史用 `state` 统计量归一化（`_memory_action_stats`），这三维的 state 范围只有 0.88 / 2.95 / 0.033 mm，
+原始输出 ±2 mm 的抖动会被裁成 ±1，而训练时恒为 0.887 / 1.0 / 0.363。绝对动作模型用 action 统计量（常数维拓宽到 1 m），不受影响。
+诊断见 01"动作历史偏移测试"一节。
+
 ### 动作历史的训练时扰动（anti-copycat，2026-09-26）
 
 `memory.action_history_noise_offset`（每槽常数偏移的标准差）、`action_history_noise_drift`（每槽内线性漂移的标准差，模拟推速误差）、
 `action_history_dropout`（整段历史置零的概率），单位都是归一化后的位姿。只作用在真实槽上（anchor 和 padding 不动），只在训练时生效
 （`base.perturb_action_history`，由 `_augment_memory_inputs` 调用）。单测在 `tests/test_memory_action_history.py`。
+
+### 只留首帧画面的记忆（`memory.history_video_blind`，实验 B，2026-09-27）
+
+`MemoryConfig.history_video_blind`（默认 false，训练命令 `+model.architecture.memory.history_video_blind=true`）：记忆槽、时间戳和动作历史不变，
+历史槽（t>0）的画面 latent 在进入记忆行之前换成 anchor 槽的 latent（detach）。实现是 `memory_tokens.blind_history_latents`，
+在 `wan_backbone.py` 三处调用：`_prepend_memory_prefix`（训练 forward / 部署 recompute，在 patchify、gist 与动作历史相加之前）、
+`_memory_stream_write`（streaming 每槽写入读 `latents_at([0])`）、`_memory_prefix_kv`（prefix_once 和截断重建）。padding 槽不动。
+开关随 ckpt 的 config 走，部署端不用加参数。单测 `tests/test_memory_history_blind.py`。**目前是主 checkout 的未提交改动**（补丁 `jobs/blindvid_openwam_patch_20260927.diff`）。
 
 ### 增量动作表示（`dataloader.action_repr: delta`，2026-09-25）
 
@@ -115,3 +131,26 @@ hydra 新增的键要写成 `+task.xxx` / `+model.xxx`。
 - rot6d 约定互换：GMP 用 R 的前两行，OpenWAM 用前两列
 
 改 mask、布局或部署 buffer 时，以上测试必须全部通过。
+
+## 5. Phase 2 流式推理（worktree `OpenWAM-stream`，2026-09-26）
+
+推理时记忆前缀以逐层 K/V 缓存的形式存在（`prefix_once` / `streaming` 两档），文件和不变量见 [07 §8](07-streaming-inference.md)。
+新增的不变量（`tests/test_memory_stream.py`）：
+
+- KV 模式与并行前缀的视频、动作预测一致（fp32 1e−4；门打开、proprio 对记忆行屏蔽、两种 mask 模式、有/无 `recent_kv`、截断退回）
+- 读取 mask 只从 `build_memory_joint_mask` 切出来，不另写规则；缓存列顺序 = `memory_reader_key_index`
+- 记忆行读文本 prompt：同一 episode 文本 context 变了必须报错
+- streaming VAE 与整段编码逐元素一致
+
+## 6. RMBench worktree（`OpenWAM-rmbench`，分支 `memory-openwam-rmbench`）与主分支的差异
+
+RMBench 支线的代码改动都在这个 worktree（未 commit），详细见 [06-rmbench.md](06-rmbench.md) §4。合并回主分支时要注意：
+
+- **数据读取**：新增 `openwam/dataloader/rmbench.py`（RoboTwin HDF5 + 记忆）、`configs/{dataloader/rmbench,train_rmbench}.yaml`、
+  `scripts/{make_rmbench_view,precompute_rmbench_latents}.py`、`tests/test_rmbench_reader.py`；`robotwin.py` 多任务类加 `_sub_dataset_cls` 与 `_kwargs_from_config`；registry 注册 `rmbench`。
+- **部署（2026-09-27）**：`openwam/deploy/policy.py::_build_conditions` 只在 `SyncInferenceExecutor.will_generate()`（新方法，动作缓冲区为空）为真时才
+  `memory_buffer.snapshot()`。主分支仍是每步快照：记忆输入相同，但非重规划步也会跑分块边界检查，产生 "not on a chunk boundary" 误报，还多一次每步复制帧列表。
+  push_cube 评测服务器（`benchmarks/memmimic/robotmq_policy_server.py`）自己管记忆前缀、不走 `_build_conditions`，所以主分支暂不同步。
+  单测 `tests/test_memory_buffer.py::test_policy_snapshots_memory_only_at_replans`。
+- **训练调度**（总管会话，2026-09-27）：`openwam/train/utils/training_utils.py::build_cosine_scheduler` 加了可选键 `lr_total_opt_steps` / `lr_skip_opt_steps`
+  （默认关），用于权重 warm-start 后把学习率调度快进到原 run 的位置（32 卡接着训）。

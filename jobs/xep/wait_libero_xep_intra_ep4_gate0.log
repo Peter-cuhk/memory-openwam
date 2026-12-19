@@ -1,0 +1,8 @@
+[wait] libero_xep_intra_ep4_gate0 start 2026-09-29T14:44:39Z
+[wait] libero_xep_intra_ep4_gate0 done 2026-09-29T17:44:55Z; ckpts: checkpoint_step_3000.safetensors checkpoint_step_4500.safetensors checkpoint_step_6000.safetensors checkpoint_step_6532.safetensors 
+libero_xep_intra_ep4_gate0_s6532 shard 0/5 arms 'none' dlc178brbexvlayu
+libero_xep_intra_ep4_gate0_s6532 shard 1/5 arms 'none' dlc18ca4ui1nhirk
+libero_xep_intra_ep4_gate0_s6532 shard 2/5 arms 'none' dlc19g8idmov6hoy
+libero_xep_intra_ep4_gate0_s6532 shard 3/5 arms 'none' dlc1ak6vwq3aiq97
+libero_xep_intra_ep4_gate0_s6532 shard 4/5 arms 'none' dlc1be5o22zzx5bq
+[wait] libero_xep_intra_ep4_gate0 submitted all evals 2026-09-29T17:45:15Z

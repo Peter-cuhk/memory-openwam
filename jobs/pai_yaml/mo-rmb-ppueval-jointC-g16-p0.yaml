@@ -1,0 +1,21 @@
+kind: DLC
+cluster: ppu
+name: mo-rmb-ppueval-jointC-g16-p0
+command: |
+  bash -lc 'CKPT_DIR=/mnt/cpfs/workspace/memory-openwam/outputs/rmbench/eval_hold/jointC_g16_final CKPT_NAME=checkpoint_step_5320.safetensors RUN_TAG=jointC_g16_final NWORK=12 THR=13 ITEMS="cover_blocks:0:10 cover_blocks:3:10 battery_try:3:10 swap_blocks:1:10 press_button:0:10 press_button:3:10 rearrange_blocks:2:10 put_back_block:1:10 swap_T:0:10 swap_T:3:10 blocks_ranking_try:2:5 blocks_ranking_try:5:5" bash /mnt/cpfs/workspace/memory-openwam/jobs/eval_rmbench_ppu.sh > /mnt/cpfs/workspace/memory-openwam/outputs/eval_rmbench/jointC_g16_final_p0.pod.log 2>&1'
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 16
+  cpu: 160
+  memory: 1488Gi
+  shared_memory: 128Gi
+  pods: 1
+priority: 3
+max_running_minutes: 2880
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-rmbench
+scheduling:
+  node_names: lingj1wxvpcanisk-mg1x7vaq2mvoi2t8-0

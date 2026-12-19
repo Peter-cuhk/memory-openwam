@@ -1,0 +1,37 @@
+# RMBench joint-space (qpos) run, 2026-09-29 (user: iterate towards MemoryWAM's RMBench numbers).
+# Why: our eef recipe executes every action through cuRobo planning, and a failed plan silently freezes the arm
+# (step-1000 trace: blocks_ranking_try right arm frozen on 26% of steps); MemoryWAM / Mem-0 / pi0.5 all use 14-D qpos
+# -> TOPP. qpos also lets RMBench run without CUDA, so this model can be evaluated on PPU hosts (Pro5000 is capped
+# at 6 pods and its nodes expire 10-02).
+# Same recipe as r32b except: dataloader=rmbench_joint (14-D qpos: arm joints -> hand slots 10-15 / 44-49, grippers
+# -> 9 / 43), warm-started from the r32b final weights (step 4320 = 20 epochs eef; video + memory already adapted
+# to RMBench), 10 epochs (~2660 optimizer steps, ~21 h at 28.5 s/step), ckpt every 250 steps (~0.94 epoch) for
+# in-training evals, keep 3, weights only.
+region_id: cn-wulanchabu
+workspace_id: "300724"
+resource_id: quota17z1v62yqp0   # main_ppu (Lingjun/PPU)
+display_name: mo-rmbench8-joint-ws4320-32ppu
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+priority: 3
+cpu: 160
+memory: 1500Gi
+gpu: 16
+pod_count: 2
+user_command: >-
+  RUN_ID=rmbench8_joint_ws4320 bash /mnt/cpfs/workspace/memory-openwam/jobs/train_rmbench_multipod.sh
+  dataloader=rmbench_joint
+  training.finetune_ckpt_path=/mnt/cpfs/workspace/memory-openwam/outputs/rmbench/rmbench8_gist8_20ep_r32b/2026-09-27_15-23-45/training/checkpoint_step_4320.safetensors
+  training.batch_size=2 training.gradient_accumulation_steps=1
+  training.num_epochs=10
+  training.save_steps=250 training.keep_last_k_ckpts=3 training.save_full_states_for_resume=false
+  project.wandb.run_name=rmbench8_joint_ws4320
+  +training.deepspeed_overlap_comm=true +training.deepspeed_reduce_bucket_size=1e9 +training.deepspeed_allgather_bucket_size=1e9
+envs:
+  EXPERIMENT_NAME: memory-openwam-rmbench
+  NCCL_SOCKET_NTHREADS: "4"      # probe 2026-09-27b: 2 GB allreduce 1.6 -> 4.8 GB/s over TCP (no RDMA in these pods)
+  NCCL_NSOCKS_PERTHREAD: "4"
+data_sources:
+  - data_source_id: d-rcbq9hd85aldg0fliz   # BMCPFS /users/yxxie/ -> /mnt/cpfs/workspace
+    mount_path: /mnt/cpfs/workspace
+  - data_source_id: d-gayc6iwf2oi9o261l6       # BMCPFS /shared/ -> /mnt/cpfs/shared
+    mount_path: /mnt/cpfs/shared

@@ -1,0 +1,21 @@
+kind: DLC
+cluster: ppu
+name: mo-push-cube-xep-s2-ft2ep
+command: |
+  bash -lc 'RUN_ID=push_cube_xep_s2_ft2ep NGPU=16 bash /mnt/cpfs/workspace/memory-openwam/jobs/xep/train_push_cube_xep.sh training.num_epochs=2 training.batch_size=2 training.gradient_accumulation_steps=2 training.save_steps=200 training.keep_last_k_ckpts=8'
+image: ai-acr-ppu-registry-vpc.cn-wulanchabu.cr.aliyuncs.com/ai-repo/mmld:ppu15-sdk22-0922-wam-keke-v1
+resources:
+  gpu: 16
+  cpu: 160
+  memory: 1488Gi
+  shared_memory: 128Gi
+  pods: 1
+priority: 3
+max_running_minutes: 2880
+data_sources:
+  - {id: d-rcbq9hd85aldg0fliz, mount_path: /mnt/cpfs/workspace}
+  - {id: "@shared", mount_path: /mnt/cpfs/shared}
+environment:
+  EXPERIMENT_NAME: memory-openwam-rmbench
+scheduling:
+  node_names: lingj1wxvpcanisk-mg1x7vaq2plook89-0

@@ -1,0 +1,4 @@
+/mnt/cpfs/workspace/memory-openwam/outputs/libero_xep/libero_xep_ctx2_ep4/2026-09-29_14-27-53/training/checkpoint_step_6532.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/libero_xep/libero_xep_ctx2_ep4_gate0/2026-09-29_22-44-05/training/checkpoint_step_6532.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/libero_xep/libero_xep_intra_ep4/2026-09-29_14-27-57/training/checkpoint_step_6532.safetensors
+/mnt/cpfs/workspace/memory-openwam/outputs/libero_xep/libero_xep_intra_ep4_gate0/2026-09-29_22-44-26/training/checkpoint_step_6532.safetensors
