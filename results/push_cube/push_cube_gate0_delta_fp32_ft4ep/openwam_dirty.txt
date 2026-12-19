@@ -1,0 +1,29 @@
+ M configs/model/dual_system.yaml
+ M configs/model/video_backbone/wan22_ti2v_5b.yaml
+ M configs/train.yaml
+ M openwam/dataloader/registry.py
+ M openwam/deploy/engine.py
+ M openwam/deploy/policy.py
+ M openwam/model/architectures/base.py
+ M openwam/model/architectures/dual_system/joint_self_attn.py
+ M openwam/model/architectures/dual_system/mot_driver.py
+ M openwam/model/video_backbone/wan_backbone.py
+ M openwam/train/openwam_trainer.py
+ M openwam/train/utils/optimizer_groups.py
+ M scripts/env.sh
+ M scripts/setup_env.sh
+?? assets/openwam_usage_docs/memory-openwam.md
+?? benchmarks/memmimic/
+?? configs/dataloader/memmimic.yaml
+?? configs/train_memmimic.yaml
+?? openwam/dataloader/memmimic.py
+?? openwam/deploy/memory_buffer.py
+?? openwam/model/architectures/utils/memory_layout.py
+?? openwam/model/architectures/utils/memory_tokens.py
+?? scripts/precompute_memmimic_latents.py
+?? tests/test_critical_step_weight.py
+?? tests/test_memmimic_bridge.py
+?? tests/test_memmimic_delta_actions.py
+?? tests/test_memory_action_history.py
+?? tests/test_memory_buffer.py
+?? tests/test_memory_layout.py

@@ -1,0 +1,13 @@
+Eval log for rearrange_blocks | openwam2rmbench_interface | demo_clean | jointB_final_s8
+Timestamp: 2026-10-02 17:19:39
+
+episode_id=0, seed=900000, result=Success
+episode_id=1, seed=900001, result=Success
+episode_id=2, seed=900002, result=Fail
+episode_id=3, seed=900003, result=Success
+episode_id=4, seed=900004, result=Fail
+episode_id=5, seed=900005, result=Success
+episode_id=6, seed=900006, result=Fail
+episode_id=7, seed=900007, result=Success
+episode_id=8, seed=900008, result=Success
+episode_id=9, seed=900009, result=Fail

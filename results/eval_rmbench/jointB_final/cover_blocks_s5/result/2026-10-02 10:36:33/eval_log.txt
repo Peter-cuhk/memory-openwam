@@ -1,0 +1,13 @@
+Eval log for cover_blocks | openwam2rmbench_interface | demo_clean | jointB_final_s5
+Timestamp: 2026-10-02 10:36:33
+
+episode_id=0, seed=600000, result=Success
+episode_id=1, seed=600001, result=Success
+episode_id=2, seed=600002, result=Success
+episode_id=3, seed=600003, result=Fail
+episode_id=4, seed=600004, result=Success
+episode_id=5, seed=600005, result=Success
+episode_id=6, seed=600006, result=Success
+episode_id=7, seed=600007, result=Success
+episode_id=8, seed=600008, result=Success
+episode_id=9, seed=600009, result=Success

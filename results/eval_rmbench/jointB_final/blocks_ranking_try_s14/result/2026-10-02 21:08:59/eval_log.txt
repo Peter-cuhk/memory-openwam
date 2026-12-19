@@ -1,0 +1,8 @@
+Eval log for blocks_ranking_try | openwam2rmbench_interface | demo_clean | jointB_final_s14
+Timestamp: 2026-10-02 21:08:59
+
+episode_id=0, seed=1500000, result=Success
+episode_id=1, seed=1500001, result=Fail
+episode_id=2, seed=1500002, result=Fail
+episode_id=3, seed=1500003, result=Success
+episode_id=4, seed=1500004, result=Fail

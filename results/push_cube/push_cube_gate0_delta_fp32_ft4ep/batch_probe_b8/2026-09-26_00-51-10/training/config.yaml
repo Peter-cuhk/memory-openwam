@@ -1,0 +1,151 @@
+model:
+  video_backbone:
+    encoder:
+      name: wan22_vae
+      model_path: /path/to/Wan2.2-TI2V-5B
+    name: wan22_ti2v_5b
+    model_path: /mnt/cpfs/shared/models/base/Wan2.2-TI2V-5B
+    from_scratch: false
+    shift_video: 5.0
+    components:
+    - attr: dit
+      model_class: openwam.model.video_backbone.wan.models.dit.WanModel
+      extra_kwargs:
+        has_image_input: false
+        patch_size:
+        - 1
+        - 2
+        - 2
+        in_dim: 48
+        dim: 3072
+        ffn_dim: 14336
+        freq_dim: 256
+        text_dim: 4096
+        out_dim: 48
+        num_heads: 24
+        num_layers: 30
+        eps: 1.0e-06
+        seperated_timestep: true
+        require_clip_embedding: false
+        require_vae_embedding: false
+        fuse_vae_embedding_in_latents: true
+    - attr: vae
+      model_class: openwam.model.video_backbone.wan.models.vae.WanVideoVAE38
+      extra_kwargs: {}
+    - attr: text_encoder
+      model_class: openwam.model.video_backbone.wan.models.text_encoder.WanTextEncoder
+      extra_kwargs: {}
+    tokenizer:
+      class: openwam.model.video_backbone.wan.models.text_encoder.HuggingfaceTokenizer
+      attr: tokenizer
+      subdir: tokenizer/google/umt5-xxl
+      path_kwarg: name
+      kwargs:
+        seq_len: 512
+        clean: whitespace
+  action_backbone:
+    dim: 1024
+    ffn_dim: 4096
+    shift_action: 5.0
+  freeze:
+  - video_backbone.text_encoder
+  - video_backbone.reason1
+  - video_backbone.vae
+  - video_backbone.image_encoder
+  - video_backbone.video_encoder
+  architecture:
+    framework: dual_system
+    variant: joint_self_attn
+    action_dim: 80
+    use_proprioception: true
+    state_dim: 80
+    bridge_layers: null
+    bridge_interval: 1
+    mot_checkpoint_mixed_attn: true
+    attention_mask_mode: mutual
+    video_attention_mask_mode: first_frame_causal
+    detach_bridge: false
+    idm_video_cond_noise_prob: 0.5
+    memory:
+      enabled: true
+      gist_tokens: 8
+      max_latents: 40
+      recent_kv: false
+      f_cur_reads_memory: false
+      use_gist_gate: true
+      gate_init: -4.0
+      memory_dropout: 0.1
+      clean_noise_prob: 0.5
+      clean_noise_scale: 0.3
+      action_history: false
+dataloader:
+  type: memmimic
+  dataset_dir: /mnt/cpfs/shared/datasets/memmimic/v1/push_cube
+  unify_action: true
+  unify_action_map:
+  - 0-9
+  unify_state_map:
+  - 0-9
+  normalize_mode: min-max
+  action_mode: memmimic_delta10
+  normalization_stats_path: null
+  num_frames: 33
+  video_stride: 4
+  window_stride: 16
+  height: 256
+  width: 320
+  prompt: push the blue cube so that it stops inside the target box
+  memory_enabled: true
+  memory_max_latents: 40
+  memory_latent_cache_dir: /mnt/cpfs/workspace/memory-openwam/cache/push_cube_latents
+  memory_action_history: false
+  critical_step_weight: 1.0
+  action_repr: delta
+  traj_num: null
+  val_episodes: 0
+  min_window_offset: 480
+  split: train
+  seed: 42
+training:
+  debug: false
+  learning_rate: 5.0e-05
+  adam_betas:
+  - 0.9
+  - 0.95
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  num_epochs: 4
+  max_steps: 6
+  batch_size: 8
+  gradient_accumulation_steps: 1
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  lr_min_ratio: 0.01
+  action_lr: 5.0e-05
+  video_lr: 2.5e-05
+  memory_lr: 0.001
+  mixed_precision: bf16
+  zero_stage: 2
+  use_gradient_checkpointing: true
+  use_gradient_checkpointing_offload: false
+  initialize_model_on_cpu: false
+  offload_optimizer_device: none
+  lambda_video: 1.0
+  lambda_action: 1.0
+  max_timestep_boundary: 1.0
+  min_timestep_boundary: 0.0
+  save_tokenizer: true
+  save_steps: 0
+  save_full_states_for_resume: false
+  keep_last_k_ckpts: 5
+  finetune_ckpt_path: /mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_8ep/2026-09-24_05-59-43/training/checkpoint_step_8560.safetensors
+  resume_ckpt_path: null
+  dataset_num_workers: 4
+project:
+  name: memory-openwam
+  output_dir: /mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_delta_fp32_ft4ep/batch_probe_b8
+  seed: 42
+  wandb:
+    project: memory-openwam
+    run_name: push_cube_gate0_delta_fp32_ft4ep_probe_b8
+    entity: null

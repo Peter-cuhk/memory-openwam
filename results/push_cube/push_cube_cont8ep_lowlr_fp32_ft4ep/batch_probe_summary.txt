@@ -1,0 +1,1 @@
+8 fits: 24.91s/step, mem=74.4G, 0.3212 samples/s/card

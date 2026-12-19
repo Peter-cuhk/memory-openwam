@@ -1,0 +1,4 @@
+8:false failed: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 156.00 MiB. GPU 0 has a total capacity of 95.62 GiB of which 119.74 MiB is free. Process 3285 has 
+4:false failed: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 304.00 MiB. GPU 0 has a total capacity of 95.62 GiB of which 71.84 MiB is free. Process 21377 has 
+2:false failed: [2026-09-27 03:39:37] [dlc1vop62yn08ph1-master-0][4061:4332][3][diag.cc:437 warnSummaryLines] PCCL WARN RAS diag: # consistency 1/1 comms ERROR
+8:true fits: 20.90s/step, mem=74.4G, 0.3828 samples/s/card

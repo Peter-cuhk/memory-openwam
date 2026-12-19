@@ -1,0 +1,2 @@
+4 failed: torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 802.00 MiB. GPU 0 has a total capacity of 95.62 GiB of which 233.97 MiB is free. Process 5073 has 
+2 fits: 21.90s/step, mem=75.0G, 0.0913 samples/s/card

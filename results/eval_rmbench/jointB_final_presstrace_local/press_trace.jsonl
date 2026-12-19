@@ -1,0 +1,80 @@
+{"ev": "episode", "seed": 100000, "card1": 1, "card2": 3}
+{"ev": "success", "seed": 100000, "step": 0}
+{"ev": "episode", "seed": 100000, "card1": 1, "card2": 3}
+{"ev": "dip", "seed": 100000, "step": 70, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 1, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100000, "step": 70, "button": "left", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100000, "step": 118, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 2, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100000, "step": 119, "button": "left", "depth": -0.006, "counted": true, "cnt1": 2, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100000, "step": 166, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 3, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100000, "step": 167, "button": "left", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100000, "step": 322, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 1, "success": false}
+{"ev": "dip", "seed": 100000, "step": 386, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 2, "success": false}
+{"ev": "dip", "seed": 100000, "step": 402, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 3, "success": false}
+{"ev": "dip", "seed": 100000, "step": 521, "button": "confirm", "depth": -0.00549, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 4, "success": false}
+{"ev": "dip", "seed": 100000, "step": 635, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 5, "success": false}
+{"ev": "dip", "seed": 100000, "step": 734, "button": "confirm", "depth": -0.00104, "counted": false, "cnt1": 3, "cnt2": 0, "cnt_confirm": 5, "success": false}
+{"ev": "dip", "seed": 100000, "step": 753, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 6, "success": false}
+{"ev": "dip", "seed": 100000, "step": 866, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 7, "success": false}
+{"ev": "dip", "seed": 100000, "step": 900, "button": "confirm", "depth": -0.00123, "counted": false, "cnt1": 3, "cnt2": 0, "cnt_confirm": 7, "success": false}
+{"ev": "dip", "seed": 100000, "step": 905, "button": "confirm", "depth": -0.0026, "counted": false, "cnt1": 3, "cnt2": 0, "cnt_confirm": 7, "success": false}
+{"ev": "dip", "seed": 100000, "step": 909, "button": "confirm", "depth": -0.00277, "counted": false, "cnt1": 3, "cnt2": 0, "cnt_confirm": 7, "success": false}
+{"ev": "dip", "seed": 100000, "step": 913, "button": "confirm", "depth": -0.00152, "counted": false, "cnt1": 3, "cnt2": 0, "cnt_confirm": 7, "success": false}
+{"ev": "dip", "seed": 100000, "step": 1033, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 8, "success": false}
+{"ev": "dip", "seed": 100000, "step": 1141, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 9, "success": false}
+{"ev": "dip", "seed": 100000, "step": 1252, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 10, "success": false}
+{"ev": "dip", "seed": 100000, "step": 1290, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 11, "success": false}
+{"ev": "dip", "seed": 100000, "step": 1329, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 12, "success": false}
+{"ev": "dip", "seed": 100000, "step": 1457, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 13, "success": false}
+{"ev": "episode", "seed": 100001, "card1": 2, "card2": 5}
+{"ev": "success", "seed": 100001, "step": 0}
+{"ev": "episode", "seed": 100001, "card1": 2, "card2": 5}
+{"ev": "dip", "seed": 100001, "step": 70, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 1, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100001, "step": 70, "button": "left", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100001, "step": 181, "button": "middle", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100001, "step": 306, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 1, "success": false}
+{"ev": "dip", "seed": 100001, "step": 354, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 2, "success": false}
+{"ev": "dip", "seed": 100001, "step": 385, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 3, "success": false}
+{"ev": "dip", "seed": 100001, "step": 587, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 4, "success": false}
+{"ev": "dip", "seed": 100001, "step": 641, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 5, "success": false}
+{"ev": "dip", "seed": 100001, "step": 761, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 6, "success": false}
+{"ev": "dip", "seed": 100001, "step": 801, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 7, "success": false}
+{"ev": "dip", "seed": 100001, "step": 922, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 8, "success": false}
+{"ev": "dip", "seed": 100001, "step": 961, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 9, "success": false}
+{"ev": "dip", "seed": 100001, "step": 1105, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 10, "success": false}
+{"ev": "dip", "seed": 100001, "step": 1223, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 11, "success": false}
+{"ev": "dip", "seed": 100001, "step": 1265, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 12, "success": false}
+{"ev": "dip", "seed": 100001, "step": 1409, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 1, "cnt_confirm": 13, "success": false}
+{"ev": "episode", "seed": 100002, "card1": 3, "card2": 4}
+{"ev": "success", "seed": 100002, "step": 0}
+{"ev": "episode", "seed": 100002, "card1": 3, "card2": 4}
+{"ev": "dip", "seed": 100002, "step": 69, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 1, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 70, "button": "left", "depth": -0.006, "counted": true, "cnt1": 1, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 118, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 2, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 119, "button": "left", "depth": -0.006, "counted": true, "cnt1": 2, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 166, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 3, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 167, "button": "left", "depth": -0.006, "counted": true, "cnt1": 3, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 232, "button": "confirm", "depth": -0.002, "counted": false, "cnt1": 4, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 233, "button": "left", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 0, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 279, "button": "middle", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 0, "success": false}
+{"ev": "dip", "seed": 100002, "step": 403, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 1, "success": false}
+{"ev": "dip", "seed": 100002, "step": 437, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 2, "success": false}
+{"ev": "dip", "seed": 100002, "step": 554, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 3, "success": false}
+{"ev": "dip", "seed": 100002, "step": 585, "button": "confirm", "depth": -0.00559, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 4, "success": false}
+{"ev": "dip", "seed": 100002, "step": 740, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 5, "success": false}
+{"ev": "dip", "seed": 100002, "step": 781, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 6, "success": false}
+{"ev": "dip", "seed": 100002, "step": 782, "button": "confirm", "depth": -0.0012, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 6, "success": false}
+{"ev": "dip", "seed": 100002, "step": 783, "button": "confirm", "depth": -0.0018, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 6, "success": false}
+{"ev": "dip", "seed": 100002, "step": 889, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 7, "success": false}
+{"ev": "dip", "seed": 100002, "step": 926, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 8, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1038, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 9, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1142, "button": "confirm", "depth": -0.00432, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 9, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1145, "button": "confirm", "depth": -0.0017, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 9, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1223, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 10, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1225, "button": "confirm", "depth": -0.0037, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 10, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1294, "button": "confirm", "depth": -0.006, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 11, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1310, "button": "confirm", "depth": -0.00509, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 12, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1313, "button": "confirm", "depth": -0.00243, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 12, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1342, "button": "confirm", "depth": -0.00527, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 13, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1345, "button": "confirm", "depth": -0.00181, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 13, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1457, "button": "confirm", "depth": -0.00111, "counted": false, "cnt1": 4, "cnt2": 1, "cnt_confirm": 13, "success": false}
+{"ev": "dip", "seed": 100002, "step": 1465, "button": "confirm", "depth": -0.00564, "counted": true, "cnt1": 4, "cnt2": 1, "cnt_confirm": 14, "success": false}

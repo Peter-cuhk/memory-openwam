@@ -1,0 +1,40 @@
+=== D: 53 (episode, push) pairs
+ push    n      base err seed noise     slope last±     slope all±1  off+3mm: Δlv   Δy mm
+    2   11  +0.65±0.73       0.51   -0.00±0.01     +0.00±0.02        -0.01   +0.01
+    3   11  +0.29±0.57       0.47   +0.00±0.02     +0.05±0.03        +0.00   +0.01
+    4   11  +0.34±0.53       0.47   +0.01±0.01     -0.02±0.02        -0.05   +0.00
+    5   10  +0.73±0.86       0.68   +0.01±0.01     -0.00±0.03        +0.09   -0.01
+    6   10  -0.06±0.53       0.66   +0.00±0.01     -0.01±0.04        +0.03   +0.00
+  all   53  +0.39±0.64       0.57   +0.01±0.01     +0.00±0.01        +0.01   +0.00
+  per Δin (last push only): -2: -0.01, -1: -0.01, +1: +0.00, +2: +0.02
+  (levels; base err = mean signed / mean |pred - expert| of push k; slope 0 = ignores history, 1 = copies, >1 = amplifies)
+       cond    n Δlevel mean  |Δlevel| |Δy| vs base mm chunk MAE vs expert mm
+       base   53       +0.00      0.00            0.00                      -
+      all+1   52       +0.03      0.11            0.17                      -
+      all-1   53       +0.02      0.09            0.15                      -
+      base2   53       -0.02      0.46            1.37                      -
+     last+1   53       +0.00      0.10            0.15                      -
+     last+2   50       +0.02      0.11            0.15                      -
+     last-1   53       -0.01      0.09            0.15                      -
+     last-2   50       -0.01      0.10            0.15                      -
+    off+3mm   52       +0.01      0.10            0.15                      -
+=== F: 54 (episode, push) pairs
+ push    n      base err seed noise     slope last±     slope all±1  off+3mm: Δlv   Δy mm
+    2   11  +0.34±0.42       0.15   -0.00±0.00     -0.01±0.01        +0.00   -0.08
+    3   11  +0.35±0.35       0.23   +0.00±0.00     -0.00±0.00        +0.00   -0.01
+    4   11  +0.21±0.40       0.18   +0.00±0.00     -0.00±0.00        -0.01   -0.08
+    5   11  +0.31±0.40       0.19   -0.00±0.00     -0.00±0.01        +0.01   +0.00
+    6   10  +0.07±0.45       0.31   -0.00±0.00     -0.00±0.01        +0.01   -0.03
+  all   54  +0.26±0.40       0.23   -0.00±0.00     -0.00±0.00        +0.00   -0.04
+  per Δin (last push only): -2: +0.00, -1: +0.00, +1: -0.00, +2: +0.00
+  (levels; base err = mean signed / mean |pred - expert| of push k; slope 0 = ignores history, 1 = copies, >1 = amplifies)
+       cond    n Δlevel mean  |Δlevel| |Δy| vs base mm chunk MAE vs expert mm
+       base   54       +0.00      0.00            0.00                      -
+      all+1   53       -0.00      0.02            0.16                      -
+      all-1   53       +0.01      0.02            0.17                      -
+      base2   53       +0.00      0.19            1.91                      -
+     last+1   53       -0.00      0.03            0.19                      -
+     last+2   50       +0.00      0.02            0.14                      -
+     last-1   53       +0.00      0.02            0.17                      -
+     last-2   50       +0.00      0.02            0.15                      -
+    off+3mm   53       +0.00      0.02            0.17                      -

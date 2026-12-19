@@ -1,0 +1,7 @@
+episodes complete in all modes: [0, 82, 127, 230, 332, 416]
+     mode  y MAE mm MAE push-start |level err|     hist dev (normalized, mean |own - recorded|)
+      own      4.42           4.63        0.37   y 0.010  x 0.049  z 0.000  grip 0.740  rot 0.002
+  fix_xzg      1.39           2.21        0.45   y 0.004  x 0.011  z 0.000  grip 0.949  rot 0.001
+    fix_y      4.71           4.44        0.38   y 0.011  x 0.053  z 0.000  grip 0.741  rot 0.002
+ recorded      1.39           2.18        0.45   y 0.004  x 0.011  z 0.000  grip 0.943  rot 0.001
+(hist dev is of the history the server BUILT from its own outputs, before the mode swaps parts of it)

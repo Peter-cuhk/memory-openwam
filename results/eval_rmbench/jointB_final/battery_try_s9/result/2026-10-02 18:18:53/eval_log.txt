@@ -1,0 +1,13 @@
+Eval log for battery_try | openwam2rmbench_interface | demo_clean | jointB_final_s9
+Timestamp: 2026-10-02 18:18:53
+
+episode_id=0, seed=1000000, result=Success
+episode_id=1, seed=1000001, result=Success
+episode_id=2, seed=1000002, result=Success
+episode_id=3, seed=1000003, result=Success
+episode_id=4, seed=1000004, result=Success
+episode_id=5, seed=1000006, result=Success
+episode_id=6, seed=1000007, result=Fail
+episode_id=7, seed=1000008, result=Success
+episode_id=8, seed=1000009, result=Success
+episode_id=9, seed=1000010, result=Success

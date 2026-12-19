@@ -1,0 +1,4 @@
+Eval log for cover_blocks | openwam2rmbench_interface | demo_clean | rmb8_s1000_fix_s0
+Timestamp: 2026-09-27 04:35:10
+
+episode_id=0, seed=100000, result=Fail

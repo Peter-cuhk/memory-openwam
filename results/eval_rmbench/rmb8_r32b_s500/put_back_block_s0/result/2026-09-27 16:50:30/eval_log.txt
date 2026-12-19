@@ -1,0 +1,8 @@
+Eval log for put_back_block | openwam2rmbench_interface | demo_clean | rmb8_r32b_s500_s0
+Timestamp: 2026-09-27 16:50:30
+
+episode_id=0, seed=100000, result=Fail
+episode_id=1, seed=100001, result=Fail
+episode_id=2, seed=100002, result=Fail
+episode_id=3, seed=100003, result=Fail
+episode_id=4, seed=100004, result=Fail

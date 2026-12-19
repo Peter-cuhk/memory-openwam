@@ -1,0 +1,4 @@
+Eval log for swap_T | openwam2rmbench_interface | demo_clean | jointB_final_mvtest_local_s0
+Timestamp: 2026-10-02 04:32:09
+
+episode_id=0, seed=100000, result=Success

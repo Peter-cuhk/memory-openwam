@@ -1,0 +1,65 @@
+ckpt_path: /mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_delta_fp32_ft12ep/2026-09-26_10-23-11/training/checkpoint_step_1500.safetensors
+epoch: 0
+openwam:
+  denoise_steps: 10
+  height: 256
+  max_latents: 40
+  memory_enabled: true
+  num_frames: 33
+  prompt: push the blue cube so that it stops inside the target box
+  rot6d_convention: openwam=columns, gmp=rows (converted in server)
+  video_stride: 4
+  width: 320
+policy_name: openwam_memory
+project_name: memory-openwam
+run_name: 2026-09-26_10-23-11
+task_name: push_cube
+workspace:
+  model:
+    action_execution_horizon: 16
+    action_prediction_horizon: 32
+    image_indices:
+    - -12
+    - -8
+    - -4
+    - 0
+    image_length: 16
+    proprio_indices:
+    - 0
+    proprio_length: 1
+  train_dataset:
+    action_indices:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 26
+    - 27
+    - 28
+    - 29
+    - 30
+    - 31
+    robot_num: 1
+    use_relative_pose: false

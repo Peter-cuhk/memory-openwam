@@ -1,0 +1,6 @@
+Eval log for swap_T | openwam2rmbench_interface | demo_clean | jointB_final_s6
+Timestamp: 2026-10-02 21:05:33
+
+episode_id=0, seed=700000, result=Success
+episode_id=1, seed=700001, result=Success
+episode_id=2, seed=700002, result=Success

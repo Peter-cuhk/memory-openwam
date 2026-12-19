@@ -1,0 +1,7 @@
+Timestamp: 2026-10-01 19:51:20
+
+Instruction Type: unseen
+
+Success Rate: 0.06
+
+Reward: 0.0

@@ -1,0 +1,1 @@
+8 1 default (0.3021 samples/s/card)

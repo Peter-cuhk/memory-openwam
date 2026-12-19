@@ -1,0 +1,3 @@
+Eval log for battery_try | openwam2rmbench_interface | demo_clean | jointC_g16_final_s0
+Timestamp: 2026-10-04 10:49:02
+

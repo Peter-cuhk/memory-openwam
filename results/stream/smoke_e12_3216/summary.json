@@ -1,0 +1,133 @@
+{
+ "ckpt": "/mnt/cpfs/workspace/memory-openwam/outputs/push_cube/push_cube_gate0_delta_fp32_ft12ep/2026-09-26_10-23-11/training/checkpoint_step_3216.safetensors",
+ "episodes": [
+  0
+ ],
+ "diff_vs_recompute_mm": {
+  "recompute#2": [
+   {
+    "episode": 0,
+    "xyz_max_mm": 0.0,
+    "xyz_mean_mm": 0.0,
+    "y_step_speed_max": 0.0,
+    "per_request_xyz_max_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all_dims_max": 0.0
+   }
+  ],
+  "recompute_vae": [
+   {
+    "episode": 0,
+    "xyz_max_mm": 0.0,
+    "xyz_mean_mm": 0.0,
+    "y_step_speed_max": 0.0,
+    "per_request_xyz_max_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "all_dims_max": 0.0
+   }
+  ],
+  "prefix_once": [
+   {
+    "episode": 0,
+    "xyz_max_mm": 0.37670135498046875,
+    "xyz_mean_mm": 0.030513398349285126,
+    "y_step_speed_max": 0.0002415180206298828,
+    "per_request_xyz_max_mm": [
+     0.0,
+     0.1049,
+     0.3767,
+     0.2041,
+     0.1038,
+     0.2615
+    ],
+    "all_dims_max": 0.0055845449678599834
+   }
+  ],
+  "streaming": [
+   {
+    "episode": 0,
+    "xyz_max_mm": 0.7851123809814453,
+    "xyz_mean_mm": 0.04940464720129967,
+    "y_step_speed_max": 0.00024145841598510742,
+    "per_request_xyz_max_mm": [
+     0.4457,
+     0.217,
+     0.7851,
+     0.2022,
+     0.0452,
+     0.1376
+    ],
+    "all_dims_max": 0.005580504424870014
+   }
+  ]
+ },
+ "time": {
+  "prefix_once": {
+   "total_s": 2.1828863620758057,
+   "peak_mem_gb_max": 23.51492166519165,
+   "by_ctx": {
+    "0-9": {
+     "n": 5,
+     "median_s": 0.4337289333343506,
+     "peak_mem_gb": 23.51492166519165
+    }
+   }
+  },
+  "recompute": {
+   "total_s": 3.3284454345703125,
+   "peak_mem_gb_max": 23.48783826828003,
+   "by_ctx": {
+    "0-9": {
+     "n": 5,
+     "median_s": 0.6499373912811279,
+     "peak_mem_gb": 23.48783826828003
+    }
+   }
+  },
+  "recompute#2": {
+   "total_s": 3.3481786251068115,
+   "peak_mem_gb_max": 23.48783826828003,
+   "by_ctx": {
+    "0-9": {
+     "n": 5,
+     "median_s": 0.6689684391021729,
+     "peak_mem_gb": 23.48783826828003
+    }
+   }
+  },
+  "recompute_vae": {
+   "total_s": 2.645339250564575,
+   "peak_mem_gb_max": 23.47237730026245,
+   "by_ctx": {
+    "0-9": {
+     "n": 5,
+     "median_s": 0.5409619808197021,
+     "peak_mem_gb": 23.47237730026245
+    }
+   }
+  },
+  "streaming": {
+   "total_s": 2.252244234085083,
+   "peak_mem_gb_max": 23.71382474899292,
+   "by_ctx": {
+    "0-9": {
+     "n": 5,
+     "median_s": 0.45020627975463867,
+     "peak_mem_gb": 23.71382474899292
+    }
+   }
+  }
+ }
+}

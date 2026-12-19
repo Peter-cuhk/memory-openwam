@@ -1,0 +1,8 @@
+episodes complete in all modes: [0, 82, 127, 230, 332, 416]
+     mode  y MAE mm MAE push-start level err |level err|     hist dev (normalized, mean |own - recorded|)
+  fix_xzg      1.30           4.14     +0.02        0.53   y 0.003  x 0.008  z 0.000  grip 0.962  rot 0.001
+ recorded      1.28           4.01     +0.04        0.50   y 0.003  x 0.008  z 0.000  grip 0.962  rot 0.001
+(hist dev is of the history the server BUILT from its own outputs, before the mode swaps parts of it)
+signed push-level error (pred - expert, levels) per push k:
+  fix_xzg k2: +0.11  k3: +0.52  k4: +0.35  k5: -0.87  k6: -0.01
+ recorded k2: +0.10  k3: +0.52  k4: +0.34  k5: -0.72  k6: -0.02

@@ -1,0 +1,38 @@
+=== D_ood: 14 (episode, push) pairs
+ push    n      base err seed noise     slope last±     slope all±1  off+3mm: Δlv   Δy mm
+    2    3  +1.35±1.35       0.35    +nan± nan      +nan± nan         +nan    +nan
+    3    3  +0.18±0.42       0.43    +nan± nan      +nan± nan         +nan    +nan
+    4    3  +0.84±0.84       0.05    +nan± nan      +nan± nan         +nan    +nan
+    5    3  +0.75±0.75       0.05    +nan± nan      +nan± nan         +nan    +nan
+    6    2  -0.72±0.72       0.53    +nan± nan      +nan± nan         +nan    +nan
+  all   14  +0.56±0.82       0.42    +nan± nan      +nan± nan         +nan    +nan
+  per Δin (last push only): 
+  (levels; base err = mean signed / mean |pred - expert| of push k; slope 0 = ignores history, 1 = copies, >1 = amplifies)
+       cond    n Δlevel mean  |Δlevel| |Δy| vs base mm chunk MAE vs expert mm
+       base   14       +0.00      0.00            0.00                   1.82
+      base2   14       -0.26      0.44            1.42                   1.73
+   chunk1mm   14       +0.00      0.09            0.16                   1.83
+   chunk3mm   13       +0.00      0.13            0.15                   1.89
+   jit0.5mm   14       -0.02      0.08            0.16                   1.82
+     jit1mm   14       +0.02      0.11            0.14                   1.82
+     jit2mm   14       +0.01      0.08            0.16                   1.82
+       zero   13       -0.03      0.12            0.24                   1.90
+=== F_ood: 14 (episode, push) pairs
+ push    n      base err seed noise     slope last±     slope all±1  off+3mm: Δlv   Δy mm
+    2    3  +0.26±0.26       0.25    +nan± nan      +nan± nan         +nan    +nan
+    3    3  +0.30±0.30       0.18    +nan± nan      +nan± nan         +nan    +nan
+    4    3  +0.15±0.15       0.05    +nan± nan      +nan± nan         +nan    +nan
+    5    3  +0.27±0.34       0.19    +nan± nan      +nan± nan         +nan    +nan
+    6    2  -0.30±0.50       0.15    +nan± nan      +nan± nan         +nan    +nan
+  all   14  +0.17±0.30       0.20    +nan± nan      +nan± nan         +nan    +nan
+  per Δin (last push only): 
+  (levels; base err = mean signed / mean |pred - expert| of push k; slope 0 = ignores history, 1 = copies, >1 = amplifies)
+       cond    n Δlevel mean  |Δlevel| |Δy| vs base mm chunk MAE vs expert mm
+       base   14       +0.00      0.00            0.00                   2.02
+      base2   14       -0.02      0.17            1.96                   1.98
+   chunk1mm   14       -0.02      0.02            0.14                   1.99
+   chunk3mm   13       -0.00      0.02            0.17                   2.13
+   jit0.5mm   14       -0.01      0.03            0.20                   2.01
+     jit1mm   14       -0.01      0.02            0.16                   2.00
+     jit2mm   14       -0.01      0.02            0.19                   2.04
+       zero   13       +0.02      0.03            0.28                   2.19

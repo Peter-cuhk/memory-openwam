@@ -1,0 +1,13 @@
+Eval log for swap_blocks | openwam2rmbench_interface | demo_clean | jointB_final_s4
+Timestamp: 2026-10-02 08:26:19
+
+episode_id=0, seed=500002, result=Fail
+episode_id=1, seed=500003, result=Fail
+episode_id=2, seed=500010, result=Fail
+episode_id=3, seed=500011, result=Fail
+episode_id=4, seed=500012, result=Fail
+episode_id=5, seed=500013, result=Fail
+episode_id=6, seed=500014, result=Success
+episode_id=7, seed=500016, result=Fail
+episode_id=8, seed=500018, result=Fail
+episode_id=9, seed=500023, result=Fail

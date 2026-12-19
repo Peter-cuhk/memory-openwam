@@ -1,0 +1,13 @@
+Eval log for press_button | openwam2rmbench_interface | demo_clean | jointC_g16_final_s3
+Timestamp: 2026-10-04 10:50:06
+
+episode_id=0, seed=400000, result=Fail
+episode_id=1, seed=400001, result=Fail
+episode_id=2, seed=400002, result=Fail
+episode_id=3, seed=400003, result=Fail
+episode_id=4, seed=400004, result=Fail
+episode_id=5, seed=400005, result=Fail
+episode_id=6, seed=400006, result=Fail
+episode_id=7, seed=400007, result=Fail
+episode_id=8, seed=400008, result=Fail
+episode_id=9, seed=400009, result=Fail

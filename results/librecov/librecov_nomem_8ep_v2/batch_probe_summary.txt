@@ -1,0 +1,1 @@
+batch 8 fits: mem=36.6G

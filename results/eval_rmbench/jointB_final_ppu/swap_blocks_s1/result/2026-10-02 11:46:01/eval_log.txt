@@ -1,0 +1,13 @@
+Eval log for swap_blocks | openwam2rmbench_interface | demo_clean | jointB_final_ppu_s1
+Timestamp: 2026-10-02 11:46:01
+
+episode_id=0, seed=200000, result=Fail
+episode_id=1, seed=200001, result=Fail
+episode_id=2, seed=200005, result=Fail
+episode_id=3, seed=200010, result=Fail
+episode_id=4, seed=200012, result=Fail
+episode_id=5, seed=200013, result=Fail
+episode_id=6, seed=200014, result=Success
+episode_id=7, seed=200016, result=Fail
+episode_id=8, seed=200018, result=Fail
+episode_id=9, seed=200020, result=Fail

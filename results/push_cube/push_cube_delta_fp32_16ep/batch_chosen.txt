@@ -1,0 +1,1 @@
+8 1 true (0.3828 samples/s/card)

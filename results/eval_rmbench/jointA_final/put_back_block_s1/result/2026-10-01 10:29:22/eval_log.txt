@@ -1,0 +1,13 @@
+Eval log for put_back_block | openwam2rmbench_interface | demo_clean | jointA_final_s1
+Timestamp: 2026-10-01 10:29:22
+
+episode_id=0, seed=200000, result=Success
+episode_id=1, seed=200001, result=Fail
+episode_id=2, seed=200002, result=Fail
+episode_id=3, seed=200003, result=Fail
+episode_id=4, seed=200004, result=Success
+episode_id=5, seed=200005, result=Success
+episode_id=6, seed=200006, result=Success
+episode_id=7, seed=200007, result=Success
+episode_id=8, seed=200008, result=Success
+episode_id=9, seed=200009, result=Success
