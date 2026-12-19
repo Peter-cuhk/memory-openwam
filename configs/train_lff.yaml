@@ -1,0 +1,56 @@
+# OpenWAM-α fine-tune on LFF Bench (same data as the π0.5 SFT), warm-started from the pretrain foundation model.
+#   source scripts/env.sh; export PYTHONPATH=$PWD TMPDIR=/tmp
+#   bash scripts/train.sh --config-name train_lff
+# Config only: python scripts/train.py --config-name train_lff --cfg job --resolve
+defaults:
+  - train
+  - override model: dual_system
+  - override dataloader: lff
+  - _self_
+
+model:
+  video_backbone:
+    model_path: /mnt/cpfs/shared/models/base/Wan2.2-TI2V-5B
+    from_scratch: false
+  architecture:
+    # Same as the foundation checkpoint's config.yaml; memory off.
+    variant: joint_self_attn
+    action_dim: 80
+    state_dim: 80
+    use_proprioception: true
+    attention_mask_mode: mutual
+    video_attention_mask_mode: first_frame_causal
+    bridge_layers: null
+    bridge_interval: 1
+    mot_checkpoint_mixed_attn: true
+    detach_bridge: false
+    idm_video_cond_noise_prob: 0.5
+    memory:
+      enabled: false
+
+training:
+  debug: false
+  finetune_ckpt_path: /mnt/cpfs/shared/models/base/OpenWAM-Alpha-Pretrain-Foundation-Model/checkpoint_step_154000.safetensors
+  resume_ckpt_path: null
+  # Official OpenWAM-Alpha-Sim-LIBERO recipe: lr 1e-4 cosine, warmup 0.05, AdamW (0.9, 0.95), wd 0.01, ZeRO-2, bf16.
+  learning_rate: 1e-4
+  batch_size: 8
+  gradient_accumulation_steps: 1
+  dataset_num_workers: 8
+  num_epochs: null
+  max_steps: 12000
+  mixed_precision: bf16
+  zero_stage: 2
+  use_gradient_checkpointing: true
+  offload_optimizer_device: none
+  save_steps: 2000
+  keep_last_k_ckpts: 3
+  save_full_states_for_resume: false
+
+project:
+  name: lff-openwam
+  seed: 42
+  output_dir: /mnt/cpfs/shared/outputs/yxxie/lff_wam/openwam/runs
+  wandb:
+    project: lff-openwam
+    run_name: lff

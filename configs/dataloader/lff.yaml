@@ -1,0 +1,24 @@
+type: lff
+
+# LFF Bench SFT set (LeRobot v2.1): the exact training split π0.5 was fine-tuned on
+# (agentic-robotics ops/vla_sft_20261103; 511 successful attempts, 457,583 frames, 34 tasks, third instance held out).
+dataset_dir: /mnt/cpfs/shared/datasets/lffbench_sft/v1.5-34tasks
+
+# OpenWAM-Alpha-Sim-LIBERO contract: native_delta_eef10 in α slots 0:10, LFF's own min-max stats
+# (scripts/compute_lff_stats.py), rot6d kept raw, gripper +1 = open (LFF's +1 = close flipped).
+action_mode: eef
+unify_action: true
+unify_action_map: ["0-9"]
+unify_state_map: null
+normalize_mode: min-max
+normalization_stats_path: /mnt/cpfs/shared/outputs/yxxie/lff_wam/openwam/normalization_stats_v1.5-34tasks.npy
+
+# α contract at 20 Hz: 33 steps -> 9 frames, 32 actions; every start offset is a window.
+num_frames: 33
+video_stride: 4
+window_stride: 1
+split: train
+
+# 384x320 L-shape: image top 256x320, wrist_image bottom-left 128x160, bottom-right black. Upright, no rotation.
+height: 384
+width: 320
