@@ -130,8 +130,9 @@ class WSPolicyClient:
         """Send one observation without retrying an ambiguous action request."""
         return self._roundtrip({**payload, "type": OBS}, reconnect=False)
 
-    def reset(self) -> dict:
-        return self._roundtrip({"type": RESET})
+    def reset(self, **extra) -> dict:
+        """``extra`` rides along with the reset (e.g. ``memory_context`` / ``seed`` for Memory-OpenWAM)."""
+        return self._roundtrip({"type": RESET, **extra})
 
     def ping(self) -> dict:
         return self._roundtrip({"type": PING}, reconnect=False)

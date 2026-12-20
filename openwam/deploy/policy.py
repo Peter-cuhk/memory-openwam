@@ -12,6 +12,8 @@ The executor is chosen once at construction from the normalized async
 config; per-step dispatch is plain delegation.
 """
 
+from pathlib import Path
+
 import numpy as np
 
 from openwam.deploy.engine import BaseInferenceEngine
@@ -93,11 +95,41 @@ class WAMPolicy:
                 action[..., d] = np.where(action[..., d] > 0.5, 1.0, -1.0)
         return action
 
-    def reset(self):
-        """Clear executor state between episodes."""
+    def reset(self, memory_context: dict | None = None, seed: int | None = None):
+        """Clear executor state between episodes.
+
+        ``memory_context`` (cross-episode memory, LIBERO-xep): earlier episodes to inject as memory for
+        the episode that starts now, ``{"cache_dir": <xep cache>, "gap": 2, "episodes": [{"key":
+        "fail/spatial/000472", "step": 180 (takeover prefix, optional), "select": "tail"|"uniform",
+        "budget": 8}, ...]}`` (oldest first). Slots are chosen with the training reader's own rules
+        (``openwam/dataloader/libero_xep.py``). ``seed`` makes each request's sampling noise
+        ``seed + request index`` instead of the engine's fixed default.
+        """
         self._executor.reset()
         if self._memory_buffer is not None:
             self._memory_buffer.reset()
+        self._xep_context = self._load_xep_context(memory_context) if memory_context else None
+        self._xep_gap = int((memory_context or {}).get("gap", 2))
+        self._seed = None if seed is None else int(seed)
+        self._n_requests = 0
+
+    @staticmethod
+    def _load_xep_context(memory_context: dict) -> list:
+        import torch
+
+        from openwam.dataloader.libero_xep import LATENT_STEPS, select_latents
+
+        cache = Path(memory_context["cache_dir"])
+        out = []
+        for ep in memory_context.get("episodes", []):
+            payload = torch.load(cache / "lat" / (str(ep["key"]).replace("/", "_") + ".pt"), map_location="cpu", weights_only=True)
+            mem = payload["mem"]
+            n = int(mem.shape[1])
+            if ep.get("step") is not None:
+                n = min((int(ep["step"]) + 1) // LATENT_STEPS + 1, n)
+            sel = select_latents(n, int(ep.get("budget", 8)), str(ep.get("select", "tail" if ep.get("step") is not None else "uniform")))
+            out.append((mem, sel))
+        return out
 
     def shutdown(self):
         """Release executor resources (background threads in async mode)."""
@@ -125,4 +157,10 @@ class WAMPolicy:
             # Snapshot at replan time; the executor only calls generate when
             # its action buffer is empty, and the engine encodes the frames.
             conditions.update(self._memory_buffer.snapshot())
+            if getattr(self, "_xep_context", None):
+                conditions["memory_xep_context"] = self._xep_context
+                conditions["memory_xep_gap"] = self._xep_gap
+        if getattr(self, "_seed", None) is not None:
+            conditions["seed"] = self._seed + self._n_requests
+            self._n_requests += 1
         return conditions

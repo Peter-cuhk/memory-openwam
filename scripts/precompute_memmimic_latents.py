@@ -63,11 +63,12 @@ def main() -> None:
     t0 = time.time()
     for n, e in enumerate(episodes):
         target = out / f"episode_{e}.pt"
-        frames = ds.episode_history_frames(e)
-        if target.is_file():
+        if target.is_file():  # check before decoding the episode's frames (skipping used to read them all)
             lat = torch.load(target, map_location="cpu", weights_only=True)
-            manifest[e] = {"frames": len(frames), "latents": int(lat.shape[1])}
+            n_frames = (ds.episode_length(e) - 1) // args.video_stride + 1
+            manifest[e] = {"frames": n_frames, "latents": int(lat.shape[1])}
             continue
+        frames = ds.episode_history_frames(e)
         with torch.no_grad():
             pixels = wan_encode.preprocess_video(frames, dtype=torch.bfloat16, device=device)  # (1, C, T, H, W)
             # The Wan VAE is causal with a standalone first frame, so a single

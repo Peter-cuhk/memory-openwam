@@ -142,6 +142,8 @@ class DualSystemMoTDriver:
         optional bool ``attn_mask`` (True = keep) can be honored.
         """
         n = self.num_heads
+        if hasattr(attn_mask, "attend"):  # MemoryAttentionLayer (structured memory attention)
+            return attn_mask.attend(q_cat, k_cat, v_cat, n)
         q = rearrange(q_cat, "b s (n d) -> b n s d", n=n)
         k = rearrange(k_cat, "b s (n d) -> b n s d", n=n)
         v = rearrange(v_cat, "b s (n d) -> b n s d", n=n)
@@ -367,6 +369,37 @@ class DualSystemMoTDriver:
                 )
                 memory_stream.reader_masks[key] = cached
             attn_mask, gate_selector = cached
+        elif memory_layout is not None and bool(dict(vstate.extras.get("memory_mask_cfg") or {}).get("structured_attention")):
+            # Exact block-structured attention: per-slot memory rows + compact reader rows
+            # (utils/memory_attention.py); the per-layer gate rides on the reader rows only.
+            from openwam.model.architectures.utils.memory_attention import MemoryAttentionPlan
+
+            if int(getattr(vstate, "prefix_kv_len", 0) or 0) > 0:
+                raise NotImplementedError("structured memory attention does not support prefix K/V backbones.")
+            mem_cfg = dict(vstate.extras.get("memory_mask_cfg") or {})
+            gist_gate = vstate.extras.get("memory_gist_gate")
+            plan = MemoryAttentionPlan.build(
+                memory_layout,
+                s_action,
+                mode=self.attention_mask_mode,
+                f_cur_reads_memory=bool(mem_cfg.get("f_cur_reads_memory", False)),
+                recent_kv=bool(mem_cfg.get("recent_kv", False)),
+                reader_sees_memory=vstate.extras.get("memory_reader_sees_memory"),
+                with_gate=gist_gate is not None,
+                prefix_valid=None if vstate.extras.get("memory_prefix") is None else vstate.extras["memory_prefix"]["valid"],
+            )
+            prefix = vstate.extras.get("memory_prefix")
+            for layer_id in range(self.num_layers):
+                pkv = None if prefix is None or plan.mem_prefix_mask is None else (prefix["k"][layer_id], prefix["v"][layer_id])
+                vstate, astate = self.step(
+                    layer_id,
+                    vstate,
+                    astate,
+                    attn_mask=plan.for_layer(gist_gate[layer_id] if gist_gate is not None else None, pkv),
+                    use_gradient_checkpointing=use_gradient_checkpointing,
+                    use_gradient_checkpointing_offload=use_gradient_checkpointing_offload,
+                )
+            return vstate, astate
         elif memory_layout is not None:
             # Memory-OpenWAM: role-aware joint mask over
             # [memory prefix | window | action]; per sample (B, 1, S, S).

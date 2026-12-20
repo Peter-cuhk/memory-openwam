@@ -208,10 +208,14 @@ class PolicyServer:
             "latency_ms": round(latency_ms, 2),
         }
 
-    def reset(self):
-        """Reset policy state."""
+    def reset(self, memory_context=None, seed=None):
+        """Reset policy state. ``memory_context`` (Memory-OpenWAM cross-episode memory, see
+        ``WAMPolicy.reset``) and ``seed`` apply to the episode that starts now."""
         if self._policy is not None:
-            self._policy.reset()
+            if memory_context is not None or seed is not None:
+                self._policy.reset(memory_context=memory_context, seed=seed)
+            else:
+                self._policy.reset()
         self._request_count = 0
         self._total_latency = 0.0
 
@@ -244,7 +248,7 @@ class PolicyServer:
                         msg_type = data.get("type", OBS)
 
                         if msg_type == RESET:
-                            self.reset()
+                            self.reset(memory_context=data.get("memory_context"), seed=data.get("seed"))
                             await websocket.send(json.dumps({"type": RESET_ACK}))
                         elif msg_type == OBS:
                             result = self.predict(data)

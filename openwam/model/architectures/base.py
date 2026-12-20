@@ -256,6 +256,8 @@ class BaseWAMArchitecture(ABC, nn.Module):
         latents_list: list[torch.Tensor] = []
         times_list: list[list[int]] = []
         ctx_list: list[int] = []
+        episodes_list: list[Optional[list[int]]] = []
+        preselected: list[bool] = []
         to_encode: list[tuple[int, list]] = []
         for i, sample in enumerate(samples):
             times = sample.get("memory_times")
@@ -267,6 +269,17 @@ class BaseWAMArchitecture(ABC, nn.Module):
                 )
             times_list.append([int(t) for t in times])
             ctx_list.append(int(ctx))
+            eps = sample.get("memory_episodes")
+            episodes_list.append(None if eps is None else [int(e) for e in eps])
+            # Cross-episode readers hand over the kept slots already in slot order (their times live
+            # on a stream axis that does not index any single episode's latent sequence).
+            slot_lat = sample.get("memory_slot_latents")
+            preselected.append(slot_lat is not None)
+            if slot_lat is not None:
+                if isinstance(slot_lat, np.ndarray):
+                    slot_lat = torch.from_numpy(slot_lat)
+                latents_list.append(slot_lat.unsqueeze(0) if slot_lat.ndim == 4 else slot_lat)
+                continue
             lat = sample.get("memory_latents")
             if lat is not None:
                 if isinstance(lat, np.ndarray):
@@ -284,10 +297,15 @@ class BaseWAMArchitecture(ABC, nn.Module):
                 latents_list[i] = lat
         # Keep only the requested slots (absolute latent index == chunk index).
         kept: list[torch.Tensor] = []
-        for lat, times in zip(latents_list, times_list):
-            lat = lat.to(dtype=self.dtype, device=self.device)
+        for lat, times, pre in zip(latents_list, times_list, preselected):
+            lat = lat.to(dtype=self.dtype, device=self.device, non_blocking=True)
             if lat.ndim != 5:
                 raise ValueError(f"memory latents must be (1, z, T, H, W), got {tuple(lat.shape)}")
+            if pre:
+                if lat.shape[2] != len(times):
+                    raise ValueError(f"memory_slot_latents has {lat.shape[2]} slots but memory_times lists {len(times)}.")
+                kept.append(lat)
+                continue
             if max(times) >= lat.shape[2]:
                 raise ValueError(f"memory_times {times} exceed the encoded history length {lat.shape[2]}.")
             kept.append(lat[:, :, times])
@@ -324,6 +342,8 @@ class BaseWAMArchitecture(ABC, nn.Module):
             "memory_times": times_list,
             "memory_context_index": ctx_list,
         }
+        if any(e is not None for e in episodes_list):
+            out["memory_episodes"] = [e if e is not None else [0] * len(t) for e, t in zip(episodes_list, times_list)]
         if memory_actions is not None:
             out["memory_actions"] = memory_actions
         return out
@@ -879,6 +899,15 @@ class BaseWAMArchitecture(ABC, nn.Module):
             if fresh:
                 logger.info("Memory parameters not in checkpoint, freshly initialized: %s", fresh)
                 missing = [k for k in missing if not k.startswith("memory.")]
+        vb = getattr(self, "video_backbone", None)
+        if unexpected and vb is not None and getattr(vb, "text_encoder", None) is None:
+            # A checkpoint finetuned with a T5 prompt cache from a T5-carrying checkpoint still stores the
+            # frozen T5; when this build loads T5 separately (precomputed_text_encoder_path) those keys are
+            # redundant copies of the same pretrained weights.
+            t5 = [k for k in unexpected if k.startswith("video_backbone.text_encoder.")]
+            if t5:
+                logger.info("Ignoring %d frozen T5 keys in the checkpoint (T5 is loaded separately).", len(t5))
+                unexpected = [k for k in unexpected if not k.startswith("video_backbone.text_encoder.")]
         if strict and not has_vlm:
             if missing or unexpected:
                 raise RuntimeError(f"Strict load failed: missing={missing}, unexpected={unexpected}")
@@ -1082,8 +1111,10 @@ class BaseWAMArchitecture(ABC, nn.Module):
         all_action_masks: list = []
         all_video_masks: list = []
 
+        all_video_latents: list = []
         for sample in samples:
-            all_frames.append(sample["video"])
+            all_frames.append(sample.get("video"))
+            all_video_latents.append(sample.get("video_latents"))
             all_prompts.append(sample["prompt"])
             all_vace_videos.append(sample.get("vace_video"))
             all_ref_images.append(sample.get("first_frame_image"))
@@ -1143,11 +1174,15 @@ class BaseWAMArchitecture(ABC, nn.Module):
         if any(ref_flags) and not all(ref_flags):
             raise ValueError("Mixed reference images in batch: all samples must be consistent.")
 
+        lat_flags = [v is not None for v in all_video_latents]
+        if any(lat_flags) and not all(lat_flags):
+            raise ValueError("Mixed video_latents in batch: all samples must carry precomputed window latents or none.")
         preprocessed = self.preprocess(
             frames=all_frames,
             text=all_prompts,
             vace_videos=all_vace_videos,
             ref_images=all_ref_images if ref_flags[0] else None,
+            video_latents=all_video_latents if lat_flags[0] else None,
         )
 
         action_data = torch.cat(all_actions, dim=0) if all_actions[0] is not None else None

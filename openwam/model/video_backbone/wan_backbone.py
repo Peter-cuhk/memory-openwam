@@ -502,6 +502,7 @@ class WanBase(VideoBackbone):
                 memory_tokens=kw["memory_tokens"],
                 memory_ctx_hide_last_n=int(kw.get("memory_ctx_hide_last_n", 0) or 0),
                 memory_actions=kw.get("memory_actions"),
+                memory_episodes=kw.get("memory_episodes"),
             )
         elif memory_stream is not None:
             state = self._attach_memory_stream(
@@ -540,6 +541,7 @@ class WanBase(VideoBackbone):
         memory_tokens: nn.Module,
         memory_ctx_hide_last_n: int = 0,
         memory_actions: Optional[Tensor] = None,
+        memory_episodes: Optional[list] = None,
     ) -> BlockLoopState:
         """Prepend ``[A | F_1..F_T | G_0..G_T]`` to the window tokens.
 
@@ -561,6 +563,27 @@ class WanBase(VideoBackbone):
             raise ValueError(f"memory_latents batch {memory_latents.shape[0]} != window batch {B}")
         if _history_video_blind(memory_tokens):
             memory_latents = blind_history_latents(memory_latents, memory_times)
+        cfg = getattr(memory_tokens, "cfg", None)
+        if (
+            memory_episodes is not None
+            and cfg is not None
+            and not getattr(cfg, "context_grad", True)
+            and any(int(e) > 0 for eps in memory_episodes for e in eps)
+        ):
+            # Older episodes -> no-grad per-layer gist K/V prefix; keep only the current episode's slots.
+            prefix = self._context_gist_prefix(
+                state, memory_latents, memory_times, memory_episodes, memory_tokens, hide=int(memory_ctx_hide_last_n)
+            )
+            keep = [[i for i, e in enumerate(eps) if int(e) == 0] for eps in memory_episodes]
+            n_keep = max(len(k) for k in keep)
+            z, hh, ww = memory_latents.shape[1], memory_latents.shape[3], memory_latents.shape[4]
+            cur = memory_latents.new_zeros((B, z, n_keep, hh, ww))
+            for b, k in enumerate(keep):
+                cur[b, :, : len(k)] = memory_latents[b, :, k]
+            memory_latents = cur
+            memory_times = [[int(memory_times[b][i]) for i in k] for b, k in enumerate(keep)]
+            memory_episodes = [[0] * len(k) for k in keep]
+            state.extras["memory_prefix"] = prefix
         mem = dit.patchify(memory_latents.to(dtype=hidden.dtype, device=hidden.device))
         _, _, n_slots, mh, mw = mem.shape
         if (mh, mw) != (state.grid_height, state.grid_width):
@@ -576,6 +599,7 @@ class WanBase(VideoBackbone):
             grid_width=mw,
             gist_per_latent=int(memory_tokens.gist_tokens.shape[1]),
             window_frames=int(state.grid_frames),
+            memory_episodes=memory_episodes,
             device=hidden.device,
         )
         if layout.n_slots != n_slots:
@@ -584,6 +608,11 @@ class WanBase(VideoBackbone):
         frame_tokens = rearrange(mem, "b d t h w -> b (t h w) d")
         gist = memory_tokens.gist_tokens.to(dtype=hidden.dtype, device=hidden.device)
         gist_tokens = gist[:, None].expand(B, n_slots, -1, -1)
+        ep_off = memory_tokens.episode_offsets(layout.slot_episode) if hasattr(memory_tokens, "episode_offsets") else None
+        if ep_off is not None:
+            ep_off = ep_off.to(dtype=hidden.dtype, device=hidden.device)  # (B, n_slots, D)
+            frame_tokens = frame_tokens + ep_off.repeat_interleave(tokens_per_frame, dim=1)
+            gist_tokens = gist_tokens + ep_off[:, :, None, :]
         if getattr(memory_tokens, "action_history_mlp", None) is not None and memory_actions is None:
             raise ValueError("memory.action_history=true but no memory_actions reached the backbone.")
         if memory_actions is not None:
@@ -604,6 +633,91 @@ class WanBase(VideoBackbone):
         state.extras["memory_layout"] = layout
         state.extras["memory_ctx_hide_last_n"] = int(memory_ctx_hide_last_n)
         return state
+
+    @torch.no_grad()
+    def _context_gist_prefix(
+        self, state: BlockLoopState, memory_latents: Tensor, memory_times: list, memory_episodes: list, memory_tokens, *, hide: int
+    ) -> dict:
+        """Per-layer K/V of every older-episode gist, computed without grad (``memory.context_grad=false``).
+
+        Older episodes never see a current-episode token (earlier in stream time, other episode), so their
+        memory rows can run on their own, exactly as in the full layout: a per-sample layout whose
+        youngest context episode plays the "current" role (its first slot as anchor, ages shifted), with
+        the original stream times (RoPE) and ages (episode embedding). Returns ``{"k": [L x (B, P, D)],
+        "v": [...], "valid": (B, P) bool}``, gists in slot order, padded across the batch.
+        """
+        dit = state.extras["dit"]
+        hidden = state.hidden_states
+        B = hidden.shape[0]
+        n_layers = len(dit.blocks)
+        g = int(memory_tokens.gist_tokens.shape[1])
+        t_mod0 = self._memory_t_mod0(dit, 1, dtype=state.time_mod.dtype, device=hidden.device)
+        per_sample: list = []
+        for b in range(B):
+            ctx = [i for i, e in enumerate(memory_episodes[b]) if int(e) > 0]
+            if not ctx:
+                per_sample.append(None)
+                continue
+            ages = [int(memory_episodes[b][i]) for i in ctx]
+            young = min(ages)
+            first = next(i for i in ctx if int(memory_episodes[b][i]) == young)
+            order = [first] + [i for i in ctx if int(memory_episodes[b][i]) != young] + [
+                i for i in ctx if int(memory_episodes[b][i]) == young and i != first
+            ]
+            times = [int(memory_times[b][i]) for i in order]
+            eps = [int(memory_episodes[b][i]) - young for i in order]
+            layout = build_memory_token_layout(
+                memory_times=[times],
+                context_index=[max(times)],
+                tokens_per_frame=int(state.grid_height * state.grid_width),
+                grid_height=int(state.grid_height),
+                grid_width=int(state.grid_width),
+                gist_per_latent=g,
+                window_frames=int(state.grid_frames),
+                memory_episodes=[eps],
+                device=hidden.device,
+            )
+            lat = memory_latents[b : b + 1, :, order].to(dtype=hidden.dtype, device=hidden.device)
+            frame, gist = self._memory_slot_tokens(dit, lat, memory_tokens, dtype=hidden.dtype, device=hidden.device)
+            off = memory_tokens.episode_offsets(torch.tensor([[int(memory_episodes[b][i]) for i in order]], device=hidden.device)) if hasattr(memory_tokens, "episode_offsets") else None
+            if off is not None:
+                off = off.to(dtype=hidden.dtype)
+                frame = frame + off.repeat_interleave(layout.tokens_per_frame, dim=1)
+                gist = gist + off.repeat_interleave(g, dim=1)
+            x = torch.cat([frame, gist], dim=1)
+            n_mem = layout.n_memory
+            freqs = build_memory_rope_freqs(dit.freqs, layout, device=hidden.device)
+            mask = build_memory_video_mask(layout)[:, :n_mem, :n_mem][:, None]
+            t_mod = t_mod0[:, None].expand(1, n_mem, 6, dit.dim).to(state.time_mod.dtype)
+            sub = copy.copy(state)
+            sub.extras = {**state.extras, "memory_ctx_hide_last_n": hide}  # memory rows never read proprio
+            sub.context = state.context[b : b + 1]
+            sub.context_mask = None if state.context_mask is None else state.context_mask[b : b + 1]
+            n_frame = layout.n_slots * layout.tokens_per_frame
+            kv: list = [None] * n_layers
+
+            def keep(layer_id: int, k: Tensor, v: Tensor) -> None:
+                kv[layer_id] = (k[:, n_frame:n_mem].clone(), v[:, n_frame:n_mem].clone())
+
+            self._memory_rows_forward(sub, x, t_mod, freqs[:, :n_mem], keep=keep, self_mask=mask)
+            per_sample.append(kv)
+        P = max((kv[0][0].shape[1] for kv in per_sample if kv is not None), default=0)
+        D = hidden.shape[-1]
+        valid = torch.zeros(B, P, dtype=torch.bool, device=hidden.device)
+        ks, vs = [], []
+        for layer_id in range(n_layers):
+            k_l = hidden.new_zeros((B, P, D))
+            v_l = hidden.new_zeros((B, P, D))
+            for b, kv in enumerate(per_sample):
+                if kv is None:
+                    continue
+                n = kv[layer_id][0].shape[1]
+                k_l[b, :n] = kv[layer_id][0][0]
+                v_l[b, :n] = kv[layer_id][1][0]
+                valid[b, :n] = True
+            ks.append(k_l)
+            vs.append(v_l)
+        return {"k": ks, "v": vs, "valid": valid}
 
     @staticmethod
     def _memory_t_mod0(dit, batch: int, *, dtype, device) -> Tensor:
@@ -1156,24 +1270,38 @@ class WanBase(VideoBackbone):
     # ABC: Unified preprocessing (1)
     # ================================================================
 
+    def _vae_spatial_factor(self) -> int:
+        """Pixels per latent cell of the native VAE (16 for Wan2.2)."""
+        if self.video_encoder is not None:
+            return int(self.video_encoder.properties.spatial_compression)
+        return int(getattr(self.vae, "upsampling_factor", 16))
+
     def preprocess_input_for_train(self, *, frames=None, text=None, **kw) -> dict:
         """Unified train preprocessing: raw data (``frames``/``text``, optional
         ``vace_videos``/``ref_images`` in kw) → the denoising-loop input dict.
         """
         device = self.device
         dtype = self.dtype
-
-        height, width, num_frames = check_resize_height_width(
-            frames[0][0].size[1],
-            frames[0][0].size[0],
-            len(frames[0]),
-            height_division_factor=self._height_division_factor,
-            width_division_factor=self._width_division_factor,
-            time_division_factor=self._time_division_factor,
-            time_division_remainder=self._time_division_remainder,
-        )
-
-        batch_size = len(frames)
+        # Precomputed window latents (e.g. the LIBERO xep cache): the reader already VAE-encoded the
+        # exact clip this path would encode, so skip decoding / preprocessing / the VAE.
+        video_latents = kw.get("video_latents")
+        if video_latents is not None:
+            input_latents = torch.stack([torch.as_tensor(v) for v in video_latents], dim=0).to(dtype=dtype, device=device)
+            _, _, t_lat, h_lat, w_lat = input_latents.shape
+            height, width = h_lat * self._vae_spatial_factor(), w_lat * self._vae_spatial_factor()
+            num_frames = (t_lat - 1) * int(self._temporal_compression) + 1
+            batch_size = input_latents.shape[0]
+        else:
+            height, width, num_frames = check_resize_height_width(
+                frames[0][0].size[1],
+                frames[0][0].size[0],
+                len(frames[0]),
+                height_division_factor=self._height_division_factor,
+                width_division_factor=self._width_division_factor,
+                time_division_factor=self._time_division_factor,
+                time_division_remainder=self._time_division_remainder,
+            )
+            batch_size = len(frames)
         if self._text_embedding_cache is not None:
             context, seq_lens = wan_encode.lookup_text_cache(
                 text, self._text_embedding_cache, device=device, dtype=dtype
@@ -1183,16 +1311,19 @@ class WanBase(VideoBackbone):
                 text, tokenizer=self._tokenizer, text_encoder=self.text_encoder, device=device
             )
 
-        all_input_videos = []
-        for clip_frames in frames:
-            all_input_videos.append(
-                wan_encode.preprocess_video(
-                    clip_frames, encoder=self.video_encoder, dtype=self.dtype, device=self.device
+        if video_latents is None:
+            all_input_videos = []
+            for clip_frames in frames:
+                all_input_videos.append(
+                    wan_encode.preprocess_video(
+                        clip_frames, encoder=self.video_encoder, dtype=self.dtype, device=self.device
+                    )
                 )
-            )
-        stacked_inputs = torch.cat(all_input_videos, dim=0)
-        input_latents = wan_encode.encode_video(stacked_inputs, vae=self.vae, encoder=self.video_encoder)
-        input_latents = input_latents.to(dtype=dtype, device=device)
+            stacked_inputs = torch.cat(all_input_videos, dim=0)
+            input_latents = wan_encode.encode_video(stacked_inputs, vae=self.vae, encoder=self.video_encoder)
+            input_latents = input_latents.to(dtype=dtype, device=device)
+        else:
+            stacked_inputs = None
 
         # Variant-specific first-frame / control conditioning lives in
         # ``self._variant``, so this method carries no per-variant ``if``.
